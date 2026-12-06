@@ -33,3 +33,5 @@ notes/make-the-cow-a-sphere
 notes/roll-for-role-models
 notes/on-cavemen-and-camels
 
+labs
+lab

@@ -14,8 +14,10 @@ YYYY-MM-DD-some-slug.md with this front matter:
 then run:  python3 scripts/build_notes.py
 
 It renders notes/<slug>/index.html for every issue, the notes/index.html
-archive, the "latest notes" blocks on the homepage and service pages, the
+archive, the /notes-from-the-den/ and /labs/ pages the homepage links to, the
 sitemap and the Notes section of llms.txt. No dependencies beyond Python 3.
+
+To add a Lab build to /labs/, add a line to LABS below and run the script.
 """
 import datetime as dt
 import html
@@ -272,7 +274,7 @@ def page(title, desc, url, ld, content, image=None):
 <style>{STYLE}</style>
 </head>
 <body>
-<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
+<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
 <main>
 {content}
 </main>
@@ -451,6 +453,144 @@ def build_index(notes):
     (ROOT / "notes" / "index.html").write_text(page("Notes from the Den", desc, url, ld, content, next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE)), encoding="utf-8")
 
 
+# ---------- the pages the homepage links to: /notes-from-the-den/ and /labs/ ----------
+# Same look as the homepage: slim blue bar, cream page, yellow marker on one word.
+# Add a Lab build here and run this script; lab/<slug>/ pages themselves are hand-built.
+LABS = [
+    ("The Machine", "/lab/the-machine/", "Advertising",
+     "Paste your site, and the machine tells you what Meta sees and what to run instead."),
+    ("The Auction, In Human Terms", "/lab/the-auction/", "Advertising",
+     "How Meta decides who sees your ad, explained with physics and plain words."),
+    ("Creative Is the Targeting", "/lab/creative-is-the-targeting/", "Advertising",
+     "Two thousand dots show why the ad itself finds the people."),
+    ("Level Dial Explainer", "/lab/explain/", "Learning",
+     "Ask anything, then slide the dial from Child to Advanced."),
+    ("Lemonade Economy", "/lab/lemonade-economy/", "Learning",
+     "Run a lemonade stand for one summer and secretly learn real economics."),
+    ("Collage Den", "/collage/", "Just for fun",
+     "A collage maker for moodboards and outfits, in the spirit of Polyvore."),
+]
+
+DEN_STYLE = "".join(re.findall(r"@font-face \{[^}]*\}", STYLE)) + """
+:root{--cream:#fcf3d6;--paper:#fff9e6;--purple:#341f44;--blue:#256493;--muted:#6b5f78;--gold:#ffc545;--rule:rgba(52,31,68,.16);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--purple);font-family:'Poppins','Poppins Fallback',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:1.06rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,p,ul{margin:0}
+.wrap{max-width:52rem;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.bar{background:var(--blue)}
+.bar :focus-visible{outline-color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.4rem}
+.top img{height:2.5rem;width:auto;margin-left:-.3rem}
+.back{font-weight:500;font-size:.92rem;text-decoration:none;color:#fff}
+.back:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+h1{font-weight:600;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.03;letter-spacing:-.04em;margin-top:clamp(1.5rem,6vh,3.5rem)}
+h1 mark{display:inline-block;color:inherit;font-weight:700;padding:0 .12em;margin:0 -.04em;transform:rotate(-1.5deg);border-radius:.1em .22em .12em .2em;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 70%/100% 66%}
+.sub{font-weight:400;font-size:1.12rem;margin-top:.9rem;max-width:34rem}
+.rows{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--rule)}
+.rows li{border-bottom:1px solid var(--rule)}
+.rows a{display:grid;gap:.15rem 1.5rem;padding:1rem 0;text-decoration:none;transition:padding .2s}
+.rows b{font-weight:500;font-size:1.18rem;line-height:1.3}
+.rows span{color:var(--muted);font-size:.96rem;line-height:1.5}
+.rows small{color:var(--blue);font-size:.82rem;font-variant-numeric:tabular-nums}
+.rows a:hover{padding-left:.6rem}
+.rows a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.other{margin-top:2rem;font-size:.98rem}
+.other a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.foot{padding-block:2.5rem 2rem;font-size:.8rem;color:var(--muted)}
+@media (min-width:40rem){.rows a{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.rows span{grid-column:1}.rows small{grid-row:1;grid-column:2}}
+@media (prefers-reduced-motion:no-preference){h1 mark{animation:sweep .7s .3s cubic-bezier(.3,.8,.3,1) both}@keyframes sweep{from{background-size:0 66%}to{background-size:100% 66%}}}
+@media (prefers-reduced-motion:reduce){.rows a{transition:none}}
+"""
+
+
+def den_page(title, desc, url, ld, h1, sub, rows, other, image=FALLBACK_IMAGE):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+{GTM}
+<title>{html.escape(title)} | The Growth Den</title>
+<meta name="description" content="{html.escape(desc)}" />
+<link rel="canonical" href="{url}" />
+<meta property="og:title" content="{html.escape(title)}" />
+<meta property="og:description" content="{html.escape(desc)}" />
+<meta property="og:url" content="{url}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="The Growth Den" />
+<meta property="og:image" content="{absolute(image)}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{absolute(image)}" />
+<link rel="icon" href="/favicon.ico" />
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+
+<script type="application/ld+json">
+{json.dumps(ld, indent=1)}
+</script>
+<style>{DEN_STYLE}</style>
+</head>
+<body>
+<header class="bar"><div class="top wrap">
+  <a href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150" /></a>
+  <a class="back" href="/">Back to the start</a>
+</div></header>
+<main class="wrap">
+  <h1>{h1}</h1>
+  <p class="sub">{sub}</p>
+  <ul class="rows">{rows}</ul>
+  <p class="other">{other}</p>
+</main>
+<footer class="foot wrap">© {dt.date.today().year} The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a></footer>
+</body>
+</html>
+"""
+
+
+def build_den_index(notes):
+    url = f"{SITE}/notes-from-the-den/"
+    desc = "Notes from the Den is Logan Ice's newsletter on growth marketing, running a business with AI in the loop, and the occasional D&D tangent."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#page", "name": "Notes from the Den", "url": url,
+         "description": desc, "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"},
+         "hasPart": [{"@type": "BlogPosting", "headline": n["title"], "url": f"{SITE}/notes/{n['slug']}/",
+                      "datePublished": n["date"]} for n in notes]},
+        PERSON, ORG]}
+    rows = "".join(
+        f'<li><a href="/notes/{n["slug"]}/"><b>{html.escape(n["title"])}</b><small>{nice(n["date"])}</small>'
+        f'<span>{html.escape(n.get("hook") or n["description"])}</span></a></li>' for n in notes)
+    d = ROOT / "notes-from-the-den"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(den_page(
+        "Notes from the Den", desc, url, ld, "Notes from the <mark>Den</mark>",
+        "This is what I'm writing about these days. A new one goes up most weeks.", rows,
+        '<a href="/labs/">If you\'d rather see what I\'ve been building, the Lab is here.</a>',
+        next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE)), encoding="utf-8")
+
+
+def build_labs():
+    url = f"{SITE}/labs/"
+    desc = "The Lab is where Logan Ice keeps the things he builds, from interactive explainers on how Meta advertising works to a lemonade stand that teaches real economics."
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url + "#page", "name": "The Lab", "url": url,
+         "description": desc, "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"},
+         "hasPart": [{"@type": "CreativeWork", "name": name, "url": SITE + path, "description": line}
+                     for name, path, kind, line in LABS]},
+        PERSON, ORG]}
+    rows = "".join(
+        f'<li><a href="{path}"><b>{html.escape(name)}</b><small>{html.escape(kind)}</small>'
+        f'<span>{html.escape(line)}</span></a></li>' for name, path, kind, line in LABS)
+    d = ROOT / "labs"
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(den_page(
+        "The Lab", desc, url, ld, "The <mark>Lab</mark>",
+        "These are some of the things I've been building. Every one of them is live, so go ahead and play with them.", rows,
+        '<a href="/notes-from-the-den/">If you\'d rather read what I\'ve been writing, the Notes are here.</a>'), encoding="utf-8")
+
+
 def replace_block(text, name, new):
     pat = re.compile(rf"(<!-- {name}:START -->).*?(<!-- {name}:END -->)", re.S)
     if not pat.search(text):
@@ -470,6 +610,8 @@ def update_pages(notes):
     latest = max(n["updated"] for n in notes)
     home = ROOT / "index.html"
     t = home.read_text(encoding="utf-8")
+    if "<!-- NOTES:START -->" not in t:
+        return  # the homepage links to /notes-from-the-den/ instead of listing the latest notes
     t = replace_block(t, "NOTES", latest_list(notes, "notes-date"))
     home.write_text(t, encoding="utf-8")
     # Service pages are built by build_answers.py (they read the notes list themselves).
@@ -531,7 +673,8 @@ def build_sitemap(notes):
     home = git_lastmod("index.html", fallback=latest)
     urls = [("", home, "1.0"), ("logan/", git_lastmod("logan/index.html", fallback="2026-10-06"), "0.8")] + \
            service_urls() + answer_urls() + \
-           [("notes/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7")] + \
+           [("notes-from-the-den/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7"),
+            ("notes/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7")] + \
            [(f"notes/{n['slug']}/", git_lastmod(n["file"], fallback=n["updated"]), "0.6") for n in notes]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, d, pr in urls:
@@ -597,6 +740,8 @@ def main():
     for n in notes:
         build_issue(n, notes)
     build_index(notes)
+    build_den_index(notes)
+    build_labs()
     update_pages(notes)
     build_sitemap(notes)
     build_llms(notes)
