@@ -24,9 +24,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="A scrollytelling, physics-powered explainer of Meta's ad auction: total value, estimated action rates, ad quality, the learning phase, pacing and fatigue — in plain human terms.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lab.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="mode-cmo">
@@ -35,15 +33,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
 
-<header id="topbar">
-  <a class="logo" href="/" aria-label="The Growth Den home">
-    <img src="../../uploads/Growth_Den__Logo_Horizontal_White.svg" alt="The Growth Den">
-    <span class="lab-tag">Lab</span>
-  </a>
-  <div id="modeToggle" class="mode-toggle" role="group" aria-label="Explanation mode">
-    <button id="modeKidBtn" class="mode-btn" type="button">Explain like I'm 8</button>
-    <button id="modeCmoBtn" class="mode-btn active" type="button">Explain like I'm a CMO</button>
-  </div>
+<header class="labbar labbar--fixed">
+  <a class="labbar__logo" href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150"></a>
+  <div class="labbar__mid"><div id="modeToggle" class="labseg" role="group" aria-label="Explanation mode"><button id="modeKidBtn" class="mode-btn" type="button"><span class="x-long">Explain like </span>I'm 8</button><button id="modeCmoBtn" class="mode-btn active" type="button"><span class="x-long">Explain like </span>I'm a CMO</button></div></div>
+  <a class="labbar__back" href="/labs/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg><span><i>Back to the </i>Lab</span></a>
 </header>
 
 <!-- progress rail -->
@@ -64,13 +57,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <p class="kicker">The Growth Den Lab presents</p>
+  <p class="kicker">From the Growth Den Lab</p>
   <h1>The Auction,<br><em>In Human Terms</em></h1>
   <div class="dual hero-sub">
     <p class="kid">Every ad you've ever seen won a race to get there. Here's how the race really works — with balls, magnets, wind and water.</p>
     <p class="cmo">How Meta's delivery system actually decides who sees your ad — the documented mechanics, told with physics you can poke.</p>
   </div>
-  <p class="hero-legend"><span class="you-dot"></span><span>This orange ball is <b>your ad</b>, in every scene. Everything else is the competition.</span></p>
+  <p class="hero-legend"><span class="you-dot"></span><span>This blue ball is <b>your ad</b>, in every scene. Everything else is the competition.</span></p>
   <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i>↓</i></div>
 </section>
 
@@ -241,7 +234,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Prove it to yourself.</h2>
       <div class="dual body">
         <div class="kid">
-          <p>You're the orange ball. Eight rivals want the seat too. Slide your money up, make your ad better, keep it fresh — then run auctions and watch what happens.</p>
+          <p>You're the blue ball. Eight rivals want the seat too. Slide your money up, make your ad better, keep it fresh — then run auctions and watch what happens.</p>
           <p><b>Try this:</b> double your money and look at the price you pay. Then put it back… and double your ad-goodness instead. Which one made winning <b>cheaper</b>?</p>
         </div>
         <div class="cmo">
@@ -290,9 +283,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer id="plain-foot" role="contentinfo">
-  <p>Sources: Meta Ads Help Center — “About the ad auction”, “About the learning phase”, “About budget pacing” (<a href="https://www.facebook.com/business/help" rel="noopener noreferrer" target="_blank">facebook.com/business/help</a>). Metaphors ours; numbers illustrative; simulator simplified. Not affiliated with Meta.</p>
-  <p><a href="/">The Growth Den</a> · Enter with problems. Exit with systems.</p>
+<footer class="labfoot" role="contentinfo">
+  <p>Sources: Meta Ads Help Center, &ldquo;About the ad auction&rdquo;, &ldquo;About the learning phase&rdquo; and &ldquo;About budget pacing&rdquo; (<a href="https://www.facebook.com/business/help" rel="noopener noreferrer" target="_blank">facebook.com/business/help</a>). The metaphors are mine, the numbers are illustrative and the simulator is simplified. Not affiliated with Meta.</p>
+  <p>Built by Logan Ice at The Growth Den.</p>
+  <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
 </footer>
 
 </main>

@@ -149,14 +149,14 @@ function makeSprite(color, glow) {
   const g = c.createRadialGradient(r, r, 0, r, r, r);
   g.addColorStop(0, color);
   g.addColorStop(glow ? .25 : .45, color);
-  g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
   c.fillStyle = g;
   c.fillRect(0, 0, r * 2, r * 2);
   return s;
 }
 const SPR = {
-  base: [makeSprite('rgba(232,222,240,.85)'), makeSprite('rgba(190,200,235,.8)'), makeSprite('rgba(247,238,214,.8)')],
-  glow: [makeSprite('rgba(254,124,43,1)', true), makeSprite('rgba(255,197,69,1)', true), makeSprite('rgba(127,200,240,1)', true), makeSprite('rgba(229,52,11,.95)', true)],
+  base: [makeSprite('rgba(52,31,68,.42)'), makeSprite('rgba(107,95,120,.5)'), makeSprite('rgba(37,100,147,.36)')],
+  glow: [makeSprite('rgba(37,100,147,1)', true), makeSprite('rgba(234,164,0,1)', true), makeSprite('rgba(138,95,181,1)', true), makeSprite('rgba(229,52,11,.95)', true)],
 };
 
 /* ---------------- field state ---------------- */
@@ -332,7 +332,7 @@ function draw(circles, beacons, a) {
     }
     ripples.forEach((r) => { r.r += (1 / 60) * lerp(.06, .16, sig); r.life -= (1 / 60) / lerp(3.4, 1.9, sig); });
     ripples = ripples.filter((r) => r.life > 0);
-    const rcols = ['254,124,43', '255,197,69', '127,200,240'];
+    const rcols = ['37,100,147', '234,164,0', '138,95,181'];
     ripples.forEach((r) => {
       ctx.strokeStyle = 'rgba(' + rcols[r.col] + ',' + (r.life * lerp(.1, .45, sig)) + ')';
       ctx.lineWidth = lerp(1, 2.5, sig);
@@ -349,7 +349,7 @@ function draw(circles, beacons, a) {
     circles.forEach((c, i) => {
       const g = clamp(growth * 3 - i, 0, 1);
       if (g <= 0) return;
-      ctx.strokeStyle = 'rgba(252,243,214,.55)';
+      ctx.strokeStyle = 'rgba(52,31,68,.5)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       const R = c.r * Math.min(W, H) * 1.6 * g;
@@ -363,8 +363,8 @@ function draw(circles, beacons, a) {
       ctx.stroke();
       if (g > .9) {
         ctx.setLineDash([]);
-        ctx.fillStyle = 'rgba(252,243,214,.75)';
-        ctx.font = '600 13px Poppins, sans-serif';
+        ctx.fillStyle = 'rgba(52,31,68,.85)';
+        ctx.font = '600 13px Poppins, "Poppins Fallback", sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(c.label, c.x * W, c.y * H - R - 10);
         ctx.setLineDash([7, 8]);
@@ -377,8 +377,8 @@ function draw(circles, beacons, a) {
   function drawBeacon(bx, by, colIdx, s) {
     const bob = Math.sin(t * 2 + colIdx) * 3;
     const x = bx * W, y = by * H + bob;
-    const cols = ['#fe7c2b', '#ffc545', '#7fc8f0'];
-    ctx.fillStyle = 'rgba(26,16,37,.95)';
+    const cols = ['#256493', '#eaa400', '#8a5fb5'];
+    ctx.fillStyle = '#ffffff';
     ctx.strokeStyle = cols[colIdx];
     ctx.lineWidth = 2.5;
     ctx.beginPath();
@@ -386,7 +386,7 @@ function draw(circles, beacons, a) {
     ctx.fill(); ctx.stroke();
     // labeled "AD" — it marks where the ad is, it isn't a video to play
     ctx.fillStyle = cols[colIdx];
-    ctx.font = '800 ' + Math.round(13 * s) + 'px Poppins, sans-serif';
+    ctx.font = '800 ' + Math.round(13 * s) + 'px Poppins, "Poppins Fallback", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('AD', x, y + 1);
