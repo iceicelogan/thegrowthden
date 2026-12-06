@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <!-- Google Tag Manager -->
 <script>window.dataLayer=window.dataLayer||[];(function(){var done=false;function go(){if(done)return;done=true;window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-TR4S2MZM';document.head.appendChild(j);}if(document.readyState==='complete'){go();}else{window.addEventListener('load',function(){setTimeout(go,0);});}['scroll','keydown','pointerdown','touchstart'].forEach(function(e){window.addEventListener(e,go,{once:true,passive:true});});})();</script>
 <!-- End Google Tag Manager -->
@@ -88,7 +88,7 @@
      "author": {
       "@type": "Person",
       "name": "Ari Ziskin",
-      "jobTitle": "Head of Marketing",
+      "jobTitle": "SVP of Marketing",
       "worksFor": {
        "@type": "Organization",
        "name": "Autobrush"
@@ -223,994 +223,432 @@
  ]
 }
 </script>
-
-
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+<link rel="preload" href="/assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:300; font-display:swap; src:url('/assets/fonts/poppins-latin-300-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:400; font-display:swap; src:url('/assets/fonts/poppins-latin-400-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:500; font-display:swap; src:url('/assets/fonts/poppins-latin-500-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:600; font-display:swap; src:url('/assets/fonts/poppins-latin-600-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:700; font-display:swap; src:url('/assets/fonts/poppins-latin-700-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:normal; font-weight:800; font-display:swap; src:url('/assets/fonts/poppins-latin-800-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:italic; font-weight:300; font-display:swap; src:url('/assets/fonts/poppins-latin-300-italic.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins'; font-style:italic; font-weight:400; font-display:swap; src:url('/assets/fonts/poppins-latin-400-italic.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family:'Poppins Fallback'; font-weight:100 350; src:local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust:110%; ascent-override:95.5%; descent-override:31.8%; line-gap-override:9.1%; }
-  @font-face { font-family:'Poppins Fallback'; font-weight:351 650; src:local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust:112.7%; ascent-override:93.2%; descent-override:31.1%; line-gap-override:8.9%; }
-  @font-face { font-family:'Poppins Fallback'; font-weight:651 900; src:local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Arial'), local('Roboto'); size-adjust:109.5%; ascent-override:95.9%; descent-override:32.0%; line-gap-override:9.1%; }
-/* ── Tokens ── */
-  :root {
-    --purple:   #341f44;
-    --blue:     #256493;
-    --red:      #e5340b;
-    --orange:   #fe7c2b;
-    --gold:     #ffc545;
-    --cream:    #fcf3d6;
-    --white:    #fefefe;
-    --ink:      #1a1025;
-    --muted:    #6b5f78;
-    --border:   rgba(52,31,68,.12);
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:300; font-display:swap; src:url('/assets/fonts/poppins-latin-300-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:400; font-display:swap; src:url('/assets/fonts/poppins-latin-400-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:500; font-display:swap; src:url('/assets/fonts/poppins-latin-500-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:600; font-display:swap; src:url('/assets/fonts/poppins-latin-600-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:700; font-display:swap; src:url('/assets/fonts/poppins-latin-700-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:normal; font-weight:800; font-display:swap; src:url('/assets/fonts/poppins-latin-800-normal.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:italic; font-weight:300; font-display:swap; src:url('/assets/fonts/poppins-latin-300-italic.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins'; font-style:italic; font-weight:400; font-display:swap; src:url('/assets/fonts/poppins-latin-400-italic.woff2') format('woff2'); unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family:'Poppins Fallback'; font-weight:100 350; src:local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust:110%; ascent-override:95.5%; descent-override:31.8%; line-gap-override:9.1%; }
+@font-face { font-family:'Poppins Fallback'; font-weight:351 650; src:local('Arial'), local('Helvetica Neue'), local('Roboto'); size-adjust:112.7%; ascent-override:93.2%; descent-override:31.1%; line-gap-override:8.9%; }
+@font-face { font-family:'Poppins Fallback'; font-weight:651 900; src:local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Roboto Bold'), local('Arial'), local('Roboto'); size-adjust:109.5%; ascent-override:95.9%; descent-override:32.0%; line-gap-override:9.1%; }
+/* Shared by the five short versions: tokens, type, one button, one list style. */
+:root{
+  --cream:#fcf3d6; --paper:#fff9e6; --purple:#341f44; --night:#1a1025; --blue:#256493; --muted:#6b5f78;
+  --orange:#fe7c2b; --gold:#ffc545; --line:rgba(52,31,68,.16);
+  --bg:var(--cream); --fg:var(--purple); --soft:var(--muted); --rule:var(--line);
+  --sans:'Poppins','Poppins Fallback',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --talk-accent:#ffc545; --talk-on-accent:#341f44;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:1.06rem;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,blockquote{margin:0}
+strong,b{font-weight:500}
+.wrap{max-width:var(--w,46rem);margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.75rem}
+.top img{height:3.3rem;width:auto;margin-left:-.3rem}
+.top nav{display:flex;align-items:center;gap:.2rem 1.1rem;font-weight:400;font-size:.98rem}
+.top nav a{text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.btn{font-weight:500;font-size:1rem;cursor:pointer;border:0;border-radius:999px;padding:.7rem 1.35rem;background:var(--gold);color:var(--purple);text-decoration:none;display:inline-block;white-space:nowrap}
+.btn:hover{background:#ffd160}
+.btn--line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.btn--line:hover{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.stack{display:grid;gap:1.1rem}
+.u{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.h{font-weight:600;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:.4rem}
+.lst{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.lst li{border-bottom:1px solid var(--rule)}
+.lst a{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.65rem 0;text-decoration:none}
+.lst b{font-weight:400;line-height:1.35}
+.lst i{display:block;font-style:normal;font-size:.88rem;line-height:1.45;color:var(--soft)}
+.lst small{flex:none;font-size:.8rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.lst a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.q{border-left:3px solid var(--gold);padding-left:1rem;font-style:italic}
+.q footer{font-style:normal;font-weight:500;font-size:.86rem;margin-top:.4rem}
+.two{display:grid;gap:2.25rem}
+.foot{padding-block:2.5rem 2rem;font-size:.8rem;color:var(--soft)}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+@media (min-width:48rem){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:3.5rem}}
+@media (max-width:26rem){.top nav a{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Layout: the first screen is Ari's line and nothing else, as large as the screen allows. Logan's one sentence and two big ways forward rise in under it.
+   "Read a little more" opens over the page as a short scripted back-and-forth: three questions, then one of three endings. */
+:root{--w:72rem;--bg:#fff9e6}
+html.lock{overflow:hidden}
+.hero{padding-block:clamp(.25rem,3vh,2.5rem) 2rem}
+.big{font-weight:600;font-size:clamp(2.35rem,min(6.7vw,10.8vh),6.6rem);line-height:1.03;letter-spacing:-.042em;max-width:15em;text-wrap:balance;text-indent:-.44em;padding-left:.44em}
+.big mark{display:inline-block;text-indent:0;color:inherit;font-weight:700;padding:0 .14em;margin:0 -.05em;transform:rotate(-2deg);border-radius:.1em .22em .12em .2em;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 70%/100% 66%}
+.by{display:flex;align-items:center;gap:.9rem;margin-top:clamp(1rem,3vh,1.6rem);font-size:.95rem;line-height:1.35}
+.by b{display:block;font-weight:600}
+.by i{width:1px;height:2rem;background:var(--rule)}
+.co{height:1.6rem;width:auto;filter:grayscale(1) contrast(1.1);opacity:.8}
+.me{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:1.1rem;align-items:start}
+.mid{margin-top:clamp(1.5rem,5vh,3rem)}
+.me>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%;border-radius:999px 999px .7rem .7rem}
+.say{font-weight:400;font-size:clamp(1.12rem,2.1vw,1.5rem);line-height:1.4;max-width:35rem}
+.say u{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.24em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.go{display:grid;gap:.7rem;grid-column:1/-1;margin-top:.2rem}
+.bb{display:flex;align-items:center;justify-content:space-between;gap:1.1rem;border:0;cursor:pointer;text-decoration:none;text-align:left;border-radius:1.15rem;padding:.85rem 1.3rem;line-height:1.2;transition:transform .18s,box-shadow .18s}
+.bb span{display:grid;gap:.1rem;font-weight:600;font-size:1.12rem}
+.bb small{font-weight:400;font-size:.8rem;letter-spacing:.01em;opacity:.8}
+.bb svg{flex:none;width:1.4rem;height:1.4rem;transition:transform .18s}
+.bb--gold{background:var(--gold);color:var(--purple)}
+.bb--dark{background:var(--purple);color:var(--cream)}
+.bb:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(52,31,68,.22)}
+.bb:hover svg{transform:translateX(4px)}
+.also{display:grid;gap:.7rem;margin-top:clamp(1.75rem,5vh,3rem);padding-top:1.4rem;border-top:1px solid var(--rule)}
+.also a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;text-decoration:none;padding:.9rem 1.1rem;border-radius:1.15rem;box-shadow:inset 0 0 0 1.5px var(--rule);transition:transform .18s,box-shadow .18s,background .18s}
+.also a:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 0 0 1.5px var(--purple),0 10px 24px rgba(52,31,68,.12)}
+.ic{display:grid;place-items:center;width:3rem;height:3rem;border-radius:.9rem;background:var(--purple);color:var(--gold)}
+.ic svg{width:1.5rem;height:1.5rem}
+.tx{display:grid;gap:.12rem;font-weight:500;font-size:1.12rem;line-height:1.3;letter-spacing:-.012em}
+.tx small{font-weight:600;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tx em{font-style:normal;font-weight:700;padding:0 .08em;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 88%/100% 36%}
+.also a>svg{width:1.3rem;height:1.3rem;transition:transform .18s}
+.also a:hover>svg{transform:translateX(4px)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:44rem){
+  .me{grid-template-columns:6.2rem minmax(0,1fr);gap:1.6rem}
+  .go{grid-column:2;grid-template-columns:repeat(2,max-content);margin-top:-.4rem}
+  .also{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:64rem){
+  .me{grid-template-columns:6.2rem minmax(0,34rem) max-content;align-items:center;gap:1.6rem 2rem}
+  .go{grid-column:3;grid-template-columns:1fr;margin-top:0}
+}
 
-    --r-sm: 8px;
-    --r-md: 16px;
-    --r-lg: 24px;
+/* ---------- color: slim blue bar with the white logo; yellow Schedule button, blue Read a little more button ---------- */
+:focus-visible{outline-color:var(--blue)}
+.bar{background:var(--blue)}
+.top{padding-block:.4rem}
+.top img{height:2.5rem}
+.hero{padding-top:clamp(1.1rem,4.5vh,3rem)}
+.tx small{color:var(--blue)}
+.also a:hover{box-shadow:inset 0 0 0 1.5px var(--blue),0 10px 24px rgba(37,100,147,.16)}
+.mid .bb--dark{background:var(--blue);color:#fff}
 
-    --max: 1180px;
-    --nav-h: 72px;
-  }
+/* ---------- "Read a little more": cream ground, blue bar and labels, yellow for picks and the main action ---------- */
+.adv{position:fixed;inset:0;z-index:20;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--purple);
+  clip-path:circle(0 at var(--x,50%) var(--y,80%));transition:clip-path .62s cubic-bezier(.7,0,.2,1)}
+.adv.is-open{clip-path:circle(160vmax at var(--x,50%) var(--y,80%))}
+.adv::before{content:"";position:fixed;inset:0;z-index:3;background:var(--blue);opacity:0;pointer-events:none}
+.adv__bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.9rem;padding:.55rem max(20px,env(safe-area-inset-right,0px)) .55rem max(20px,env(safe-area-inset-left,0px));background:var(--blue);color:#fff}
+.adv__tag{font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.adv__dots{display:flex;gap:.35rem;margin-right:auto}
+.adv__dots i{width:1.5rem;height:.28rem;border-radius:9px;background:rgba(255,255,255,.3);transition:background .3s}
+.adv__dots i.on{background:var(--gold)}
+.adv__btn{flex:none;white-space:nowrap;border:0;cursor:pointer;background:rgba(255,255,255,.16);border-radius:999px;padding:.4rem .9rem;font-weight:500;font-size:.85rem}
+.adv__btn:hover{background:rgba(255,255,255,.28)}
+.adv__x{width:2.3rem;height:2.3rem;padding:0;font-size:1.35rem;line-height:1}
+.adv__bar :focus-visible{outline-color:#fff}
+.stage{max-width:54rem;margin-inline:auto;padding:clamp(1.25rem,5vh,3.5rem) max(20px,env(safe-area-inset-right,0px)) 4rem max(20px,env(safe-area-inset-left,0px));transition:opacity .2s,transform .2s}
+.stage.is-out{opacity:0;transform:translateY(-18px)}
+.dm{font-size:1rem;color:var(--soft);max-width:36rem}
+.opts{display:grid;gap:.65rem;margin-top:.35rem}
+.opt{display:flex;align-items:center;gap:.9rem;width:100%;text-align:left;cursor:pointer;border-radius:1rem;padding:1rem 1.15rem;border:1.5px solid var(--rule);
+  background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 0/0 100%,#fff;font-weight:400;font-size:1.06rem;line-height:1.35;
+  transition:background-size .34s cubic-bezier(.3,.8,.3,1),transform .18s,border-color .18s,box-shadow .18s,opacity .25s}
+.opt kbd{flex:none;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:.5rem;background:rgba(37,100,147,.12);color:var(--blue);font:600 .8rem var(--sans);transition:background .2s,color .2s}
+.opt:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 22px rgba(37,100,147,.16)}
+.opt.is-picked{background-size:100% 100%,auto;border-color:var(--gold);font-weight:500;transform:none;box-shadow:none}
+.opt.is-picked kbd{background:var(--blue);color:#fff}
+.opt.is-dim{opacity:.3;transform:none;box-shadow:none;pointer-events:none}
+.end{display:grid;gap:1rem;margin-top:.4rem;max-width:42rem}
+.end .bb{width:fit-content}
+.msg{border:1.5px solid var(--rule);border-radius:1rem;padding:1rem 1.15rem;display:grid;gap:.7rem;background:#fff}
+.msg--lead{border-color:var(--blue);box-shadow:0 10px 24px rgba(37,100,147,.14)}
+.msg .h{color:var(--blue);margin:0}
+.msg textarea,.msg input{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5;color:var(--purple);background:var(--paper);border:1.5px solid var(--rule);border-radius:.7rem;padding:.6rem .8rem}
+.msg textarea{display:block;resize:vertical;min-height:5.5rem;field-sizing:content}
+.msg textarea:focus,.msg input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.msg__fields{display:grid;gap:.6rem}
+.msg__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.msg__done{font-weight:400;line-height:1.5}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fine{font-size:.86rem;color:var(--soft)}
+.fine a{color:var(--blue)}
+.fine--err{color:#b3261e;font-weight:500}
+.fine--err a{color:inherit}
+@media (min-width:34rem){.msg__fields{grid-template-columns:1fr 1fr}}
+.pill{border:0;cursor:pointer;border-radius:999px;padding:.5rem 1rem;background:var(--gold);color:var(--purple);font-weight:600;font-size:.88rem}
+.pill[disabled]{opacity:.6;cursor:default}
+.pill--line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.linkish{border:0;background:none;padding:0;cursor:pointer;width:fit-content;font-weight:500;font-size:.98rem;color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.linkish--soft{font-weight:400;font-size:.9rem;color:var(--soft);text-decoration-thickness:1px}
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.talk{display:grid;gap:1.5rem}
+.line{display:grid;gap:.3rem 1.25rem}
+.line>b{font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);padding-top:.5rem}
+.line--you>b{color:var(--soft)}
+.line>p{font-weight:500;font-size:clamp(1.25rem,3vw,1.95rem);line-height:1.3;letter-spacing:-.018em}
+.line .w{display:inline-block}
+.said mark{background:var(--gold);color:var(--purple);padding:.05em .35em;border-radius:.25em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (min-width:44rem){.line{grid-template-columns:4.5rem minmax(0,1fr)}.opts--4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-  html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
-
-  body {
-    font-family:'Poppins','Poppins Fallback',sans-serif;
-    font-weight: 300;
-    color: var(--ink);
-    background: var(--white);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  img { display: block; max-width: 100%; }
-  a { text-decoration: none; color: inherit; }
-
-  /* ── Utility ── */
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-  .tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 12px;
-  }
-  .btn {
-    display: inline-block;
-    font-family:'Poppins','Poppins Fallback',sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    padding: 14px 32px;
-    border-radius: 100px;
-    cursor: pointer;
-    transition: transform .18s, box-shadow .18s, opacity .18s;
-    border: none;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary {
-    background: var(--orange);
-    color: var(--white);
-    box-shadow: 0 4px 20px rgba(254,124,43,.4);
-  }
-  .btn-primary:hover { box-shadow: 0 8px 28px rgba(254,124,43,.5); }
-  .btn-ghost {
-    background: transparent;
-    color: var(--white);
-    border: 2px solid rgba(255,255,255,.4);
-  }
-  .btn-ghost:hover { border-color: rgba(255,255,255,.8); }
-  .btn-dark {
-    background: var(--purple);
-    color: var(--white);
-    box-shadow: 0 4px 20px rgba(52,31,68,.3);
-  }
-  .btn-dark:hover { box-shadow: 0 8px 28px rgba(52,31,68,.4); }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    height: var(--nav-h);
-    display: flex;
-    align-items: center;
-    transition: background .3s, box-shadow .3s;
-  }
-  nav.scrolled {
-    background: rgba(26,16,37,.96);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 1px 0 rgba(255,255,255,.08);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-  }
-  .nav-logo img { height: 48px; }
-  .nav-links {
-    display: flex;
-    gap: 36px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 14px;
-    font-weight: 500;
-    color: rgba(255,255,255,.75);
-    transition: color .18s;
-  }
-  .nav-links a:hover { color: #fff; }
-  .nav-cta { margin-left: 24px; }
-
-  /* mobile menu */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-  }
-  .hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: #fff;
-    border-radius: 2px;
-    transition: all .25s;
-  }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: var(--nav-h);
-    left: 0; right: 0;
-    background: rgba(26,16,37,.98);
-    backdrop-filter: blur(12px);
-    padding: 24px 32px 32px;
-    flex-direction: column;
-    gap: 20px;
-    z-index: 99;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    font-size: 18px;
-    font-weight: 500;
-    color: rgba(255,255,255,.85);
-  }
-
-  @media (max-width: 768px) {
-    .nav-links, .nav-cta { display: none; }
-    .hamburger { display: flex; }
-  }
-
-  @media (max-width: 600px) {
-    #proof-strip .logo-track img { height: 26px; }
-    #proof-strip .logo-track { gap: 18px 26px; }
-    #proof-strip .logo-marquee { padding: 0 16px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .footer-links { flex-wrap: wrap; gap: 16px; }
-  }
-
-  /* ── HERO ── */
-  #hero {
-    min-height: 100vh;
-    background: var(--purple);
-    background-image:
-      radial-gradient(ellipse 80% 60% at 70% 30%, rgba(37,100,147,.45) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(229,52,11,.12) 0%, transparent 55%);
-    display: flex;
-    align-items: center;
-    padding-top: var(--nav-h);
-    position: relative;
-    overflow: hidden;
-  }
-  #hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 120px;
-    background: linear-gradient(to bottom, transparent, var(--white));
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 80px;
-    align-items: center;
-    padding: 48px 0 80px;
-    position: relative;
-    z-index: 1;
-  }
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 24px;
-    height: 2px;
-    background: var(--gold);
-    border-radius: 2px;
-  }
-  .hero-h1 {
-    font-size: clamp(40px, 5vw, 68px);
-    font-weight: 800;
-    line-height: 1.05;
-    color: #fff;
-    margin-bottom: 28px;
-    text-wrap: pretty;
-  }
-  .hero-h1 em {
-    font-style: normal;
-    color: var(--gold);
-  }
-  .hero-sub {
-    font-size: 18px;
-    font-weight: 300;
-    line-height: 1.65;
-    color: rgba(255,255,255,.72);
-    margin-bottom: 16px;
-    max-width: 520px;
-  }
-  .hero-pricing-note {
-    font-size: 13px;
-    font-weight: 500;
-    color: rgba(255,255,255,.45);
-    margin-bottom: 40px;
-  }
-  .hero-pricing-note strong { color: rgba(255,255,255,.7); font-weight: 600; }
-  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .hero-process-img {
-    width: 100%;
-    height: auto;
-    max-width: 420px;
-    filter: drop-shadow(0 20px 60px rgba(0,0,0,.4));
-    animation: floatUp 3.5s ease-in-out infinite alternate;
-  }
-  @keyframes floatUp {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-12px); }
-  }
-  @keyframes bounceDown {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50%       { transform: translateX(-50%) translateY(6px); }
-  }
-
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding: 80px 0 120px; }
-    .hero-visual { order: -1; }
-    .hero-process-img { max-width: 320px; }
-  }
-
-  /* ── LOGO STRIP ── */
-  #proof-strip {
-    background: #fff;
-    padding: 32px 0 30px;
-    border-top: 1px solid rgba(52,31,68,.08);
-    border-bottom: 1px solid rgba(52,31,68,.08);
-  }
-  .logo-tag { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 18px; }
-  .logo-marquee { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  .logo-track { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 44px; list-style: none; margin: 0; padding: 0; }
-  .logo-track li { flex: 0 0 auto; display: flex; align-items: center; }
-  .logo-track img { height: 32px; width: auto; display: block; }
-
-  /* ── PROBLEM ── */
-  #problem {
-    padding: 120px 0;
-    background: var(--white);
-  }
-  .problem-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-  .problem-left h2 {
-    font-size: clamp(30px, 3.5vw, 46px);
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--purple);
-    margin-bottom: 32px;
-    text-wrap: pretty;
-  }
-  .problem-left h2 em {
-    font-style: normal;
-    color: var(--orange);
-  }
-  .problem-items { display: flex; flex-direction: column; gap: 20px; }
-  .problem-item {
-    display: flex;
-    gap: 16px;
-    align-items: flex-start;
-    padding: 20px 24px;
-    border-radius: var(--r-md);
-    border: 1px solid var(--border);
-    background: var(--white);
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .problem-item:hover {
-    border-color: rgba(229,52,11,.25);
-    box-shadow: 0 4px 20px rgba(229,52,11,.06);
-  }
-  .problem-icon {
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    object-fit: contain;
-  }
-  .problem-item-text { font-size: 15px; line-height: 1.65; color: var(--muted); }
-  .problem-item-text strong { color: var(--ink); font-weight: 600; }
-
-  @media (max-width: 768px) {
-    .problem-grid { grid-template-columns: 1fr; gap: 48px; }
-  }
-
-  /* ── OUTCOMES ── */
-  #outcomes { padding: 100px 0; background: var(--white); }
-  .outcomes-header { max-width: 640px; margin-bottom: 44px; }
-  .outcomes-header h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; color: var(--purple); margin-bottom: 12px; text-wrap: pretty; }
-  .outcomes-header p { font-size: 16px; color: var(--muted); line-height: 1.6; }
-  .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .outcome-card { display: flex; flex-direction: column; gap: 10px; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 30px 28px; text-decoration: none; color: var(--ink); transition: box-shadow .2s, transform .2s, border-color .2s; }
-  .outcome-card:hover { box-shadow: 0 12px 40px rgba(52,31,68,.1); transform: translateY(-2px); border-color: rgba(254,124,43,.35); }
-  .outcome-stat { font-size: clamp(26px, 2.6vw, 34px); font-weight: 800; color: var(--orange); line-height: 1.05; letter-spacing: -.01em; }
-  .outcome-stat--words { font-size: clamp(20px, 2vw, 24px); color: var(--purple); line-height: 1.2; }
-  .outcome-brand { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--purple); }
-  .outcome-card p { font-size: 14px; line-height: 1.65; color: var(--muted); flex: 1; }
-  .outcome-card p strong { color: var(--ink); font-weight: 600; }
-  .outcome-card q { font-style: italic; color: var(--ink); }
-  .outcome-role { font-size: 13px; font-weight: 600; color: var(--purple); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; }
-  .outcome-role::after { content: " →"; color: var(--orange); }
-  @media (max-width: 900px) { .outcomes-grid { grid-template-columns: 1fr; } #outcomes { padding: 72px 0; } }
-
-  /* ── SLIM HOME ── */
-  .problem-fit { font-size: 15px; line-height: 1.65; color: var(--muted); max-width: 520px; }
-  .outcomes-header { max-width: 860px; margin: 0 auto 40px; text-align: center; }
-  .outcomes-pull { margin: 8px auto 0; max-width: 860px; }
-  .outcomes-pull p { font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; line-height: 1.35; color: var(--purple); text-wrap: pretty; }
-  .outcomes-pull p em { font-style: normal; color: var(--orange); }
-  .outcomes-pull p.outcomes-pull-by { margin-top: 14px; font-size: 14px; font-weight: 400; color: var(--muted); }
-  .outcomes-pull p.outcomes-pull-by a { color: var(--purple); border-bottom: 1px solid var(--gold); }
-  .outcomes-cta { text-align: center; margin-top: 36px; }
-  #services { padding: 100px 0; }
-  .services-slim { max-width: 760px; margin: 0 auto; text-align: center; }
-  .services-slim h2 { font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; color: #fff; margin: 0 0 18px; text-wrap: pretty; }
-  .services-slim p { font-size: 17px; font-weight: 300; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 28px; }
-  .services-where { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 14px; }
-  .services-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .services-links a { display: inline-block; padding: 11px 20px; border-radius: 100px; border: 1px solid rgba(255,255,255,.3); color: #fff; font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
-  .services-links a:hover { background: var(--gold); color: var(--purple); border-color: var(--gold); }
-  .notes-links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; }
-  .notes-links .notes-all { margin-top: 0; }
-  @media (max-width: 768px) { #services { padding: 72px 0; } .outcomes-header { text-align: left; } }
-  .method-tag { color: var(--gold); }
-  .cs-body {
-    display: none;
-    padding: 32px 36px;
-    background: #fafafa;
-  }
-  .cs-body.open { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
-  .cs-toggle {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(52,31,68,.07);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background .2s, transform .3s;
-    flex-shrink: 0;
-  }
-  .cs-toggle svg { transition: transform .3s; }
-  .cs-toggle.open { background: var(--purple); }
-  .cs-toggle.open svg { transform: rotate(180deg); }
-  .cs-toggle.open svg path { stroke: #fff; }
-
-  @media (max-width: 768px) {
-    .cs-body.open { grid-template-columns: 1fr; }
-  }
-
-  /* ── PRICING ── */
-  #pricing {
-    padding: 120px 0;
-    background: var(--cream);
-  }
-  .pricing-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .pricing-left h2 {
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 700;
-    color: var(--purple);
-    margin-bottom: 20px;
-    text-wrap: pretty;
-  }
-  .pricing-left p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--muted);
-    margin-bottom: 28px;
-  }
-  .pricing-range-card {
-    background: var(--white);
-    border: 1px solid rgba(52,31,68,.12);
-    border-radius: var(--r-lg);
-    padding: 36px;
-    position: relative;
-    overflow: hidden;
-  }
-  .pricing-range-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--orange), var(--gold));
-  }
-  .pricing-amount {
-    font-size: 42px;
-    font-weight: 800;
-    color: var(--purple);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-  .pricing-period {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--muted);
-    margin-bottom: 24px;
-  }
-  .pricing-details { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
-  .pricing-detail {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    font-size: 14px;
-    color: var(--ink);
-    line-height: 1.5;
-  }
-  .pricing-check { color: var(--orange); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
-  .pricing-factors {
-    padding: 16px 20px;
-    background: rgba(52,31,68,.04);
-    border-radius: var(--r-sm);
-    font-size: 13px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-  .pricing-factors strong { color: var(--purple); font-weight: 600; }
-
-  @media (max-width: 768px) {
-    .pricing-inner { grid-template-columns: 1fr; gap: 48px; }
-  }
-
-  /* ── ABOUT ── */
-  #about {
-    padding: 120px 0;
-    background: var(--white);
-  }
-  .about-inner {
-    display: grid;
-    grid-template-columns: 420px 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-  .about-photo-wrap {
-    position: relative;
-  }
-  .about-photo-placeholder {
-    width: 100%;
-    aspect-ratio: 4/5;
-    background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
-    border-radius: var(--r-lg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    position: relative;
-    overflow: hidden;
-  }
-  .about-photo-placeholder img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .about-photo-badge {
-    position: absolute;
-    bottom: -16px;
-    right: -16px;
-    background: var(--gold);
-    border-radius: var(--r-md);
-    padding: 14px 20px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--purple);
-    box-shadow: 0 8px 24px rgba(0,0,0,.15);
-    white-space: nowrap;
-  }
-  .about-right h2 {
-    font-size: clamp(28px, 3.5vw, 44px);
-    font-weight: 700;
-    color: var(--purple);
-    margin-bottom: 24px;
-    text-wrap: pretty;
-  }
-  .about-right p {
-    font-size: 16px;
-    line-height: 1.75;
-    color: var(--muted);
-    margin-bottom: 20px;
-  }
-  .about-right p strong { color: var(--purple); font-weight: 600; }
-  .about-right p em { color: var(--orange); font-style: normal; font-weight: 600; }
-  .about-network {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 20px;
-    background: var(--cream);
-    border-radius: var(--r-md);
-    margin-bottom: 32px;
-    font-size: 14px;
-    font-weight: 300;
-    color: var(--muted);
-    line-height: 1.5;
-  }
-  .about-network img { width: 32px; flex-shrink: 0; }
-  .about-more { display: inline-block; margin-left: 18px; color: var(--purple); font-weight: 500; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--gold); }
-  .about-more:hover { border-bottom-color: var(--orange); }
-  @media (max-width: 520px) { .about-more { display: block; margin: 14px 0 0; } }
-
-  @media (max-width: 900px) {
-    .about-inner { grid-template-columns: 1fr; gap: 48px; }
-    .about-photo-wrap { max-width: 360px; }
-  }
-
-  /* ── FINAL CTA ── */
-  #final-cta {
-    padding: 120px 0;
-    background: var(--purple);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  #final-cta::before {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 800px; height: 800px;
-    background: radial-gradient(circle, rgba(37,100,147,.3) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  #final-cta .wrap { position: relative; z-index: 1; }
-  .cta-eyebrow {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 20px;
-  }
-  #final-cta h2 {
-    font-size: clamp(32px, 4.5vw, 56px);
-    font-weight: 800;
-    color: #fff;
-    margin-bottom: 20px;
-    line-height: 1.1;
-    text-wrap: pretty;
-  }
-  #final-cta p {
-    font-size: 18px;
-    font-weight: 300;
-    color: rgba(255,255,255,.65);
-    max-width: 500px;
-    margin: 0 auto 40px;
-    line-height: 1.65;
-  }
-  .cta-referral-note {
-    margin-top: 24px;
-    font-size: 14px;
-    font-weight: 300;
-    color: rgba(255,255,255,.4);
-    font-style: italic;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    background: var(--ink);
-    padding: 48px 0 36px;
-  }
-  .footer-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .footer-logo img { height: 44px; opacity: .7; }
-  .footer-links {
-    display: flex;
-    gap: 28px;
-    list-style: none;
-  }
-  .footer-links a {
-    font-size: 13px;
-    color: rgba(255,255,255,.4);
-    transition: color .2s;
-  }
-  .footer-links a:hover { color: rgba(255,255,255,.8); }
-  .footer-links a.li { display:inline-flex; align-items:center; }
-  .footer-links a.li svg { width:18px; height:18px; fill:currentColor; display:block; }
-  .footer-copy {
-    font-size: 12px;
-    color: rgba(255,255,255,.25);
-    width: 100%;
-    text-align: center;
-    margin-top: 24px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,.06);
-  }
-
-  /* ── SEATS ── */
-  #services { padding: 120px 0; background: var(--purple); position: relative; overflow: hidden; }
-  .hero-h1--long { font-size: clamp(34px, 4.3vw, 58px); line-height: 1.08; }
-  @media (max-width: 768px) { #services { padding: 80px 0; } }
-
-  /* ── NOTES ── */
-  #notes { padding: 90px 0 20px; background: var(--cream); }
-  .notes-header h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; color: var(--purple); margin-bottom: 28px; }
-  .notes-list { list-style: none; display: flex; flex-direction: column; gap: 12px; max-width: 860px; }
-  .notes-list li { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-md); padding: 18px 22px; }
-  .notes-list a { color: var(--purple); font-weight: 600; font-size: 17px; }
-  .notes-date { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .notes-hook { display: block; color: var(--ink); font-size: 14px; margin-top: 8px; line-height: 1.5; }
-  .notes-all { display: inline-block; margin-top: 18px; color: var(--blue); font-weight: 600; }
+@media (max-width:34rem){.adv__tag{font-size:.68rem;letter-spacing:.06em}.adv__dots i{width:.9rem}.adv__bar #again{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .big mark{animation:sweep .7s .5s cubic-bezier(.3,.8,.3,1) both}
+  .by{animation:rise .6s .25s both}
+  .me{animation:rise .7s 1.25s cubic-bezier(.2,.8,.2,1) both}
+  .also{animation:rise .7s 1.55s both}
+  .is-in [data-r]{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*65ms)}
+  .line{animation:rise .4s both}
+  .line .w{animation:rise .38s both;animation-delay:calc(var(--i,0)*30ms)}
+  .adv.is-open::before{animation:flood .8s both}
+  @keyframes sweep{from{background-size:0 66%}to{background-size:100% 66%}}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes flood{0%,40%{opacity:1}100%{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.adv,.stage,.opt,.bb{transition:none}}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TR4S2MZM"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<header class="bar"><div class="top wrap">
+  <img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150" />
+</div></header>
+<main class="hero">
+ <h1 class="sr">Logan Ice, Founder and Fractional Growth Advisor at The Growth Den</h1>
+ <div class="wrap">
+  <blockquote class="big">&ldquo;I would have paid <mark>20x</mark> for an agency for the same engagement, and probably a worse outcome.&rdquo;</blockquote>
+  <p class="by"><img class="co" src="/uploads/logos/autobrush.webp" alt="Autobrush" width="309" height="44" /><i></i><span><b>Ari Ziskin</b>SVP of Marketing, Autobrush</span></p>
+ </div>
+ <section class="mid" aria-label="Logan Ice"><div class="wrap me">
+    <img src="/uploads/logan-ice-800.webp" srcset="/uploads/logan-ice-160.webp 160w, /uploads/logan-ice-800.webp 533w" sizes="100px" alt="Logan Ice" width="533" height="800" />
+    <div>
+      <p class="say">Ari was talking about working with me. I'm Logan Ice, and you'd be getting <u>the same person</u> she did.</p>
+    </div>
+    <div class="go">
+        <a class="bb bb--gold" id="book" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" rel="noopener"><span><small>Ready to talk?</small>Schedule time with me</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="bb bb--dark" id="start" type="button"><span><small>Got a minute?</small>Read a little more</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+ </div></section>
+ <div class="wrap">
+  <nav class="also" aria-label="More from Logan">
+    <a href="/notes-from-the-den/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+      <span class="tx"><small>Notes from the Den</small><span>Read what I'm <em>writing</em> about these days</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="/labs/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.2A1.9 1.9 0 0 0 6.2 21h11.6a1.9 1.9 0 0 0 1.6-2.8L14 9.5V3"/><path d="M7.5 15h9"/></svg></span>
+      <span class="tx"><small>The Lab</small><span>See the cool things I've been <em>building</em></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+ </div>
+</main>
+<footer class="foot wrap">© 2026 The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a> · <a href="https://www.linkedin.com/in/loganice" target="_blank" rel="noopener">LinkedIn</a></footer>
 
-<!-- NAV -->
-<nav id="main-nav">
-  <div class="wrap nav-inner">
-    <a href="#" class="nav-logo">
-      <img src="uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" />
-    </a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="/notes/">Notes</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-    <a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-primary nav-cta">Let's Talk</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+<div class="adv" id="adv" role="dialog" aria-modal="true" aria-label="Read a little more" hidden>
+  <div class="adv__bar">
+    <span class="adv__tag">A little more</span>
+    <span class="adv__dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button class="adv__btn" id="again" type="button" hidden>Start over</button>
+    <button class="adv__btn adv__x" id="close" type="button" aria-label="Close">&times;</button>
   </div>
-</nav>
-
-<div class="mobile-menu" id="mobile-menu">
-  <a href="#services" onclick="closeMobile()">Services</a>
-  <a href="#pricing" onclick="closeMobile()">Pricing</a>
-  <a href="/notes/" onclick="closeMobile()">Notes</a>
-  <a href="#about" onclick="closeMobile()">About</a>
-  <a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-primary" onclick="closeMobile()">Let's Talk</a>
+  <div class="stage" id="stage"></div>
 </div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="wrap">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <div class="hero-eyebrow">Fractional Growth Advisor</div>
-        <h1 class="hero-h1 hero-h1--long">
-          A growth advisor who handles <em>strategy</em> and takes <em>execution</em> off your plate.
-        </h1>
-        <p class="hero-sub">
-          Strategic growth advisory with the execution built in. I work out what's actually going on with your growth, then do the work alongside your team instead of handing you a deck.
-        </p>
-        <p class="hero-pricing-note">
-          <strong>From $7,500/month</strong> &nbsp;·&nbsp; strategy and execution included
-        </p>
-        <div class="hero-ctas">
-          <a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-primary">Let's See If We're a Fit</a>
-          <a href="#services" class="btn btn-ghost">Services</a>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <img
-          src="uploads/Growth_Den__Illustration_Process.webp"
-          alt="The Growth Den: from problems to systems"
-          class="hero-process-img" width="900" height="225" fetchpriority="high"
-        />
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LOGO STRIP -->
-<div id="proof-strip" aria-label="Brands and teams Logan has worked with">
-  <div class="wrap"><div class="logo-tag">Brands and teams I've worked with</div></div>
-  <div class="logo-marquee">
-    <ul class="logo-track"><li><img src="uploads/logos/autobrush.webp" alt="Autobrush" loading="lazy" width="309" height="44" /></li><li><img src="uploads/logos/knownwell.webp" alt="Knownwell" loading="lazy" width="393" height="44" /></li><li><img src="uploads/logos/nifty.webp" alt="Nifty Marketing" loading="lazy" width="149" height="44" /></li><li><img src="uploads/logos/sentic.webp" alt="Sentic" loading="lazy" width="191" height="44" /></li><li><img src="uploads/logos/bucket-list.webp" alt="Bucket List Creative" loading="lazy" width="119" height="44" /></li><li><img src="uploads/logos/begin.webp" alt="BEGiN" loading="lazy" width="195" height="44" /></li><li><img src="uploads/logos/little-passports.webp" alt="Little Passports" loading="lazy" width="136" height="44" /></li><li><img src="uploads/logos/homer.webp" alt="HOMER" loading="lazy" width="44" height="44" /></li><li><img src="uploads/logos/codespark.webp" alt="codeSpark Academy" loading="lazy" width="165" height="44" /></li><li><img src="uploads/logos/grovelight.webp" alt="Grovelight" loading="lazy" width="351" height="44" /></li><li><img src="uploads/logos/yazny.webp" alt="Yazny" loading="lazy" width="180" height="44" /></li><li><img src="uploads/logos/cumulus.webp" alt="The Cumulus Coffee Company" loading="lazy" width="111" height="44" /></li><li><img src="uploads/logos/trizub.webp" alt="Trizub AI" loading="lazy" width="116" height="44" /></li><li><img src="uploads/logos/nerdy.webp" alt="Nerdy (Varsity Tutors)" loading="lazy" width="108" height="44" /></li><li><img src="uploads/logos/slalom.webp" alt="Slalom" loading="lazy" width="175" height="44" /></li><li><img src="uploads/logos/wuffes.webp" alt="Wuffes" loading="lazy" width="183" height="44" /></li><li><img src="uploads/logos/equifax.webp" alt="Equifax Workforce Solutions" loading="lazy" width="293" height="44" /></li></ul>
-  </div>
-</div>
-
-<!-- PROBLEM -->
-<section id="problem">
-  <div class="wrap">
-    <div class="problem-grid">
-      <div class="problem-left reveal">
-        <div class="tag">Sound familiar?</div>
-        <h2>You need someone who can<br/><em>think and do.</em><br/>The usual options pick one.</h2>
-        <p class="problem-fit">This is for growth-stage DTC and e-commerce brands, roughly $5M to $80M, with a real marketing budget and nobody senior owning the number. Under $3M, or just want a strategy deck? Probably not me, and I'd rather say so now than on a call.</p>
-      </div>
-      <div class="problem-items reveal">
-        <div class="problem-item">
-          <img class="problem-icon" src="uploads/Growth_Den__Icon_Money.png" alt="Money icon: a full-time hire takes months" loading="lazy" decoding="async" />
-          <p class="problem-item-text">
-            <strong>A full-time marketing leader takes months to find</strong> and you're not ready for that commitment — or you don't even know what you'd have them do yet. I'm up and running in two weeks.
-          </p>
-        </div>
-        <div class="problem-item">
-          <img class="problem-icon" src="uploads/Growth_Den__Icon_Social_Post.png" alt="Social post icon: agencies do the work for you" loading="lazy" decoding="async" />
-          <p class="problem-item-text">
-            <strong>Agencies do the work for you</strong> and take it with them when the contract ends. You're renting results, not building capability.
-          </p>
-        </div>
-        <div class="problem-item">
-          <img class="problem-icon" src="uploads/Growth_Den__Icon_person.png" alt="Person icon: a growth lead stretched thin" loading="lazy" decoding="async" />
-          <p class="problem-item-text">
-            <strong>Your growth lead is stretched thin.</strong> They're great, but they can't set strategy, run creative and live in Ads Manager all at once.
-          </p>
-        </div>
-        <div class="problem-item">
-          <img class="problem-icon" src="uploads/Growth_Den__Icon_X.png" alt="X icon: consultants who advise but don't execute" loading="lazy" decoding="async" />
-          <p class="problem-item-text">
-            <strong>Consultants tell you what to do</strong> and bill you for the advice. The doing still falls on you.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OUTCOMES -->
-<section id="outcomes">
-  <div class="wrap">
-    <div class="outcomes-header reveal">
-      <div class="tag">What the work actually produced</div>
-      <blockquote class="outcomes-pull">
-        <p>"It's such a gift to get to work with someone who can lead both strategy and execution. <em>I would have paid 20x for an agency for the same engagement, and probably a worse outcome.</em>"</p>
-        <p class="outcomes-pull-by">Ari Ziskin, Head of Marketing, <a href="https://www.autobrush.com/" target="_blank" rel="noopener">Autobrush</a></p>
-      </blockquote>
-    </div>
-    <div class="outcomes-grid reveal">
-      <a class="outcome-card" href="fractional-head-of-growth/">
-        <div class="outcome-stat">$14M → $40M+</div>
-        <div class="outcome-brand">Wuffes</div>
-        <p>Led growth and marketing for a bootstrapped pet supplement brand while it nearly tripled. 28 of the company's 42 people were in my org.</p>
-        <span class="outcome-role">Head of Growth, in-house</span>
-      </a>
-      <a class="outcome-card" href="meta-media-buyer/">
-        <div class="outcome-stat outcome-stat--words">Clarity into every decision</div>
-        <div class="outcome-brand">Autobrush</div>
-        <p>Strategy and execution, from me, for a kids' oral health brand. <q>For the first time in our business, I feel like I have clarity into every important decision.</q></p>
-        <span class="outcome-role">Media buyer · strategy + execution</span>
-      </a>
-      <a class="outcome-card" href="fractional-head-of-growth/">
-        <div class="outcome-stat">3x ramp enabled</div>
-        <div class="outcome-brand">Knownwell</div>
-        <p>Came to me with a goal of tripling ad spend. Brought in as a strategic advisor to make sure the systems were built and understood well enough to handle that kind of scale.</p>
-        <span class="outcome-role">Strategic advisor · systems for scale</span>
-      </a>
-    </div>
-    <div class="outcomes-cta reveal"><a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-primary">Let's See If We're a Fit</a></div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="services-slim reveal">
-      <div class="tag method-tag">What I do</div>
-      <h2>Strategic growth advisory with built-in execution.</h2>
-      <p>I'm one person, not a department. I come in as a strategic growth advisor, work out what's actually going on, and then do the work alongside your team: the plan, the ads, the creative, the reporting, the hiring. Same deal every time, from $7,500 a month, and whatever gets built stays yours.</p>
-      <div class="services-where">Where I'm usually needed most</div>
-      <ul class="services-links">
-        <li><a href="fractional-head-of-growth/">Growth strategy</a></li>
-        <li><a href="fractional-head-of-creative/">Creative</a></li>
-        <li><a href="meta-media-buyer/">Media buying</a></li>
-        <li><a href="marketing-team-builder/">Team &amp; systems</a></li>
-        <li><a href="interim-head-of-marketing/">Interim head of marketing</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="pricing-inner">
-      <div class="pricing-left reveal">
-        <div class="tag">Transparent pricing</div>
-        <h2>No mystery. No "let's hop on a call to discuss budget."</h2>
-        <p>Most people in this space show no pricing at all. I'd rather you know the ballpark now than waste either of our time. There's no built-in exit date, either. <strong style="color:var(--purple); font-weight:600;">Clients keep me around because the work gets done and they like working with me.</strong></p>
-      </div>
-      <div class="pricing-right reveal">
-        <div class="pricing-range-card">
-          <div class="pricing-amount">$7,500+</div>
-          <div class="pricing-period">per month &nbsp;·&nbsp; strategy and execution included</div>
-          <div class="pricing-details">
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>Strategy and execution from the same senior person</span></div>
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>Plans, dashboards, creative workflows and playbooks your team owns</span></div>
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>Weekly working sessions with you and your team</span></div>
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>AI tooling built into how your team works, and training on it</span></div>
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>Access to my vetted specialist network when the work calls for it</span></div>
-            <div class="pricing-detail"><span class="pricing-check">✓</span><span>Ad spend and software stay in your accounts, never marked up</span></div>
-          </div>
-          <div class="pricing-factors">
-            <strong>Where it lands above $7,500 depends on:</strong> how much of the function I'm covering, how much building is involved, and whether specialist support is needed. Interim head of marketing covers the whole function and is scoped to the size of the team and budget. Bigger go-to-market programs are scoped separately.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="about-inner">
-      <div class="about-photo-wrap reveal">
-        <div class="about-photo-placeholder" style="background:none;overflow:hidden;">
-          <img src="uploads/logan-ice-800.webp" alt="Logan Ice" style="width:100%;height:100%;object-fit:cover;opacity:1;" width="533" height="800" loading="lazy" />
-        </div>
-        <div class="about-photo-badge">Logan Ice<br/><span style="font-weight:400;font-size:11px;">Founder & Fractional Growth Advisor</span></div>
-      </div>
-      <div class="about-right reveal">
-        <div class="tag">About</div>
-        <h2>Strategy and execution, from the same person.</h2>
-        <p>
-          I'm <strong>Logan Ice</strong>. I've spent my career in growth at P&amp;G, Varsity Tutors (Series A through C, three cities to an international brand, later a $1.4B IPO), Slalom, Little Passports, Wuffes (where we went from $14M to $40M+) and Equifax. Now I run The Growth Den out of St. Louis.
-        </p>
-        <p>
-          What I kept noticing is that brands don't usually need another full-time leader. They need someone good who can plug in, figure out what's actually going on, and then go do something about it. <em>Sometimes that's strategy, sometimes it's creative, and sometimes it's rolling up my sleeves in Ads Manager.</em>
-        </p>
-        <p>
-          I build a lot with AI, and I teach teams to build with it too. But the part that matters most is still human: sitting in the meeting and noticing why the founder is really asking for "more ads."
-        </p>
-        <div class="about-network">
-          <img src="uploads/Growth_Den__Icon_Location_Pin.png" alt="Location pin icon: St. Louis, Missouri" loading="lazy" decoding="async" />
-          <span>Based in St. Louis &nbsp;·&nbsp; Working with growth-stage DTC and e-commerce brands &nbsp;·&nbsp; Mostly referral-driven, which probably explains why you're here</span>
-        </div>
-        <a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-dark">Work With Me</a>
-        <a href="/logan/" class="about-more">The longer version of who I am →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NOTES -->
-<section id="notes">
-  <div class="wrap">
-    <div class="notes-header reveal">
-      <div class="tag">Notes from the Den</div>
-      <h2>What I'm writing about lately.</h2>
-    </div>
-    <ul class="notes-list reveal"><!-- NOTES:START --><li><a href="/notes/on-cavemen-and-camels/">On Cavemen and Camels</a> <span class="notes-date">November 12, 2026</span><span class="notes-hook">Read this if you want a caveman&#x27;s opinion of your CPMs, and a camel in your cubicle.</span></li><li><a href="/notes/roll-for-role-models/">Roll for Role Models 🎲</a> <span class="notes-date">November 6, 2026</span><span class="notes-hook">Read this if you&#x27;ve got friends you keep meaning to see and no good excuse to text them.</span></li><li><a href="/notes/make-the-cow-a-sphere/">Make the cow a sphere</a> <span class="notes-date">October 29, 2026</span><span class="notes-hook">Read this if you want to see how I take a problem apart before I touch anything in the ad account.</span></li><!-- NOTES:END --></ul>
-    <div class="notes-links">
-      <a class="notes-all" href="/notes/">All notes →</a>
-      <a class="notes-all" href="/notes/#straight-answers">Straight answers to the questions people ask before hiring me →</a>
-    </div>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section id="final-cta">
-  <div class="wrap">
-    <div class="cta-eyebrow">Ready?</div>
-    <h2>If someone sent you here,<br/>they probably already told you I'm good.</h2>
-    <p>Let's find out if we're a fit — and if the timing is right. No pitch deck. Just a conversation.</p>
-    <a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank" class="btn btn-primary" style="font-size:17px; padding:18px 44px;">Let's Talk</a>
-    <p class="cta-referral-note" style="margin-top:32px;">Or reach out directly — I read every message myself.</p>
-    <a href="mailto:logan@thegrowthden.com" class="btn btn-ghost" style="margin-top:16px;">Email Me</a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="wrap">
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <img src="uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" />
-      </div>
-      <ul class="footer-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="/notes/">Notes</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></li>
-        <li><a class="li" href="https://www.linkedin.com/in/loganice" target="_blank" rel="noopener" aria-label="Logan Ice on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
-      </ul>
-    </div>
-    <p class="footer-copy">© 2026 The Growth Den. All rights reserved. &nbsp;·&nbsp; Logan Ice, Founder</p>
-  </div>
-</footer>
 
 <script>
-// ── Nav scroll ──
-const nav = document.getElementById('main-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-});
-nav.classList.toggle('scrolled', window.scrollY > 40);
+(function () {
+  var CAL = 'https://calendar.app.google/dy8683mNDXyWAkPo9', EMAIL = 'logan@thegrowthden.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;   /* same relay the contact window on the other pages uses */
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var $ = function (id) { return document.getElementById(id); };
+  var adv = $('adv'), stage = $('stage'), startBtn = $('start');
+  var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function track(ev, data) { try { window.dataLayer = window.dataLayer || []; var o = { event: ev }; for (var k in (data || {})) o[k] = data[k]; window.dataLayer.push(o); } catch (_) {} }
 
-// ── Mobile menu ──
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobile-menu');
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
-});
-function closeMobile() { mobileMenu.classList.remove('open'); }
+  var QS = [
+    { key: 'q1', ask: "OK - What's going on with growth right now?", opts: [
+      { id: 'cac', label: 'CAC keeps going up', clause: 'our CAC keeps going up',
+        reply: "I'd start with an audit, understand your creative velocity and where the funnel is leaking. I can buy media hands on and own the relationship with creative teams or build it myself." },
+      { id: 'flat', label: 'Growth has stagnated', clause: 'our growth has stagnated',
+        reply: "Time to look cross-channel and see how cash is being distributed. We have to understand the whole picture first from Contribution Margin to MER before we trust a single platform's metrics." },
+      { id: 'outside', label: 'We need outside expertise', clause: 'we need outside expertise',
+        reply: "Let's pick a timeframe - 3 months or 6 - and I'll help run the team, build the scaffolding for success, and help you bring in the right permanent hire." },
+      { id: 'team', label: 'My team is good but stretched too thin', clause: 'my team is good but stretched too thin',
+        reply: "My Why to working is that I help other people do what they do best, better. I can embed to augment and accelerate your team." } ] },
+    { key: 'q2', ask: 'Who handles the marketing day to day?', opts: [
+      { id: 'agency', label: 'An agency does.', clause: 'an agency handles our marketing day to day',
+        reply: "We'd look at the account together first, and then decide whether I work alongside them or take the work on myself." },
+      { id: 'inhouse', label: 'A small team in house.', clause: 'a small team in house handles our marketing day to day',
+        reply: "I'd work right next to them, and they'd keep everything we build." },
+      { id: 'me', label: 'Mostly me.', clause: 'I handle most of the marketing myself',
+        reply: "Then the first thing I'd do is take the day-to-day off your plate." } ] },
+    { key: 'q3', ask: 'How soon do you want to do something about it?', opts: [
+      { id: 'asap', label: 'As soon as possible', clause: "I'd like to get going as soon as possible", lead: 'schedule',
+        reply: "Here's a link to schedule time with me. I can talk as early as tomorrow. Let's get this solved, together." },
+      { id: 'soon', label: 'Soon', clause: "I'd like to get going soon", lead: 'send',
+        reply: "Drop me these answers with one click - I'd love to get the ball rolling." },
+      { id: 'eval', label: 'Still in the evaluation phase', clause: "I'm still in the evaluation phase", lead: 'line',
+        reply: "I like meeting new people. Drop me a line and we can grab a virtual coffee to connect, no pressure at all." } ] }
+  ];
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function message(got) { return 'Hi Logan. Right now ' + got[0].clause + ', and ' + got[1].clause + '. ' + got[2].clause + '.'; }
 
-// ── Case study toggle ──
-function toggleCS(header) {
-  const body = header.nextElementSibling;
-  const toggle = header.querySelector('.cs-toggle');
-  const isOpen = body.classList.contains('open');
-  // Close all
-  document.querySelectorAll('.cs-body').forEach(b => b.classList.remove('open'));
-  document.querySelectorAll('.cs-toggle').forEach(t => t.classList.remove('open'));
-  if (!isOpen) {
-    body.classList.add('open');
-    toggle.classList.add('open');
+  function opts(q) {
+    return '<div class="opts opts--' + q.opts.length + '">' + q.opts.map(function (o, i) {
+      return '<button class="opt" type="button" data-pick="' + q.key + ':' + o.id + '"><kbd aria-hidden="true">' + (i + 1) + '</kbd><span>' + esc(o.label) + '</span></button>';
+    }).join('') + '</div>';
   }
-}
+  /* the ending leads with whatever the third answer asked for: the calendar, the ready-made message, or a plain "drop me a line" */
+  function ending(lead, msg) {
+    var first = lead === 'schedule';
+    var sched = first
+      ? '<a class="bb bb--gold" href="' + CAL + '" target="_blank" rel="noopener"><span><small>It opens in a new tab</small>Schedule time with me</span>' + ARROW + '</a>'
+      : '<a class="linkish" href="' + CAL + '" target="_blank" rel="noopener">Or schedule time with me</a>';
+    var head = first ? 'Or send me your answers' : lead === 'send' ? 'Your answers, ready to send' : 'Drop me a line';
+    var form = '<form class="msg' + (first ? '' : ' msg--lead') + '" id="send" novalidate><p class="h">' + head + '</p>' +
+      '<label class="sr" for="m-text">Your message to Logan</label><textarea id="m-text" name="message" rows="4">' + esc(msg) + '</textarea>' +
+      '<div class="msg__fields"><input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required />' +
+      '<input name="email" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required /></div>' +
+      '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>' +
+      '<p class="fine fine--err" role="alert" hidden></p>' +
+      '<div class="msg__row"><button class="pill' + (first ? ' pill--line' : '') + '" type="submit">Send my answers</button>' +
+      '<span class="fine">or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></span></div>' +
+      '<p class="fine">I read every message myself, and I reply the same day.</p></form>';
+    return '<div class="end">' + (first ? sched + form : form + sched) +
+      '<p class="fine">Engagements start at $7,500 a month.</p>' +
+      '<button class="linkish linkish--soft" type="button" data-restart>Try different answers</button></div>';
+  }
+  function dots(n) { [].forEach.call($('dots').children, function (d, i) { d.className = i < n ? 'on' : ''; }); $('again').hidden = n === 0; }
+  function bottom() { setTimeout(function () { adv.scrollTo({ top: adv.scrollHeight, behavior: RM ? 'auto' : 'smooth' }); }, 60); }
 
-// ── Scroll reveal ──
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
+  var seq = 0, onPick = function () {};
+  function say(my, text, then) {
+    setTimeout(function () {
+      if (my !== seq) return;
+      var words = text.split(' '), d = document.createElement('div'); d.className = 'line';
+      d.innerHTML = '<b>Logan</b><p>' + words.map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + esc(w) + '</span>'; }).join(' ') + '</p>';
+      $('talk').appendChild(d); bottom();
+      setTimeout(function () { if (my === seq) then(); }, RM ? 0 : words.length * 30 + 420);
+    }, RM ? 0 : 380);
+  }
+  function ask(my, q, then) {
+    if (my !== seq) return;
+    var d = document.createElement('div'); d.className = 'line line--you';
+    d.innerHTML = '<b>You</b><div>' + opts(q) + '</div>';
+    $('talk').appendChild(d); bottom();
+    onPick = function (key, id) {
+      if (key !== q.key) return;
+      var o = find(q.opts, id);
+      d.className = 'line line--you said'; d.innerHTML = '<b>You</b><p><mark>' + esc(o.label) + '</mark></p>';
+      track('read_more_answer', { question: q.key, answer: o.id });
+      then(o);
+    };
+  }
+  function start() {
+    var my = ++seq, got = []; dots(0);
+    stage.innerHTML = '<div class="talk" id="talk" aria-live="polite"></div>';
+    adv.scrollTop = 0;
+    (function step(i) {
+      var q = QS[i];
+      say(my, q.ask, function () {
+        ask(my, q, function (o) {
+          got.push(o); dots(i + 1);
+          say(my, o.reply, function () {
+            if (i + 1 < QS.length) { step(i + 1); return; }
+            var d = document.createElement('div'); d.className = 'line'; d.innerHTML = '<b></b>' + ending(o.lead, message(got));
+            $('talk').appendChild(d); bottom();
+            track('read_more_complete', { ending: o.lead });
+          });
+        });
+      });
+    })(0);
+  }
+
+  /* ---------- open, close, and input ---------- */
+  function behind(off) { [].forEach.call(document.querySelectorAll('body > header, body > main, body > footer'), function (el) { el.inert = off; }); }
+  function open() {
+    var r = startBtn.getBoundingClientRect();
+    adv.style.setProperty('--x', (r.left + r.width / 2) + 'px'); adv.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+    adv.hidden = false; document.documentElement.classList.add('lock'); behind(true);
+    void adv.offsetWidth; adv.classList.add('is-open');
+    track('read_more_open');
+    start();
+    $('close').focus({ preventScroll: true });
+  }
+  function close() {
+    seq++;
+    adv.classList.remove('is-open'); document.documentElement.classList.remove('lock'); behind(false);
+    setTimeout(function () { if (!adv.classList.contains('is-open')) { adv.hidden = true; stage.innerHTML = ''; } }, RM ? 0 : 520);
+    startBtn.focus();
+  }
+  startBtn.addEventListener('click', open);
+  $('close').addEventListener('click', close);
+  $('again').addEventListener('click', start);
+
+  stage.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var p = t.closest('[data-pick]');
+    if (p && !p.disabled && !p.classList.contains('is-picked')) {
+      var parts = p.getAttribute('data-pick').split(':'), handler = onPick;
+      [].forEach.call(p.parentNode.children, function (s) { if (s !== p) s.classList.add('is-dim'); s.disabled = true; });
+      p.classList.add('is-picked');
+      setTimeout(function () { handler(parts[0], parts[1]); }, RM ? 0 : 420);
+      return;
+    }
+    if (t.closest('[data-restart]')) start();
+  });
+
+  /* "Send my answers" posts to the same relay as the contact window on the other pages */
+  stage.addEventListener('submit', function (e) {
+    var form = e.target; if (form.id !== 'send') return;
+    e.preventDefault();
+    var el = form.elements, err = form.querySelector('.fine--err'), btn = form.querySelector('[type="submit"]');
+    var name = el['name'].value.trim(), email = el['email'].value.trim(), text = el['message'].value.trim();
+    function done() { form.innerHTML = '<p class="h">Sent</p><p class="msg__done">Got it, thank you. I\'ll reply today from ' + EMAIL + '.</p>'; bottom(); }
+    err.hidden = true;
+    if (!name || !text || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      err.textContent = 'I need your name and a real email so I can write back.'; err.hidden = false;
+      (name ? el['email'] : el['name']).focus(); return;
+    }
+    if (el['_honey'].value) { done(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(ENDPOINT, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, message: text, _subject: 'Growth Den site: message from ' + name, _template: 'table', _captcha: 'false', page: location.href })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || String(res.j.success) === 'false') throw new Error('send failed');
+        track('contact_form_submit'); done();
+      })
+      .catch(function () {
+        var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Growth Den site: message from ' + name) + '&body=' + encodeURIComponent(text + '\n\n' + name + '\n' + email);
+        err.innerHTML = 'That didn\'t go through. <a href="' + mailto + '">Email me directly</a> instead.'; err.hidden = false;
+        btn.disabled = false; btn.textContent = 'Send my answers';
+      });
+  });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="calendar.app.google"]') : null;
+    if (a) track('contact_schedule_click');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (adv.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var live = stage.querySelectorAll('.opt:not([disabled])');
+      if (live[+e.key - 1]) live[+e.key - 1].click();
     }
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+})();
 </script>
-<script src="/assets/contact.js" defer></script>
 </body>
 </html>
