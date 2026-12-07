@@ -13,8 +13,9 @@ YYYY-MM-DD-some-slug.md with this front matter:
 
 then run:  python3 scripts/build_notes.py
 
-It renders notes/<slug>/index.html for every issue, the notes/index.html
-archive, the /notes-from-the-den/ and /labs/ pages the homepage links to, the
+It renders notes/<slug>/index.html for every issue, the /notes-from-the-den/
+listing (notes plus the Straight answers list), a stub at /notes/ that forwards
+to it, the /labs/ page, the
 sitemap and the Notes section of llms.txt. No dependencies beyond Python 3
 (Pillow, when it is installed, makes the small cover pictures for the Notes listing).
 
@@ -429,7 +430,7 @@ def build_issue(n, notes):
             "description": n["description"], "datePublished": n["date"], "dateModified": n["updated"],
             "url": url, "mainEntityOfPage": url, "wordCount": n["words"], "author": AUTHOR,
             "publisher": {"@id": f"{SITE}/#org"},
-            "isPartOf": {"@type": "Blog", "name": "Notes from the Den", "url": f"{SITE}/notes/"}}
+            "isPartOf": {"@type": "Blog", "name": "Notes from the Den", "url": f"{SITE}/notes-from-the-den/"}}
     if n["cover"]:
         post["image"] = absolute(n["cover"])
     ld = {"@context": "https://schema.org", "@graph": [post, PERSON, ORG]}
@@ -462,36 +463,23 @@ def build_issue(n, notes):
 
 
 def build_index(notes):
-    url = f"{SITE}/notes/"
-    desc = "Notes from the Den is Logan Ice's newsletter on growth marketing, running a business with AI in the loop, and the occasional D&D tangent."
-    answers = answer_pages()
-    ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Blog", "@id": url + "#blog", "name": "Notes from the Den", "url": url,
-         "description": desc, "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"},
-         "blogPost": [{"@type": "BlogPosting", "headline": n["title"], "url": f"{SITE}/notes/{n['slug']}/",
-                       "datePublished": n["date"]} for n in notes]},
-        {"@type": "CollectionPage", "@id": url + "#answers", "name": "Straight answers", "url": url + "#straight-answers",
-         "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/{a['slug']}/"} for a in answers]},
-        PERSON, ORG]}
-    def cover(n):
-        if n["cover"]:
-            return f'<img class="cover" src="{n["cover"]}" alt="{html.escape(n["cover_alt"])}" loading="lazy" />'
-        return '<div class="cover cover-none" aria-hidden="true"></div>'
-    items = "".join(
-        f'<li class="card"><a href="/notes/{n["slug"]}/">{cover(n)}<div class="card-text"><span class="card-title">{html.escape(n["title"])}</span>'
-        f'<span class="d">{nice(n["date"])}</span><span class="card-desc">{html.escape(n["description"])}</span></div></a></li>'
-        for n in notes)
-    answers_html = "".join(
-        f'<li><a href="/{a["slug"]}/">{html.escape(a["h1"])}</a><p>{html.escape(a["description"])}</p></li>' for a in answers)
-    content = f"""  <div class="tag">The newsletter</div>
-  <h1>Notes from the Den</h1>
-  <div class="meta">{html.escape(desc)} Last updated <time datetime="{max(n['updated'] for n in notes)}">{nice(max(n['updated'] for n in notes))}</time>.</div>
-  <ul class="cards">{items}</ul>
-  <h2 class="more-h" id="straight-answers">Straight answers</h2>
-  <p class="meta">Plain answers to the questions DTC founders and marketing leaders ask before hiring a fractional growth lead: how it compares to an agency, when to hire, how to judge one, and how to measure the work.</p>
-  <ul class="list">{answers_html}</ul>"""
+    """/notes/ used to be a second listing. It now forwards to /notes-from-the-den/, which also
+    carries the Straight answers list. The stub keeps the old address working (GitHub Pages
+    can't send a real 301; a canonical plus an instant refresh is what Google treats as one)."""
+    to = f"{SITE}/notes-from-the-den/"
     (ROOT / "notes").mkdir(exist_ok=True)
-    (ROOT / "notes" / "index.html").write_text(page("Notes from the Den", desc, url, ld, content, next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE)), encoding="utf-8")
+    (ROOT / "notes" / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Redirecting to {to}</title>
+<link rel="canonical" href="{to}" />
+<meta http-equiv="refresh" content="0; url={to}" />
+<script>location.replace({json.dumps(to)} + location.hash);</script>
+</head>
+<body><p>This page has moved to <a href="{to}">{to}</a>.</p></body>
+</html>
+""", encoding="utf-8")
 
 
 # ---------- the pages the homepage links to: /notes-from-the-den/ and /labs/ ----------
@@ -555,6 +543,16 @@ h1 mark{display:inline-block;color:inherit;font-weight:700;padding:0 .12em;margi
 .card a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .out{font-weight:500;font-size:.86rem;color:var(--blue)}
 .cards--notes .pic{--ar:16/9}
+.sec{margin-top:3.5rem;padding-top:2.25rem;border-top:1px solid var(--rule);scroll-margin-top:1rem}
+.sec h2{font-weight:600;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.08;letter-spacing:-.035em}
+.sec>p{margin-top:.7rem;max-width:40rem;font-size:1.02rem}
+.rows{list-style:none;padding:0;margin-top:1.4rem;display:grid;gap:0 3rem}
+.rows li{border-top:1px solid var(--rule)}
+.rows a{display:grid;gap:.3rem;padding:1.05rem 0;text-decoration:none}
+.rows b{font-weight:500;font-size:1.1rem;line-height:1.3}
+.rows span{color:var(--muted);font-size:.93rem;line-height:1.55}
+.rows a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+@media (min-width:52rem){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .other{margin-top:2.5rem;font-size:.98rem}
 .other a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .foot{padding-block:2.5rem 2rem;font-size:.8rem;color:var(--muted)}
@@ -569,7 +567,7 @@ h1 mark{display:inline-block;color:inherit;font-weight:700;padding:0 .12em;margi
 """
 
 
-def den_page(title, desc, url, ld, h1, sub, cards, other, image=FALLBACK_IMAGE, kind=""):
+def den_page(title, desc, url, ld, h1, sub, cards, other, image=FALLBACK_IMAGE, kind="", extra=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -603,7 +601,7 @@ def den_page(title, desc, url, ld, h1, sub, cards, other, image=FALLBACK_IMAGE, 
 <main class="wrap">
   <h1>{h1}</h1>
   <p class="sub">{sub}</p>
-  <ul class="cards{kind}">{cards}</ul>
+  <ul class="cards{kind}">{cards}</ul>{extra}
   <p class="other">{other}</p>
 </main>
 <footer class="foot wrap">© {dt.date.today().year} The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a> · <a href="https://www.linkedin.com/in/loganice" target="_blank" rel="noopener">LinkedIn</a></footer>
@@ -634,12 +632,23 @@ def small_cover(src):
 def build_den_index(notes):
     url = f"{SITE}/notes-from-the-den/"
     desc = "Notes from the Den is Logan Ice's newsletter on growth marketing, running a business with AI in the loop, and the occasional D&D tangent."
+    answers = answer_pages()
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "name": "Notes from the Den", "url": url,
          "description": desc, "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"},
          "hasPart": [{"@type": "BlogPosting", "headline": n["title"], "url": f"{SITE}/notes/{n['slug']}/",
                       "datePublished": n["date"]} for n in notes]},
+        {"@type": "CollectionPage", "@id": url + "#answers", "name": "Straight answers", "url": url + "#straight-answers",
+         "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{SITE}/{a['slug']}/"} for a in answers]},
         PERSON, ORG]}
+    answers_html = "".join(
+        f'<li><a href="/{a["slug"]}/"><b>{html.escape(a["h1"])}</b><span>{html.escape(a["description"])}</span></a></li>' for a in answers)
+    extra = f"""
+  <section class="sec" id="straight-answers">
+    <h2>Straight answers</h2>
+    <p>Plain answers to the questions DTC founders and marketing leaders ask before hiring a fractional growth lead: how it compares to an agency, when to hire, how to judge one, and how to measure the work.</p>
+    <ul class="rows">{answers_html}</ul>
+  </section>""" if answers else ""
 
     def pic(n, i):
         if not n["cover"]:
@@ -656,7 +665,7 @@ def build_den_index(notes):
         "Notes from the Den", desc, url, ld, "Notes from the <mark>Den</mark>",
         "This is what I'm writing about these days. A new one goes up most weeks.", cards,
         '<a href="/labs/">If you\'d rather see what I\'ve been building, the Lab is here.</a>',
-        next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE), " cards--notes"), encoding="utf-8")
+        next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE), " cards--notes", extra), encoding="utf-8")
 
 
 def build_labs():
@@ -769,8 +778,7 @@ def build_sitemap(notes):
     home = git_lastmod("index.html", fallback=latest)
     urls = [("", home, "1.0"), ("logan/", git_lastmod("logan/index.html", fallback="2026-10-06"), "0.8")] + \
            service_urls() + answer_urls() + \
-           [("notes-from-the-den/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7"),
-            ("notes/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7")] + \
+           [("notes-from-the-den/", git_lastmod("scripts/build_notes.py", fallback=latest), "0.7")] + \
            [(f"notes/{n['slug']}/", git_lastmod(n["file"], fallback=n["updated"]), "0.6") for n in notes]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, d, pr in urls:

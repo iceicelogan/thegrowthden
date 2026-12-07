@@ -189,6 +189,16 @@ h1 mark{display:inline-block;color:inherit;font-weight:700;padding:0 .12em;margi
 .card a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .out{font-weight:500;font-size:.86rem;color:var(--blue)}
 .cards--notes .pic{--ar:16/9}
+.sec{margin-top:3.5rem;padding-top:2.25rem;border-top:1px solid var(--rule);scroll-margin-top:1rem}
+.sec h2{font-weight:600;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.08;letter-spacing:-.035em}
+.sec>p{margin-top:.7rem;max-width:40rem;font-size:1.02rem}
+.rows{list-style:none;padding:0;margin-top:1.4rem;display:grid;gap:0 3rem}
+.rows li{border-top:1px solid var(--rule)}
+.rows a{display:grid;gap:.3rem;padding:1.05rem 0;text-decoration:none}
+.rows b{font-weight:500;font-size:1.1rem;line-height:1.3}
+.rows span{color:var(--muted);font-size:.93rem;line-height:1.55}
+.rows a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+@media (min-width:52rem){.rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .other{margin-top:2.5rem;font-size:.98rem}
 .other a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .foot{padding-block:2.5rem 2rem;font-size:.8rem;color:var(--muted)}
