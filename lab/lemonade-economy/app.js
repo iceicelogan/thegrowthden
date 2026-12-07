@@ -122,7 +122,7 @@ function makeAgents() {
       bought: 0,                         // lifetime cups
       // looks (stable so regulars are recognizable)
       skin: pick(['#f7d3b0', '#eab98b', '#c98d5e', '#8d5a3b', '#6e4428']),
-      shirt: pick(['#e5340b', '#fe7c2b', '#ffc545', '#256493', '#7c4fa8', '#3e8e4e', '#e05a7a']),
+      shirt: pick(['#e5340b', '#1c8a8a', '#ffc545', '#256493', '#7c4fa8', '#3e8e4e', '#e05a7a']),
       kidSize: rand() < 0.45,
       hat: rand() < 0.25,
     });
@@ -544,14 +544,14 @@ function drawDemandCurve(H) {
   wobblyLine(ctx, padL, padT, padL, Hh - padB);
   wobblyLine(ctx, padL, Hh - padB, W - padR, Hh - padB);
   ctx.fillStyle = '#341f44';
-  ctx.font = '700 16px Nunito, sans-serif';
+  ctx.font = '600 15px Poppins, "Poppins Fallback", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('price of one cup →', (padL + W - padR) / 2, Hh - 14);
   ctx.save();
   ctx.translate(20, (padT + Hh - padB) / 2); ctx.rotate(-Math.PI / 2);
   ctx.fillText('cups sold →', 0, 0);
   ctx.restore();
-  ctx.font = '600 13px Nunito, sans-serif';
+  ctx.font = '400 12px Poppins, "Poppins Fallback", sans-serif';
   [50, 100, 150, 200, 250, 300].forEach((p) => ctx.fillText('$' + (p / 100).toFixed(2).replace('.00', ''), X(p), Hh - padB + 20));
 
   // best-fit line (their personal demand curve)
@@ -563,7 +563,7 @@ function drawDemandCurve(H) {
   const varied = den > 100;
   if (varied) {
     const slope = num / den, icpt = my - slope * mx;
-    ctx.strokeStyle = '#fe7c2b'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = '#256493'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
     const y1 = clamp(slope * minP + icpt, 0, maxQ), y2 = clamp(slope * maxP + icpt, 0, maxQ);
     wobblyLine(ctx, X(minP), Y(y1), X(maxP), Y(y2));
     ctx.setLineDash([]);
@@ -780,7 +780,7 @@ function draw() {
   if (plan.soccer) {
     ctx.font = '26px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('⚽', 400, 232);
-    ctx.fillStyle = '#341f44'; ctx.font = '700 15px Caveat, cursive';
+    ctx.fillStyle = '#341f44'; ctx.font = '600 12px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText('BIG GAME TODAY →', 400, 252);
   }
 
@@ -791,7 +791,7 @@ function draw() {
   anim.walkers.filter((x) => x.y < 300).sort((a, b) => a.y - b.y).forEach((x) => drawPerson(ctx, x, t));
 
   // your stand (near side)
-  drawStand(ctx, STAND_X, FRONT_Y - 6, '#ffc545', '#fe7c2b', 'LEMONADE', money(plan.price), 1.15);
+  drawStand(ctx, STAND_X, FRONT_Y - 6, '#ffc545', '#256493', 'LEMONADE', money(plan.price), 1.15);
   if (plan.sign) {
     ctx.save();
     ctx.translate(STAND_X - 118, FRONT_Y - 40);
@@ -799,7 +799,7 @@ function draw() {
     ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = '#341f44'; ctx.lineWidth = 3;
     ctx.beginPath(); rrect(ctx, -34, -46, 68, 52, 8); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, 34); ctx.stroke();
-    ctx.fillStyle = '#e5340b'; ctx.font = '700 17px Caveat, cursive'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#e5340b'; ctx.font = '600 14px Poppins, "Poppins Fallback", sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('ICE COLD', 0, -26);
     ctx.fillText('LEMONADE!', 0, -8);
     ctx.restore();
@@ -828,7 +828,7 @@ function draw() {
   }
 
   // floating money
-  ctx.font = '900 20px Nunito, sans-serif'; ctx.textAlign = 'center';
+  ctx.font = '700 19px Poppins, "Poppins Fallback", sans-serif'; ctx.textAlign = 'center';
   anim.floats.forEach((f) => {
     ctx.fillStyle = 'rgba(62,142,78,' + clamp(f.life, 0, 1) + ')';
     ctx.fillText(f.txt, f.x, f.y);
@@ -883,11 +883,11 @@ function drawStand(ctx, x, groundY, topColor, stripeColor, label, priceTxt, scal
   ctx.fillText('🍋', -28, -60);
   ctx.fillText('🥤', 26, -60);
   // label + price tag
-  ctx.fillStyle = '#341f44'; ctx.font = '700 16px Caveat, cursive';
+  ctx.fillStyle = '#341f44'; ctx.font = '600 13px Poppins, "Poppins Fallback", sans-serif';
   ctx.fillText(label, 0, -93);
   ctx.fillStyle = '#fffdf4';
   ctx.beginPath(); rrect(ctx, -26, -80, 52, 20, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e5340b'; ctx.font = '800 14px Nunito, sans-serif';
+  ctx.fillStyle = '#e5340b'; ctx.font = '600 13px Poppins, "Poppins Fallback", sans-serif';
   ctx.fillText(priceTxt, 0, -65);
   ctx.restore();
 }
@@ -933,7 +933,7 @@ function drawPerson(ctx, p, t) {
 }
 function drawBubble(ctx, x, y, text) {
   ctx.save();
-  ctx.font = '700 15px Nunito, sans-serif';
+  ctx.font = '600 14px Poppins, "Poppins Fallback", sans-serif';
   const wTxt = ctx.measureText(text).width;
   const bw = wTxt + 26, bh = 32;
   let bx = clamp(x - bw / 2, 8, 800 - bw - 8);

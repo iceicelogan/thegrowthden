@@ -74,6 +74,12 @@
 .labfoot a{color:var(--lab-ink); font-weight:500; text-decoration:underline; text-decoration-color:var(--lab-gold); text-decoration-thickness:3px; text-underline-offset:4px}
 .labfoot__nav{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 20px; margin-top:6px}
 
+/* a bar with several controls drops them to a second row on phones */
+@media (max-width:480px){
+  .labbar--stack{height:auto; flex-wrap:wrap; padding-top:7px; padding-bottom:7px; row-gap:6px}
+  .labbar--stack .labbar__mid{order:3; flex:1 1 100%; justify-content:center}
+  .labbar--stack .labbar__back{margin-left:auto}
+}
 @media (max-width:560px){
   .labbar{gap:8px}
   .labbar__logo img{height:32px}
