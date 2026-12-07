@@ -38,7 +38,7 @@ SRC = ROOT / "answers" / "_src"
 SITE = "https://thegrowthden.com"
 CAL = "https://calendar.app.google/dy8683mNDXyWAkPo9"
 
-# Order matters: it is the order under "Straight answers" on /notes/ and in llms.txt.
+# Order matters: it is the order under "Straight answers" on /notes-from-the-den/ and in llms.txt.
 ANSWER_PAGES = [
     "agency-vs-fractional",
     "mer-target",
@@ -54,7 +54,7 @@ ANSWER_PAGES = [
 # permanent redirect. GitHub Pages can't send a real 301.
 REDIRECTS = {
     "pricing": "/",
-    "answers": "/notes/#straight-answers",
+    "answers": "/notes-from-the-den/#straight-answers",
     "fractional-growth-strategy": "/fractional-head-of-growth/",
     "who-owns-strategy": "/marketing-system-you-own/",
     "ai-ad-angles": "/notes/angle-storm-pack/",
@@ -610,7 +610,7 @@ def update_home(pages):
     block = "".join(f'<li><a href="/{p["slug"]}/">{html.escape(p["h1"])}</a></li>' for p in pages)
     pat = re.compile(r"(<!-- STRAIGHT-ANSWERS:START -->).*?(<!-- STRAIGHT-ANSWERS:END -->)", re.S)
     if not pat.search(t):
-        return  # the homepage links to /notes/#straight-answers instead of listing them
+        return  # the homepage links to /notes-from-the-den/ instead of listing them
     home.write_text(pat.sub(lambda m: m.group(1) + block + m.group(2), t), encoding="utf-8")
 
 

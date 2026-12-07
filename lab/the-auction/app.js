@@ -687,7 +687,7 @@ function pacingScene(sc) {
       'Whole jug at breakfast… empty by lunch, while the <b>bargain seats</b> float past untouched.',
       'Front-loaded spend buys expensive early auctions, then goes dark for the cheap late inventory.');
     else this.setCap('b',
-      'The valve drips all day and and catches the cheap dinner seats too. Same money, more wins.',
+      'The valve drips all day and catches the cheap dinner seats too. Same money, more wins.',
       'Discount pacing: deliberately skip winnable-but-pricey auctions to buy comparable results cheaper across the schedule.');
   };
   sc.poke = function (x, y, pow) {
