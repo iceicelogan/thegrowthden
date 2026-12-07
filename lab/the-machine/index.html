@@ -26,9 +26,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" content="Paste your site. The machine tells you what Meta sees — and what to run instead.">
 <meta name="twitter:image" content="https://thegrowthden.com/lab/the-machine/og.png">
 <link rel="icon" href="../../favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lab.css">
 
 <style>
 /* ============ The Machine · The Growth Den Lab ============ */
@@ -37,25 +35,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 :root {
   /* Growth Den palette, from the main site's tokens */
   --purple:  #341f44;
-  --deep:    #1a1025;
+  --deep:    #341f44;   /* text on a bright fill */
   --blue:    #256493;
   --red:     #e5340b;
-  --orange:  #fe7c2b;
   --gold:    #ffc545;
-  --sky:     #7fc8f0;
-  --green:   #8fd694;
-  --cream:   #fcf3d6;
-  --white:   #fefefe;
-  --muted:   rgba(252,243,214,.62);
-  --line:    rgba(252,243,214,.14);
-  --glass:   rgba(26,16,37,.68);
+  --gold-ink:#8a5d00;   /* gold, dark enough to read as text on cream */
+  --sky:     #1c8a8a;
+  --green:   #1f7a45;
+  --cream:   #341f44;   /* body text */
+  --white:   #341f44;   /* headings */
+  --paper:   #fff9e6;
+  --muted:   #6b5f78;
+  --line:    rgba(52,31,68,.16);
+  --glass:   rgba(255,255,255,.94);
   --r: 20px;
 
   /* RESERVED across every visualization in every tab:
      this color means "your ad" and is never used for anything else. */
-  --your-ad: #fe7c2b;
+  --your-ad: #256493;
 
-  --topbar-h: 62px;
+  --topbar-h: 52px;
   --tabs-h: 54px;
   --pin-top: calc(var(--topbar-h) + var(--tabs-h));
 }
@@ -63,46 +62,28 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif;
   font-weight: 300;
   color: var(--cream);
-  background: var(--purple);
+  background: var(--paper);
   background-image:
-    radial-gradient(ellipse 90% 55% at 75% 5%, rgba(37,100,147,.38) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 40% at 8% 95%, rgba(229,52,11,.13) 0%, transparent 55%),
-    repeating-linear-gradient(0deg, transparent 0 34px, rgba(252,243,214,.022) 34px 35px),
-    repeating-linear-gradient(90deg, transparent 0 34px, rgba(252,243,214,.022) 34px 35px);
+    radial-gradient(ellipse 90% 55% at 78% 4%, rgba(37,100,147,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 40% at 6% 96%, rgba(255,197,69,.24) 0%, transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 34px, rgba(52,31,68,.03) 34px 35px),
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(52,31,68,.03) 34px 35px);
   background-attachment: fixed;
   min-height: 100dvh;
   display: flex; flex-direction: column;
 }
 
 img { display: block; max-width: 100%; }
-a { color: var(--gold); }
+a { color: var(--blue); }
 b { font-weight: 600; }
 
 /* ---------- depth registers: only the active teaching mode renders ---------- */
 .d3 { display: block; }
 .d3 > span { display: none; }
 body.d-kid .d3 > .kid, body.d-cmo .d3 > .cmo, body.d-pro .d3 > .pro { display: block; }
-
-/* ---------- top bar ---------- */
-#topbar {
-  height: var(--topbar-h);
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 0 16px;
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(26,16,37,.88); backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; min-width: 0; }
-.logo img { height: 32px; width: auto; }
-.lab-tag {
-  font-size: 11px; font-weight: 700; letter-spacing: .14em;
-  color: var(--deep); background: var(--gold);
-  padding: 2px 10px; border-radius: 100px; transform: rotate(-3deg);
-  white-space: nowrap;
-}
 
 /* ---------- view ---------- */
 #view { flex: 1; width: 100%; animation: view-in .3s ease; }
@@ -123,7 +104,7 @@ h1.room-title {
   background: var(--glass); backdrop-filter: blur(8px);
   border: 1px solid var(--line); border-radius: var(--r);
   padding: 22px 22px 20px; margin-bottom: 16px;
-  box-shadow: 0 18px 44px rgba(0,0,0,.32);
+  box-shadow: 0 18px 44px rgba(52,31,68,.10);
 }
 .card h2 { font-size: 19px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
 .card p, .card li { font-size: 14.5px; line-height: 1.7; color: var(--muted); }
@@ -136,7 +117,7 @@ h1.room-title {
 .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 6px; }
 .dir-card {
   display: flex; flex-direction: column; gap: 6px;
-  background: rgba(252,243,214,.05); border: 1.5px solid var(--line); border-radius: 16px;
+  background: rgba(52,31,68,.05); border: 1.5px solid var(--line); border-radius: 16px;
   padding: 16px; text-decoration: none;
   transition: border-color .2s, transform .15s;
 }
@@ -146,7 +127,7 @@ h1.room-title {
 .dir-card .dc-state {
   align-self: flex-start; margin-top: 4px;
   font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--deep); background: var(--sky); border-radius: 100px; padding: 2px 9px;
+  color: #fff; background: var(--sky); border-radius: 100px; padding: 2px 9px;
 }
 .dir-card .dc-state.open { background: var(--gold); }
 
@@ -154,23 +135,23 @@ h1.room-title {
 .claim-line { position: relative; }
 .badge {
   display: inline-flex; align-items: center; gap: 5px;
-  font-family: 'Poppins', sans-serif; font-size: 10.5px; font-weight: 700;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 10.5px; font-weight: 700;
   letter-spacing: .06em; vertical-align: 2px;
   border: 1.2px solid; border-radius: 100px;
   padding: 1px 8px; margin-left: 7px; cursor: pointer;
-  background: rgba(26,16,37,.55); line-height: 1.7;
+  background: rgba(255,255,255,.96); line-height: 1.7;
 }
 .badge .sym { font-size: 10px; }
-.badge.g-meta { color: var(--gold); border-color: rgba(255,197,69,.55); }
-.badge.g-measured { color: var(--sky); border-color: rgba(127,200,240,.55); }
-.badge.g-folklore { color: rgba(255,197,69,.85); border-color: rgba(255,197,69,.45); border-style: dashed; }
+.badge.g-meta { color: var(--gold-ink); border-color: rgba(255,197,69,.55); }
+.badge.g-measured { color: var(--sky); border-color: rgba(28,138,138,.55); }
+.badge.g-folklore { color: #7a6a4a; border-color: #c9b98d; border-style: dashed; }
 .badge:hover { filter: brightness(1.2); }
 
 #popover {
   position: fixed; z-index: 80; max-width: 300px;
-  background: var(--white); color: var(--deep);
+  background: var(--purple); color: #fff;
   border-radius: 14px; padding: 13px 15px;
-  box-shadow: 0 16px 44px rgba(0,0,0,.5);
+  box-shadow: 0 16px 44px rgba(52,31,68,.16);
   font-size: 12.5px; line-height: 1.55;
   animation: pop-in .16s ease;
 }
@@ -205,14 +186,14 @@ h1.room-title {
 .jstage {
   position: relative; height: min(76svh, 640px); min-height: 340px;
   border: 1px solid var(--line); border-radius: var(--r);
-  background: rgba(15,9,24,.72); overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  background: #ffffff; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(52,31,68,.13);
 }
 .jstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .jcap {
   position: absolute; left: 12px; right: 12px; bottom: 12px;
   text-align: center; font-size: 13px; font-weight: 500; color: var(--cream);
-  background: rgba(26,16,37,.82); backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.96); backdrop-filter: blur(6px);
   border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px;
   pointer-events: none; min-height: 36px;
   display: grid; align-items: center;
@@ -223,7 +204,7 @@ h1.room-title {
 .scrub {
   position: absolute; left: 14px; right: 14px; bottom: 58px;
   display: flex; align-items: center; gap: 10px;
-  background: rgba(26,16,37,.82); border: 1px solid var(--line);
+  background: rgba(255,255,255,.96); border: 1px solid var(--line);
   border-radius: 100px; padding: 6px 14px;
 }
 .scrub label { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -231,22 +212,22 @@ h1.room-title {
   -webkit-appearance: none; appearance: none; flex: 1;
   height: 28px; background: transparent; cursor: pointer;
 }
-.scrub input::-webkit-slider-runnable-track { height: 5px; border-radius: 4px; background: rgba(252,243,214,.2); }
+.scrub input::-webkit-slider-runnable-track { height: 5px; border-radius: 4px; background: rgba(52,31,68,.2); }
 .scrub input::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 20px; height: 20px; margin-top: -7.5px; border-radius: 50%;
-  background: var(--gold); border: 2px solid var(--deep);
+  background: var(--gold); border: 2px solid #fff;
 }
-.scrub input::-moz-range-track { height: 5px; border-radius: 4px; background: rgba(252,243,214,.2); }
-.scrub input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 2px solid var(--deep); }
+.scrub input::-moz-range-track { height: 5px; border-radius: 4px; background: rgba(52,31,68,.2); }
+.scrub input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--gold); border: 2px solid #fff; }
 
 /* tap-to-advance (touch devices) */
 .jnext {
   display: none;
   position: absolute; right: 12px; top: 12px; z-index: 5;
-  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px;
-  color: var(--cream); background: rgba(26,16,37,.8);
-  border: 1.5px solid rgba(252,243,214,.4); border-radius: 100px;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 600; font-size: 12px;
+  color: var(--cream); background: rgba(255,255,255,.96);
+  border: 1.5px solid rgba(52,31,68,.4); border-radius: 100px;
   padding: 8px 14px; min-height: 38px; cursor: pointer;
 }
 @media (hover: none) { .jnext { display: inline-flex; align-items: center; gap: 5px; } }
@@ -255,33 +236,33 @@ h1.room-title {
 .map-wrap { overflow-x: auto; }
 #pipemap { width: 100%; min-width: 560px; height: auto; display: block; }
 #pipemap .node { cursor: pointer; }
-#pipemap .node rect { fill: rgba(252,243,214,.06); stroke: rgba(252,243,214,.4); stroke-width: 1.4; rx: 12; transition: stroke .2s; }
+#pipemap .node rect { fill: rgba(52,31,68,.06); stroke: rgba(52,31,68,.4); stroke-width: 1.4; rx: 12; transition: stroke .2s; }
 #pipemap .node:hover rect { stroke: var(--gold); }
-#pipemap .node text { fill: var(--cream); font-family: 'Poppins', sans-serif; }
+#pipemap .node text { fill: var(--cream); font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
 #pipemap .n-name { font-size: 13px; font-weight: 700; }
-#pipemap .n-sub { font-size: 9.5px; fill: rgba(252,243,214,.55); }
-#pipemap .edge { stroke: rgba(252,243,214,.55); stroke-width: 2; fill: none; marker-end: url(#arrow); }
+#pipemap .n-sub { font-size: 9.5px; fill: rgba(52,31,68,.55); }
+#pipemap .edge { stroke: rgba(52,31,68,.55); stroke-width: 2; fill: none; marker-end: url(#arrow); }
 #pipemap .edge.inferred { stroke: var(--gold); stroke-dasharray: 6 6; opacity: .8; }
-#pipemap .e-label { font-size: 9px; fill: rgba(252,243,214,.5); font-family: 'Poppins', sans-serif; }
-#pipemap .e-label.inf { fill: var(--gold); font-weight: 600; }
+#pipemap .e-label { font-size: 9px; fill: rgba(52,31,68,.5); font-family: 'Poppins', 'Poppins Fallback', sans-serif; }
+#pipemap .e-label.inf { fill: var(--gold-ink); font-weight: 600; }
 .map-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
 .map-legend .lg { display: inline-flex; align-items: center; gap: 8px; }
-.map-legend .lg i { display: inline-block; width: 34px; height: 0; border-top: 2px solid rgba(252,243,214,.55); }
+.map-legend .lg i { display: inline-block; width: 34px; height: 0; border-top: 2px solid rgba(52,31,68,.55); }
 .map-legend .lg i.dash { border-top: 2px dashed var(--gold); }
 
 /* node detail modal */
 #detail {
   position: fixed; inset: 0; z-index: 90;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(15,9,24,.7); backdrop-filter: blur(4px);
+  background: #ffffff; backdrop-filter: blur(4px);
   padding: 20px;
 }
 #detail[hidden] { display: none; }
 .detail-card {
   width: min(560px, 100%); max-height: 82svh; overflow-y: auto;
-  background: var(--glass); border: 1px solid rgba(252,243,214,.3);
+  background: var(--glass); border: 1px solid rgba(52,31,68,.3);
   border-radius: var(--r); padding: 24px;
-  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  box-shadow: 0 30px 80px rgba(52,31,68,.20);
 }
 .detail-card h3 { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 10px; padding-right: 40px; }
 .detail-card p { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 10px; }
@@ -290,7 +271,7 @@ h1.room-title {
   position: absolute; margin-left: auto;
   float: right;
   font-size: 16px; font-weight: 700; color: var(--cream);
-  background: rgba(252,243,214,.1); border: 1.5px solid rgba(252,243,214,.35);
+  background: rgba(52,31,68,.1); border: 1.5px solid rgba(52,31,68,.35);
   border-radius: 50%; width: 36px; height: 36px; cursor: pointer;
 }
 
@@ -300,29 +281,29 @@ h1.room-title {
 .close-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
 .big-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px;
-  color: var(--white); background: var(--your-ad);
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 700; font-size: 15px;
+  color: #fff; background: var(--your-ad);
   border: none; border-radius: 100px; padding: 14px 26px; min-height: 50px;
   text-decoration: none; cursor: pointer;
-  box-shadow: 0 4px 20px rgba(254,124,43,.45);
+  box-shadow: 0 4px 20px rgba(37,100,147,.45);
   transition: transform .15s;
 }
 .big-btn:hover { transform: translateY(-2px); }
-.big-btn.ghost { background: transparent; color: var(--cream); border: 2px solid rgba(252,243,214,.45); box-shadow: none; }
+.big-btn.ghost { background: transparent; color: var(--cream); border: 2px solid rgba(52,31,68,.45); box-shadow: none; }
 
 /* ---------- auction floor ---------- */
 .sim-grid { display: grid; grid-template-columns: 1fr 350px; gap: 16px; align-items: start; }
 .sim-stage {
   position: relative; height: 480px;
   border: 1px solid var(--line); border-radius: var(--r);
-  background: rgba(15,9,24,.72); overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  background: #ffffff; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(52,31,68,.13);
 }
 .sim-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sim-cap {
   position: absolute; left: 12px; right: 12px; bottom: 12px;
   font-size: 12.5px; color: var(--cream); text-align: center;
-  background: rgba(26,16,37,.85); border: 1px solid var(--line);
+  background: rgba(255,255,255,.96); border: 1px solid var(--line);
   border-radius: 12px; padding: 8px 12px; min-height: 34px;
   display: grid; align-items: center; pointer-events: none;
 }
@@ -331,35 +312,35 @@ h1.room-title {
 .ctl-name { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--cream); display: flex; justify-content: space-between; }
 .ctl-name b { color: var(--your-ad); font-size: 14px; }
 .ctl input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; cursor: pointer; }
-.ctl input[type="range"]::-webkit-slider-runnable-track { height: 7px; border-radius: 5px; background: rgba(252,243,214,.16); }
+.ctl input[type="range"]::-webkit-slider-runnable-track { height: 7px; border-radius: 5px; background: rgba(52,31,68,.16); }
 .ctl input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 24px; height: 24px; margin-top: -8.5px;
-  border-radius: 50%; background: var(--your-ad); border: 3px solid var(--deep);
-  box-shadow: 0 0 10px rgba(254,124,43,.6);
+  border-radius: 50%; background: var(--your-ad); border: 3px solid #fff;
+  box-shadow: 0 0 10px rgba(37,100,147,.6);
 }
-.ctl input[type="range"]::-moz-range-track { height: 7px; border-radius: 5px; background: rgba(252,243,214,.16); }
-.ctl input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--your-ad); border: 3px solid var(--deep); }
-.fresh-bar { height: 12px; border-radius: 7px; background: rgba(252,243,214,.14); overflow: hidden; }
+.ctl input[type="range"]::-moz-range-track { height: 7px; border-radius: 5px; background: rgba(52,31,68,.16); }
+.ctl input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--your-ad); border: 3px solid #fff; }
+.fresh-bar { height: 12px; border-radius: 7px; background: rgba(52,31,68,.14); overflow: hidden; }
 .fresh-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--your-ad), var(--gold)); transition: width .3s; }
 .chip-btn {
-  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 12px;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 600; font-size: 12px;
   color: var(--cream); background: transparent;
-  border: 1.5px solid rgba(252,243,214,.4); border-radius: 100px;
+  border: 1.5px solid rgba(52,31,68,.4); border-radius: 100px;
   padding: 8px 14px; min-height: 38px; cursor: pointer;
 }
 .chip-btn:hover { border-color: var(--cream); }
-.chip-btn.pressed { background: var(--red); border-color: var(--red); color: var(--white); }
+.chip-btn.pressed { background: var(--blue); border-color: var(--blue); color: #fff; }
 .run-btn {
-  font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 15px;
-  background: var(--your-ad); color: var(--white);
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 700; font-size: 15px;
+  background: var(--gold); color: var(--purple);
   border: none; border-radius: 100px; padding: 12px 22px; min-height: 48px; cursor: pointer;
-  box-shadow: 0 4px 18px rgba(254,124,43,.45);
+  box-shadow: none;
 }
 .run-btn:active { transform: scale(.97); }
-.run-btn.ghost { background: transparent; color: var(--cream); border: 2px solid rgba(252,243,214,.45); box-shadow: none; }
+.run-btn.ghost { background: transparent; color: var(--cream); border: 2px solid rgba(52,31,68,.45); box-shadow: none; }
 .run-btn.ghost.pressed { background: var(--gold); color: var(--deep); border-color: var(--gold); }
 .sim-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-.sstat { background: rgba(252,243,214,.06); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.sstat { background: rgba(52,31,68,.06); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
 .sstat span { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .sstat b { font-size: 17px; color: var(--cream); }
 .sstat.hero b { color: var(--your-ad); }
@@ -378,7 +359,7 @@ h1.room-title {
   transition: transform .15s, border-color .2s; margin-bottom: 16px;
 }
 .next-room:hover { transform: translateY(-2px); border-color: var(--gold); }
-.next-room .nr-k { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.next-room .nr-k { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
 .next-room .nr-t { font-size: 20px; font-weight: 800; color: var(--white); }
 @media (max-width: 900px) {
   .sim-grid { grid-template-columns: 1fr; }
@@ -396,7 +377,7 @@ h1.room-title {
 .roomcard {
   flex: 0 0 min(600px, 88vw); scroll-snap-align: center;
   background: var(--glass); border: 1px solid var(--line); border-radius: var(--r);
-  padding: 24px 24px 20px; box-shadow: 0 18px 44px rgba(0,0,0,.32);
+  padding: 24px 24px 20px; box-shadow: 0 18px 44px rgba(52,31,68,.10);
 }
 .roomcard h2 { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 2px; }
 .roomcard .rc-sub { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sky); margin-bottom: 12px; }
@@ -410,64 +391,64 @@ h1.room-title {
 .hall-link span {
   position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
   font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--gold); white-space: nowrap;
+  color: var(--gold-ink); white-space: nowrap;
 }
-.hall-link.solid { border-top-style: solid; border-top-color: rgba(252,243,214,.5); }
-.hall-link.solid span { color: rgba(252,243,214,.6); }
+.hall-link.solid { border-top-style: solid; border-top-color: rgba(52,31,68,.5); }
+.hall-link.solid span { color: rgba(52,31,68,.6); }
 .flip-row { display: flex; gap: 8px; margin: 14px 0 10px; }
 .flip-btn {
-  flex: 1; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 12px;
+  flex: 1; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 700; font-size: 12px;
   padding: 9px 10px; min-height: 40px; cursor: pointer;
   background: transparent; color: var(--muted);
-  border: 1.5px solid rgba(252,243,214,.35); border-radius: 100px;
+  border: 1.5px solid rgba(52,31,68,.35); border-radius: 100px;
 }
-.flip-btn.on { background: var(--cream); color: var(--deep); border-color: var(--cream); }
-.flip-panel { font-size: 13px; line-height: 1.65; color: var(--muted); background: rgba(252,243,214,.05); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 92px; }
+.flip-btn.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+.flip-panel { font-size: 13px; line-height: 1.65; color: var(--muted); background: rgba(52,31,68,.05); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 92px; }
 .flip-panel b { color: var(--cream); }
 .tuesday {
   margin-top: 12px; border-left: 3px solid var(--your-ad);
-  background: rgba(254,124,43,.07); border-radius: 0 14px 14px 0;
+  background: rgba(37,100,147,.07); border-radius: 0 14px 14px 0;
   padding: 10px 14px; font-size: 13px; line-height: 1.65; color: var(--muted);
 }
 .tuesday .tue-k { display: block; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--your-ad); margin-bottom: 4px; }
 .tuesday b { color: var(--cream); }
 .plaque {
-  border: 1px solid rgba(252,243,214,.25); border-radius: 12px;
-  background: rgba(252,243,214,.04); padding: 12px 14px; margin-bottom: 10px;
+  border: 1px solid rgba(52,31,68,.25); border-radius: 12px;
+  background: rgba(52,31,68,.04); padding: 12px 14px; margin-bottom: 10px;
 }
 .plaque .pl-t { font-size: 13px; font-weight: 700; color: var(--cream); }
 .plaque .pl-d { font-size: 11px; color: var(--sky); letter-spacing: .06em; margin-bottom: 4px; }
 .plaque .pl-b { font-size: 12.5px; line-height: 1.6; color: var(--muted); font-style: italic; }
 .tl { list-style: none; margin-top: 8px; }
-.tl li { position: relative; padding: 0 0 16px 22px; border-left: 2px solid rgba(252,243,214,.2); margin-left: 6px; }
+.tl li { position: relative; padding: 0 0 16px 22px; border-left: 2px solid rgba(52,31,68,.2); margin-left: 6px; }
 .tl li::before {
   content: ''; position: absolute; left: -6px; top: 2px;
   width: 10px; height: 10px; border-radius: 50%;
-  background: var(--gold); border: 2px solid var(--deep);
+  background: var(--gold); border: 2px solid #fff;
 }
 .tl li:last-child { border-left-color: transparent; }
-.tl .tl-y { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--gold); }
+.tl .tl-y { font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--gold-ink); }
 .tl .tl-t { font-size: 13.5px; font-weight: 700; color: var(--cream); }
 .tl .tl-b { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .hall-nav { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 4px; }
 .hn-btn {
   width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
-  font-size: 17px; color: var(--cream); background: rgba(26,16,37,.7);
-  border: 1.5px solid rgba(252,243,214,.4);
+  font-size: 17px; color: var(--cream); background: rgba(255,255,255,.96);
+  border: 1.5px solid rgba(52,31,68,.4);
 }
 .hn-dots { display: flex; gap: 6px; }
 .hn-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--muted); }
 .hn-dots i.on { background: var(--gold); border-color: var(--gold); }
 
 /* ---------- recency: play-as-GEM game ---------- */
-.gem-stage { background: rgba(15,9,24,.72); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+.gem-stage { background: #ffffff; border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
 .gem-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .gem-head .gh-t { font-size: 15px; font-weight: 800; color: var(--cream); }
-.gem-score { font-size: 12px; font-weight: 700; color: var(--gold); background: rgba(255,197,69,.12); border: 1px solid rgba(255,197,69,.4); border-radius: 100px; padding: 4px 12px; }
+.gem-score { font-size: 12px; font-weight: 700; color: var(--gold-ink); background: rgba(255,197,69,.12); border: 1px solid rgba(255,197,69,.4); border-radius: 100px; padding: 4px 12px; }
 .evt-stream { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
 .evt {
   display: flex; align-items: center; gap: 10px;
-  background: rgba(252,243,214,.06); border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(52,31,68,.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 9px 12px; opacity: 0; transform: translateX(-14px);
   animation: evt-in .4s ease forwards;
 }
@@ -479,9 +460,9 @@ h1.room-title {
 .gem-q { font-size: 14.5px; font-weight: 700; color: var(--white); margin: 4px 0 10px; }
 .opt-row { display: flex; flex-direction: column; gap: 8px; }
 .opt {
-  text-align: left; font-family: 'Poppins', sans-serif; font-size: 13.5px; font-weight: 500;
-  color: var(--cream); background: rgba(252,243,214,.05);
-  border: 1.5px solid rgba(252,243,214,.3); border-radius: 12px;
+  text-align: left; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 13.5px; font-weight: 500;
+  color: var(--cream); background: rgba(52,31,68,.05);
+  border: 1.5px solid rgba(52,31,68,.3); border-radius: 12px;
   padding: 12px 14px; min-height: 46px; cursor: pointer; transition: border-color .15s;
 }
 .opt:hover { border-color: var(--cream); }
@@ -503,34 +484,34 @@ h1.room-title {
   font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
   border: 2px solid; border-radius: 8px; padding: 4px 10px;
 }
-.verdict.v-folk { color: var(--muted); border-color: rgba(252,243,214,.4); }
-.verdict.v-meas { color: var(--sky); border-color: rgba(127,200,240,.6); }
-.verdict.v-doc { color: var(--gold); border-color: rgba(255,197,69,.6); }
+.verdict.v-folk { color: var(--muted); border-color: rgba(52,31,68,.4); }
+.verdict.v-meas { color: var(--sky); border-color: rgba(28,138,138,.6); }
+.verdict.v-doc { color: var(--gold-ink); border-color: rgba(255,197,69,.6); }
 .case-quote { font-size: 16px; font-weight: 600; font-style: italic; color: var(--white); margin-bottom: 10px; padding-right: 120px; }
-.curve-box { position: relative; height: 210px; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,9,24,.6); overflow: hidden; }
+.curve-box { position: relative; height: 210px; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: #ffffff; overflow: hidden; }
 .curve-box canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 .band-wrap { margin-top: 12px; }
 .band-bar { display: flex; height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
 .band-bar i { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; letter-spacing: .06em; font-style: normal; }
 .band-bar .b-ok { flex: 7; background: rgba(143,214,148,.25); color: var(--green); }
-.band-bar .b-lim { flex: 5; background: rgba(255,197,69,.22); color: var(--gold); }
-.band-bar .b-fat { flex: 10; background: rgba(229,52,11,.22); color: #ff8a70; }
+.band-bar .b-lim { flex: 5; background: rgba(255,197,69,.22); color: var(--gold-ink); }
+.band-bar .b-fat { flex: 10; background: rgba(229,52,11,.22); color: #c93a14; }
 .band-stamp { margin-top: 8px; font-size: 14px; font-weight: 800; }
 .caveat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .caveat {
   font-size: 11.5px; font-weight: 600; color: var(--muted);
-  border: 1.5px dashed rgba(252,243,214,.4); border-radius: 100px;
+  border: 1.5px dashed rgba(52,31,68,.4); border-radius: 100px;
   background: transparent; padding: 6px 12px; cursor: pointer; min-height: 34px;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif;
 }
-.caveat.on { color: var(--deep); background: var(--sky); border-color: var(--sky); border-style: solid; }
+.caveat.on { color: #fff; background: var(--sky); border-color: var(--sky); border-style: solid; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
 .duo .duo-col { border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
 .duo h4 { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
-.duo .d-yes h4 { color: #ff8a70; }
+.duo .d-yes h4 { color: #c93a14; }
 .duo .d-no h4 { color: var(--green); }
 .duo li { list-style: none; font-size: 12.5px; color: var(--muted); padding: 4px 0 4px 18px; position: relative; line-height: 1.5; }
-.duo .d-yes li::before { content: '↺'; position: absolute; left: 0; color: #ff8a70; }
+.duo .d-yes li::before { content: '↺'; position: absolute; left: 0; color: #c93a14; }
 .duo .d-no li::before { content: '✓'; position: absolute; left: 0; color: var(--green); }
 @media (max-width: 640px) { .duo { grid-template-columns: 1fr; } .case-quote { padding-right: 0; margin-top: 26px; } }
 
@@ -539,8 +520,8 @@ h1.room-title {
 .cfield {
   position: relative; height: 520px;
   border: 1px solid var(--line); border-radius: var(--r);
-  background: rgba(15,9,24,.78); overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.4);
+  background: #ffffff; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(52,31,68,.13);
 }
 .cfield canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cfield .sim-cap { pointer-events: none; }
@@ -548,23 +529,23 @@ h1.room-title {
 .cchip-group h4 { font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--cream); margin-bottom: 6px; }
 .cchip-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .cchip {
-  font-family: 'Poppins', sans-serif; font-weight: 500; font-size: 12px;
-  color: var(--cream); background: rgba(252,243,214,.06);
-  border: 1.5px solid rgba(252,243,214,.28); border-radius: 100px;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 500; font-size: 12px;
+  color: var(--cream); background: rgba(52,31,68,.06);
+  border: 1.5px solid rgba(52,31,68,.28); border-radius: 100px;
   padding: 8px 12px; min-height: 38px; cursor: pointer;
   transition: transform .15s cubic-bezier(.3,1.6,.6,1), background .2s, border-color .2s;
 }
 .cchip:active { transform: scale(.94); }
 .cchip.selected {
-  background: var(--your-ad); border-color: var(--your-ad); color: var(--white); font-weight: 600;
-  box-shadow: 0 0 14px rgba(254,124,43,.5); transform: scale(1.03);
+  background: var(--your-ad); border-color: var(--your-ad); color: #fff; font-weight: 600;
+  box-shadow: 0 0 14px rgba(37,100,147,.5); transform: scale(1.03);
 }
-.cchip.generic.selected { background: #6f6690; border-color: #6f6690; box-shadow: none; }
+.cchip.generic.selected { background: #8b819e; border-color: #8b819e; box-shadow: none; }
 .cread { border-top: 1px dashed var(--line); margin-top: 12px; padding-top: 12px; }
 .cread .cr-p { font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--your-ad); min-height: 42px; }
 .cread .cr-s { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 8px; }
 .cread .cr-s b { color: var(--cream); font-size: 15px; }
-.cread .ro-bar { width: 110px; height: 9px; background: rgba(252,243,214,.14); border-radius: 6px; overflow: hidden; align-self: center; }
+.cread .ro-bar { width: 110px; height: 9px; background: rgba(52,31,68,.14); border-radius: 6px; overflow: hidden; align-self: center; }
 .cread .ro-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--your-ad), var(--gold)); transition: width .4s; }
 .demo-active { outline: 2px solid var(--gold); outline-offset: 2px; }
 .split-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
@@ -575,13 +556,13 @@ h1.room-title {
 /* ---------- the dispatch (lab logbook) ---------- */
 .log-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .log-entry {
-  position: relative; border-left: 3px solid rgba(252,243,214,.25);
+  position: relative; border-left: 3px solid rgba(52,31,68,.25);
   padding: 4px 0 18px 18px; margin-left: 6px;
 }
 .log-entry::before {
   content: ''; position: absolute; left: -7px; top: 8px;
   width: 11px; height: 11px; border-radius: 50%;
-  background: var(--deep); border: 2.5px solid var(--gold);
+  background: #fff; border: 2.5px solid var(--gold);
 }
 .log-date { font-family: ui-monospace, monospace; font-size: 11px; color: var(--sky); letter-spacing: .05em; }
 .log-title { font-size: 16px; font-weight: 700; color: var(--white); margin: 2px 0 6px; }
@@ -590,17 +571,17 @@ h1.room-title {
   font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
   border-radius: 100px; padding: 2px 10px;
 }
-.topic-chip.t-delivery { background: rgba(127,200,240,.18); color: var(--sky); }
-.topic-chip.t-creative { background: rgba(254,124,43,.18); color: var(--your-ad); }
+.topic-chip.t-delivery { background: rgba(28,138,138,.18); color: var(--sky); }
+.topic-chip.t-creative { background: rgba(37,100,147,.18); color: var(--your-ad); }
 .topic-chip.t-measurement { background: rgba(143,214,148,.16); color: var(--green); }
-.topic-chip.t-policy { background: rgba(229,52,11,.16); color: #ff8a70; }
+.topic-chip.t-policy { background: rgba(229,52,11,.16); color: #c93a14; }
 .verdict-tag {
   font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
   border: 1.5px solid; border-radius: 8px; padding: 2px 9px;
 }
-.verdict-tag.v-do { color: var(--your-ad); border-color: rgba(254,124,43,.6); }
-.verdict-tag.v-know { color: var(--sky); border-color: rgba(127,200,240,.55); }
-.verdict-tag.v-ignore { color: var(--muted); border-color: rgba(252,243,214,.35); }
+.verdict-tag.v-do { color: var(--your-ad); border-color: rgba(37,100,147,.6); }
+.verdict-tag.v-know { color: var(--sky); border-color: rgba(28,138,138,.55); }
+.verdict-tag.v-ignore { color: var(--muted); border-color: rgba(52,31,68,.35); }
 .log-body { font-size: 13.5px; line-height: 1.65; color: var(--muted); }
 .log-body b { color: var(--cream); }
 .sample-flag {
@@ -613,9 +594,9 @@ h1.room-title {
   position: fixed; right: 16px; bottom: 16px; z-index: 65;
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; padding: 0; font-size: 20px; line-height: 1;
-  color: var(--cream); background: rgba(26,16,37,.85); backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(252,243,214,.35); border-radius: 50%;
-  cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  color: var(--cream); background: rgba(255,255,255,.96); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(52,31,68,.35); border-radius: 50%;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(52,31,68,.13);
   transition: border-color .2s, transform .15s;
 }
 #askBtn:hover { border-color: var(--gold); }
@@ -624,9 +605,9 @@ h1.room-title {
   position: fixed; right: 12px; bottom: 12px; z-index: 70;
   width: min(420px, calc(100vw - 24px)); height: min(560px, 78svh);
   display: flex; flex-direction: column;
-  background: rgba(26,16,37,.97); backdrop-filter: blur(12px);
-  border: 1px solid rgba(252,243,214,.3); border-radius: 20px;
-  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+  border: 1px solid rgba(52,31,68,.3); border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(52,31,68,.20);
   transform: translateY(calc(100% + 24px)); transition: transform .3s ease;
 }
 #askPanel.open { transform: none; }
@@ -636,28 +617,28 @@ h1.room-title {
 .ask-close { background: none; border: none; color: var(--cream); font-size: 18px; cursor: pointer; padding: 6px 10px; }
 .ask-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .msg { max-width: 88%; font-size: 13px; line-height: 1.6; padding: 9px 13px; border-radius: 14px; }
-.msg.user { align-self: flex-end; background: var(--your-ad); color: var(--white); border-bottom-right-radius: 4px; }
-.msg.bot { align-self: flex-start; background: rgba(252,243,214,.08); color: var(--cream); border-bottom-left-radius: 4px; }
+.msg.user { align-self: flex-end; background: var(--your-ad); color: #fff; border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: rgba(52,31,68,.08); color: var(--cream); border-bottom-left-radius: 4px; }
 .msg.bot i { color: var(--muted); }
 .ask-row { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
 .ask-row input {
-  flex: 1; font-family: 'Poppins', sans-serif; font-size: 13px;
-  color: var(--cream); background: rgba(252,243,214,.07);
-  border: 1.5px solid rgba(252,243,214,.3); border-radius: 100px;
+  flex: 1; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 13px;
+  color: var(--cream); background: rgba(52,31,68,.07);
+  border: 1.5px solid rgba(52,31,68,.3); border-radius: 100px;
   padding: 10px 16px; min-height: 44px; outline: none;
 }
 .ask-row input:focus { border-color: var(--gold); }
 .ask-send {
   font-size: 16px; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--your-ad); color: var(--white); border: none; cursor: pointer; flex: 0 0 auto;
+  background: var(--your-ad); color: #fff; border: none; cursor: pointer; flex: 0 0 auto;
 }
 
 /* ---------- brand scanner ---------- */
 .scan-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .scan-row input {
-  flex: 1; min-width: 220px; font-family: 'Poppins', sans-serif; font-size: 14px;
-  color: var(--cream); background: rgba(252,243,214,.07);
-  border: 1.5px solid rgba(252,243,214,.35); border-radius: 100px;
+  flex: 1; min-width: 220px; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 14px;
+  color: var(--cream); background: rgba(52,31,68,.07);
+  border: 1.5px solid rgba(52,31,68,.35); border-radius: 100px;
   padding: 12px 18px; min-height: 48px; outline: none;
 }
 .scan-row input:focus { border-color: var(--gold); }
@@ -666,11 +647,11 @@ h1.room-title {
   background: rgba(255,197,69,.06); padding: 14px 16px;
   font-size: 13px; line-height: 1.65; color: var(--muted); margin: 14px 0;
 }
-.honesty-panel b { color: var(--gold); }
+.honesty-panel b { color: var(--gold-ink); }
 .scan-status { font-size: 13px; color: var(--sky); min-height: 22px; margin-top: 10px; }
 .report { margin-top: 6px; }
 .report h3 {
-  font-size: 16px; font-weight: 800; color: var(--gold);
+  font-size: 16px; font-weight: 800; color: var(--gold-ink);
   border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin: 18px 0 10px;
 }
 .report p, .report li { font-size: 13.5px; line-height: 1.7; color: var(--muted); }
@@ -678,7 +659,7 @@ h1.room-title {
 .report b { color: var(--cream); }
 .sig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
 .sig {
-  background: rgba(252,243,214,.05); border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(52,31,68,.05); border: 1px solid var(--line); border-radius: 12px;
   padding: 9px 12px; font-size: 12px; color: var(--muted); word-break: break-word;
 }
 .sig b { display: block; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
@@ -703,7 +684,7 @@ h1.room-title {
 
 /* ---------- your creative: the ad reader ---------- */
 .up-zone {
-  border: 2px dashed rgba(252,243,214,.35); border-radius: 16px;
+  border: 2px dashed rgba(52,31,68,.35); border-radius: 16px;
   padding: 22px 16px; text-align: center; cursor: pointer;
   transition: border-color .2s, background .2s;
 }
@@ -711,9 +692,9 @@ h1.room-title {
 .up-zone input { display: none; }
 .up-thumb { max-height: 190px; width: auto; border-radius: 12px; margin: 0 auto 10px; }
 .ad-text {
-  width: 100%; margin-top: 10px; font-family: 'Poppins', sans-serif; font-size: 13px;
-  color: var(--cream); background: rgba(252,243,214,.07);
-  border: 1.5px solid rgba(252,243,214,.35); border-radius: 14px;
+  width: 100%; margin-top: 10px; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 13px;
+  color: var(--cream); background: rgba(52,31,68,.07);
+  border: 1.5px solid rgba(52,31,68,.35); border-radius: 14px;
   padding: 10px 14px; outline: none; resize: vertical; min-height: 52px;
 }
 .ad-text:focus { border-color: var(--gold); }
@@ -723,16 +704,16 @@ h1.room-title {
 .sig-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 12px 0 6px; }
 .sig-chip {
   font-size: 11.5px; font-weight: 500; color: var(--sky);
-  border: 1px solid rgba(127,200,240,.45); border-radius: 100px; padding: 4px 12px;
+  border: 1px solid rgba(28,138,138,.45); border-radius: 100px; padding: 4px 12px;
 }
-.ar-h { font-size: 15px; font-weight: 800; color: var(--gold); border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin: 18px 0 10px; }
+.ar-h { font-size: 15px; font-weight: 800; color: var(--gold-ink); border-bottom: 1px dashed var(--line); padding-bottom: 6px; margin: 18px 0 10px; }
 .angle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; margin-top: 10px; }
-.angle-card { border: 1px solid var(--line); border-radius: 14px; background: rgba(252,243,214,.04); padding: 13px 14px; }
+.angle-card { border: 1px solid var(--line); border-radius: 14px; background: rgba(52,31,68,.04); padding: 13px 14px; }
 .angle-card .ap { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--your-ad); }
 .angle-card .af { font-size: 10.5px; color: var(--sky); margin: 2px 0 7px; }
 .angle-card .ah { font-size: 13.5px; font-weight: 600; color: var(--cream); line-height: 1.45; }
 .angle-card.counter { border-color: rgba(229,52,11,.5); }
-.angle-card.counter .ap { color: #ff8a70; }
+.angle-card.counter .ap { color: #c93a14; }
 
 /* ---------- your market ---------- */
 .comp-row {
@@ -743,26 +724,26 @@ h1.room-title {
 .comp-row .cn { font-size: 14px; font-weight: 600; color: var(--cream); }
 .comp-row .cn .cy {
   font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--deep); background: var(--sky); border-radius: 100px; padding: 2px 7px; margin-left: 7px; vertical-align: 2px;
+  color: #fff; background: var(--sky); border-radius: 100px; padding: 2px 7px; margin-left: 7px; vertical-align: 2px;
 }
 .comp-row .cw { flex-basis: 100%; font-size: 11.5px; color: var(--muted); margin-top: -4px; }
 .comp-row a { font-size: 12px; }
 .terr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
-.terr-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: rgba(252,243,214,.05); }
+.terr-card { border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; background: rgba(52,31,68,.05); }
 .terr-card .tn { font-size: 13px; font-weight: 700; color: var(--cream); margin-bottom: 4px; }
 .terr-card .td { font-size: 12px; color: var(--muted); line-height: 1.55; }
 .terr-card.ws { position: relative; border: 1.5px solid rgba(143,214,148,.55); background: rgba(143,214,148,.06); }
 .terr-card.ws::before {
   content: 'whitespace'; position: absolute; top: -9px; right: 10px;
   font-size: 8.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--deep); background: var(--green); border-radius: 100px; padding: 2px 8px;
+  color: #fff; background: var(--green); border-radius: 100px; padding: 2px 8px;
 }
 
 /* the reading animation: a scan sweep over the extracted signals */
 #scanReport.scanning { position: relative; }
 #scanReport.scanning::after {
   content: ''; position: absolute; left: 0; right: 0; height: 70px; top: -70px;
-  background: linear-gradient(180deg, transparent, rgba(127,200,240,.2), transparent);
+  background: linear-gradient(180deg, transparent, rgba(28,138,138,.2), transparent);
   animation: scanline 1.3s linear infinite; pointer-events: none;
 }
 @keyframes scanline { to { top: 100%; } }
@@ -777,10 +758,10 @@ h1.room-title {
 }
 .bench h2 { margin: 14px 0 6px; }
 .bench .bench-note { max-width: 480px; margin: 0 auto; }
-.bench .bench-link { margin-top: 18px; font-size: 12px; color: rgba(252,243,214,.45); }
+.bench .bench-link { margin-top: 18px; font-size: 12px; color: rgba(52,31,68,.45); }
 .bench .bench-link code {
   font-family: ui-monospace, monospace; font-size: 11px;
-  background: rgba(252,243,214,.08); border-radius: 6px; padding: 2px 7px;
+  background: rgba(52,31,68,.08); border-radius: 6px; padding: 2px 7px;
 }
 
 /* ---------- under-the-hood drawers ---------- */
@@ -796,7 +777,7 @@ details.drawer > summary {
 }
 details.drawer > summary::-webkit-details-marker { display: none; }
 details.drawer > summary::after {
-  content: '＋'; margin-left: auto; font-size: 18px; color: var(--gold);
+  content: '＋'; margin-left: auto; font-size: 18px; color: var(--gold-ink);
   transition: transform .2s;
 }
 details.drawer[open] > summary::after { content: '－'; }
@@ -812,7 +793,7 @@ details.drawer .drawer-body p { margin-bottom: 10px; }
 details.drawer .drawer-body b, details.drawer .drawer-body i { color: var(--cream); }
 
 /* interludes: optional hands-on breaks in the narrative — boot on expand */
-details.interlude { border-color: rgba(254,124,43,.45); }
+details.interlude { border-color: rgba(37,100,147,.45); }
 details.interlude > summary::after { color: var(--your-ad); }
 .il-tag {
   font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
@@ -824,7 +805,7 @@ details.interlude > summary::after { color: var(--your-ad); }
 .myth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
 .myth-card {
   border: 1px solid var(--line); border-radius: 16px;
-  background: rgba(252,243,214,.04); padding: 16px;
+  background: rgba(52,31,68,.04); padding: 16px;
 }
 .myth-card .mq { font-size: 14.5px; font-weight: 600; font-style: italic; color: var(--white); margin-bottom: 8px; }
 .myth-card .mb { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
@@ -833,14 +814,14 @@ details.interlude > summary::after { color: var(--your-ad); }
 
 /* quiet per-room attribution strip (machine / auction / creative only) */
 .cta-strip { max-width: 1100px; margin: 4px auto 0; padding: 0 16px 10px; text-align: center; }
-.cta-strip a { font-size: 12.5px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted rgba(252,243,214,.35); transition: color .2s; }
+.cta-strip a { font-size: 12.5px; color: var(--muted); text-decoration: none; border-bottom: 1px dotted rgba(52,31,68,.35); transition: color .2s; }
 .cta-strip a:hover { color: var(--cream); }
 
 /* the one hard CTA — end of the scanner report */
 .talk-cta { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
 .talk-cta p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
 .talk-cta a {
-  display: inline-block; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14.5px;
+  display: inline-block; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 700; font-size: 14.5px;
   color: var(--deep); background: var(--gold); border-radius: 100px;
   padding: 13px 24px; min-height: 48px; text-decoration: none;
 }
@@ -857,15 +838,15 @@ details.interlude > summary::after { color: var(--your-ad); }
   content: 'unverified';
   position: absolute; top: 9px; right: 12px;
   font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: rgba(255,197,69,.75); pointer-events: none;
+  color: #7a6a4a; pointer-events: none;
 }
 
 /* ---------- the entry (first load, no hash) ---------- */
-body.entry-mode #topbar, body.entry-mode #tabbar, body.entry-mode #foot,
+body.entry-mode #tabbar, body.entry-mode #foot,
 body.entry-mode #askBtn, body.entry-mode #askPanel { display: none !important; }
 /* ---------- the "why?" layer: slide-in explanation drawer ---------- */
 .why-link {
-  font-family: 'Poppins', sans-serif; font-size: 11.5px; font-weight: 600;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 11.5px; font-weight: 600;
   color: var(--sky); background: none; border: none; cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px; padding: 4px 6px;
 }
@@ -873,9 +854,9 @@ body.entry-mode #askBtn, body.entry-mode #askPanel { display: none !important; }
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 75;
   width: min(440px, 100vw);
   display: flex; flex-direction: column;
-  background: rgba(26,16,37,.98); backdrop-filter: blur(12px);
-  border-left: 1px solid rgba(252,243,214,.3);
-  box-shadow: -30px 0 80px rgba(0,0,0,.55);
+  background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(52,31,68,.3);
+  box-shadow: -30px 0 80px rgba(52,31,68,.18);
   transform: translateX(105%); transition: transform .28s ease;
 }
 #whyPanel.open { transform: none; }
@@ -886,27 +867,28 @@ body.entry-mode #askBtn, body.entry-mode #askPanel { display: none !important; }
 .why-body b, .why-body i { color: var(--cream); }
 .why-foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .why-foot .why-deeper { font-size: 12px; }
-#whyScrim { position: fixed; inset: 0; z-index: 74; background: rgba(15,9,24,.5); }
+#whyScrim { position: fixed; inset: 0; z-index: 74; background: rgba(52,31,68,.3); }
 #whyScrim[hidden] { display: none; }
 
 /* the product footer: the only doors out */
 .prod-foot { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; }
-.prod-foot p { font-size: 12px; color: rgba(252,243,214,.55); margin-bottom: 6px; }
-.prod-foot a { color: rgba(252,243,214,.8); }
-.prod-foot .egg { font-size: 10.5px; color: rgba(252,243,214,.35); }
-.prod-foot .egg.on { color: var(--gold); }
+.prod-foot p { font-size: 12px; color: rgba(52,31,68,.55); margin-bottom: 6px; }
+.prod-foot a { color: rgba(52,31,68,.8); }
+.prod-foot .egg { font-size: 10.5px; color: rgba(52,31,68,.35); }
+.prod-foot .egg.on { color: var(--gold-ink); }
 
 /* ============ v5: the cream journey (locked wireframe) ============
    cream ground; ink #341f44 + blue #256493 as ink/accents only;
-   warm accents #e5340b / #fe7c2b / #ffc545; Poppins 600 / 300. */
-body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
-.v5 { min-height: 100dvh; display: flex; flex-direction: column; }
+   yellow #ffc545 for the main button and highlights; Poppins 600 / 300. */
+body.v5 { background: #fff9e6; background-image: none; color: #341f44; font-weight: 300; }
+.v5 { min-height: calc(100dvh - var(--labbar-h, 52px)); display: flex; flex-direction: column; }
 .v5-wrap {
   width: min(440px, 100%); margin: 0 auto; flex: 1;
   display: flex; flex-direction: column;
-  padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom, 0px));
 }
-.v5-logo { height: 20px; width: auto; align-self: flex-start; margin-bottom: 12px; }
+.v5-kick { font-weight: 600; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: #256493; margin: 4px 0 8px; }
+.v5-lede { font-weight: 300; font-size: 14.5px; line-height: 1.6; color: #341f44; margin-top: 10px; }
 .v5-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
 .v5-dots button {
   width: 8px; height: 8px; padding: 0; border-radius: 50%;
@@ -918,7 +900,7 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
 .v5-sub { font-weight: 300; font-size: 13px; color: #6b5a84; margin-top: 6px; }
 .v5-field {
   width: 100%; border: 1.5px solid #341f44; border-radius: 12px;
-  padding: 13px 15px; font-family: 'Poppins', sans-serif; font-weight: 300; font-size: 15px;
+  padding: 13px 15px; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 300; font-size: 15px;
   color: #341f44; background: #fff; margin-top: 18px; outline: none;
 }
 .v5-field::placeholder { color: #9b8c6c; }
@@ -932,16 +914,20 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
 .v5-drop input { display: none; }
 .v5-drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .v5-btn {
-  display: block; width: 100%; background: #e5340b; color: #fff;
-  border: none; border-radius: 12px; text-align: center; padding: 13px;
-  font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px;
+  display: block; width: 100%; background: #ffc545; color: #341f44;
+  border: none; border-radius: 999px; text-align: center; padding: 13px;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 600; font-size: 15px;
   margin-top: 14px; cursor: pointer; min-height: 48px;
 }
 .v5-btn:active { transform: scale(.985); }
-.v5-btn.blue { background: #256493; }
+.v5-btn:hover { background: #ffd160; }
+.v5-btn.blue { background: #256493; color: #fff; }
+.v5-btn.blue:hover { background: #1c4f76; }
 .v5-btn.ghost {
   background: transparent; color: #256493; border: 1.5px solid #256493;
   font-weight: 400; font-size: 12.5px; padding: 10px; min-height: 42px;
+}
+.v5-btn.ghost:hover { background: #f4f8fb;
 }
 .v5-demo {
   display: block; text-align: center; font-size: 12px; font-weight: 300;
@@ -950,8 +936,8 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
 .v5-status { min-height: 20px; font-size: 12px; font-weight: 400; color: #e5340b; text-align: center; margin-top: 10px; }
 .v5-next {
   align-self: flex-end; margin-top: auto;
-  background: #341f44; color: #fcf3d6; border: none; border-radius: 100px;
-  padding: 11px 20px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px;
+  background: #256493; color: #fff; border: none; border-radius: 100px;
+  padding: 11px 20px; font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-weight: 600; font-size: 13px;
   cursor: pointer; min-height: 42px;
 }
 .v5-next:active { transform: scale(.97); }
@@ -965,7 +951,7 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
   cursor: pointer;
 }
 .v5-chip.in { opacity: 1; transform: none; }
-.v5-chip.warm { border-color: #fe7c2b; }
+.v5-chip.warm { border-color: #eaa400; }
 .v5-chip.miss { border-style: dashed; color: #a08e69; border-color: #c9b98d; }
 .v5-chip.skel {
   border-color: #e2d5ac; color: transparent; background: #f5ecd0;
@@ -988,9 +974,9 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
   pointer-events: none;
 }
 .v5-cap b { font-weight: 600; }
-.v5-chip.sel { background: #341f44; border-color: #341f44; color: #fcf3d6; }
+.v5-chip.sel { background: #256493; border-color: #256493; color: #fff; }
 .v5-why {
-  font-family: 'Poppins', sans-serif; font-size: 11.5px; font-weight: 600;
+  font-family: 'Poppins', 'Poppins Fallback', sans-serif; font-size: 11.5px; font-weight: 600;
   color: #256493; background: none; border: none; cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px; padding: 4px 6px;
 }
@@ -1005,7 +991,7 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
 .v5-terr b { font-weight: 600; }
 .v5-terr.crowded { background: rgba(52,31,68,.14); color: #341f44; }
 .v5-terr.open-b { border: 1.5px dashed #256493; color: #256493; }
-.v5-terr.open-o { border: 1.5px dashed #fe7c2b; color: #fe7c2b; }
+.v5-terr.open-o { border: 1.5px dashed #eaa400; color: #8a5d00; }
 .v5-you {
   position: absolute; width: 12px; height: 12px; border-radius: 50%;
   background: #e5340b; box-shadow: 0 0 0 5px rgba(229,52,11,.15); z-index: 2;
@@ -1015,28 +1001,28 @@ body.v5 { background: #fcf3d6; color: #341f44; font-weight: 300; }
 .v5-map-note { font-size: 10.5px; font-weight: 300; color: #8a7a5c; text-align: center; margin-top: 6px; }
 
 /* the plays (screen 4) */
-.v5-play { background: #fff; border: 1.5px solid #341f44; border-radius: 12px; padding: 12px 13px; margin-top: 10px; }
+.v5-play { background: #fff; border: 1.5px solid rgba(52,31,68,.3); border-radius: 12px; padding: 12px 13px; margin-top: 10px; }
 .v5-play .pf { font-size: 10px; font-weight: 600; color: #256493; letter-spacing: .4px; text-transform: uppercase; }
 .v5-play .pp { font-size: 11px; font-weight: 300; color: #6b5a84; margin-top: 3px; line-height: 1.45; }
 .v5-play .ph { font-size: 13.5px; font-weight: 600; margin-top: 6px; line-height: 1.35; color: #341f44; }
-.v5-play .pcomp { font-size: 10.5px; font-weight: 400; color: #fe7c2b; margin-top: 6px; }
-.v5-play .pc { margin-top: 8px; font-size: 10.5px; font-weight: 600; color: #e5340b; }
+.v5-play .pcomp { font-size: 10.5px; font-weight: 400; color: #8a5d00; margin-top: 6px; }
+.v5-play .pc { margin-top: 8px; font-size: 10.5px; font-weight: 600; color: #256493; }
 .v5-play .pc button {
   font: inherit; color: inherit; background: none; border: none;
   cursor: pointer; padding: 3px 0; letter-spacing: inherit;
 }
 
-/* the mini-card (screen 5) — the one allowed dark element */
+/* the mini-card (screen 5): the one solid block, in blue */
 .v5-mini {
-  background: linear-gradient(135deg, #341f44, #4b2f66);
-  border-radius: 14px; color: #fcf3d6; padding: 15px; margin-top: 14px;
+  background: linear-gradient(135deg, #256493, #1c4f76);
+  border-radius: 14px; color: #fff; padding: 15px; margin-top: 14px;
 }
 .v5-mini .mt { font-size: 10px; font-weight: 600; color: #ffc545; letter-spacing: .5px; text-transform: uppercase; }
 .v5-mini .mv { font-size: 13px; font-weight: 400; margin-top: 5px; line-height: 1.45; }
 .v5-mini .mrow { display: flex; gap: 6px; margin-top: 11px; flex-wrap: wrap; }
-.v5-mini .mchip { background: rgba(252,243,214,.14); border-radius: 8px; padding: 5px 9px; font-size: 9.5px; font-weight: 300; }
+.v5-mini .mchip { background: rgba(255,255,255,.16); border-radius: 8px; padding: 5px 9px; font-size: 9.5px; font-weight: 300; }
 .v5-copylink {
-  display: block; width: 100%; text-align: center; font-family: 'Poppins', sans-serif;
+  display: block; width: 100%; text-align: center; font-family: 'Poppins', 'Poppins Fallback', sans-serif;
   font-size: 11.5px; font-weight: 400; color: #256493; margin-top: 10px;
   background: none; border: none; cursor: pointer;
   text-decoration: underline; text-underline-offset: 2px;
@@ -1076,27 +1062,20 @@ body.v5 #whyScrim { background: rgba(52,31,68,.25); }
 body.v5 .ask-close { color: #341f44; }
 body.v5 .badge { background: #fff; }
 body.v5 .badge.g-meta { color: #256493; border-color: rgba(37,100,147,.6); }
-body.v5 .badge.g-measured { color: #fe7c2b; border-color: rgba(254,124,43,.6); }
+body.v5 .badge.g-measured { color: #8a5d00; border-color: #eaa400; }
 body.v5 .badge.g-folklore { color: #a08e69; border-color: #c9b98d; }
 body.v5 .folk-card { border-color: #c9b98d !important; background: rgba(255,197,69,.12) !important; }
 body.v5 .folk-card::after { color: #a08e69; }
 .v5-verdict {
-  background: #341f44; color: #fcf3d6; border-radius: 12px;
+  background: #fff; color: #341f44; border-radius: 12px; border: 1.5px solid rgba(52,31,68,.18); border-left: 5px solid #ffc545;
   padding: 12px 14px; font-size: 13.5px; font-weight: 400;
   margin-top: 16px; line-height: 1.5;
   opacity: 0; transition: opacity .4s;
 }
 .v5-verdict.in { opacity: 1; }
-.v5-verdict b { color: #ffc545; font-weight: 600; }
+.v5-verdict b { color: #341f44; font-weight: 600; background: linear-gradient(#ffc545, #ffc545) no-repeat 0 82%/100% 46%; }
 
-/* ---------- footer ---------- *//* ---------- footer ---------- */
-#foot {
-  border-top: 1px solid var(--line);
-  background: rgba(26,16,37,.6);
-  padding: 18px 20px 24px; text-align: center;
-}
-#foot p { font-size: 12px; color: rgba(252,243,214,.5); }
-#foot a { color: rgba(252,243,214,.75); }
+#foot .labfoot { padding-top: 24px; }
 
 @media (max-width: 900px) {
   .jgrid {
@@ -1112,7 +1091,6 @@ body.v5 .folk-card::after { color: #a08e69; }
   .scrub { bottom: 52px; padding: 4px 12px; }
 }
 @media (max-width: 640px) {
-  .logo img { height: 26px; }
   .view-pad { padding: 24px 16px 24px; }
   .card { padding: 18px 16px 16px; }
 }
@@ -1125,27 +1103,26 @@ body.v5 .folk-card::after { color: #a08e69; }
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
 
-<header id="topbar">
-  <a class="logo" href="/" aria-label="The Growth Den home">
-    <img src="../../uploads/Growth_Den__Logo_Horizontal_White.svg" alt="The Growth Den">
-    <span class="lab-tag">Lab · The Machine</span>
-  </a>
+<header class="labbar">
+  <a class="labbar__logo" href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150"></a>
+  <a class="labbar__back" href="/labs/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg><span><i>Back to the </i>Lab</span></a>
 </header>
 
 <main id="view">
   <!-- static fallback: replaced by the app the moment JS boots -->
-  <div class="view-pad" style="max-width:720px;margin:0 auto;padding:48px 20px;font-size:15px;line-height:1.75;color:rgba(252,243,214,.85)">
-    <h1 style="font-size:26px;color:#fff;margin-bottom:14px">The Machine — what Meta sees when it reads your brand</h1>
+  <div class="view-pad" style="max-width:720px;margin:0 auto;padding:48px 20px;font-size:15px;line-height:1.75;color:#341f44">
+    <h1 style="font-size:26px;color:#341f44;margin-bottom:14px">The Machine — what Meta sees when it reads your brand</h1>
     <p style="margin-bottom:12px">Paste your site — and optionally drop in one of your ads — and the machine reads you the way Meta's delivery system does. Six short screens follow. First, the read: the signals Meta picks up from your homepage, and a one-line verdict. Then the part most advertisers never see: change the message and watch a different audience light up, because on Meta the creative <em>is</em> the targeting. A territory map shows where your category shouts, where it sits quiet, and where you're pitching today. From the open ground come two or three plays — each a named move with a hook and a paste-ready brief. It all folds into one card you can download, share, and re-run in thirty days.</p>
     <p style="margin-bottom:12px">Every claim is one "why?" away, sourced and graded, and the full interactive lab behind the reader is one link away.</p>
-    <p style="color:rgba(252,243,214,.55);font-size:13px">This page needs JavaScript — the reader is live. From <a href="/" style="color:#ffc545">The Growth Den</a>.</p>
+    <p style="color:#6b5f78;font-size:13px">This page needs JavaScript because the reader is live. From <a href="/" style="color:#256493">The Growth Den</a>.</p>
   </div>
 </main>
 
-<footer id="foot">
-  <p>Built with AI · <a href="/">The Growth Den</a> · Enter with problems. Exit with systems.</p>
-  <p style="margin-top:6px"><a href="#/dispatch">Lab notes: what’s changed at Meta lately</a></p>
-</footer>
+<div id="foot"><footer class="labfoot" role="contentinfo">
+  <p><a href="#/dispatch">Lab notes: what&rsquo;s changed at Meta lately</a></p>
+  <p>Built by Logan Ice at The Growth Den.</p>
+  <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
+</footer></div>
 
 <div id="popover" hidden></div>
 <div id="detail" hidden><div class="detail-card" id="detailCard"></div></div>
@@ -2030,7 +2007,7 @@ function pipeMapSvg() {
   }
   return '<svg id="pipemap" viewBox="0 0 760 260" role="img" aria-label="Pipeline map: request, Andromeda retrieval, ranking stack, auction, render — with GEM feeding the rankers. Solid lines are documented; dashed lines are inferred.">' +
     '<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">' +
-    '<path d="M0,0 L7,3 L0,6 Z" fill="rgba(252,243,214,.55)"></path></marker></defs>' +
+    '<path d="M0,0 L7,3 L0,6 Z" fill="rgba(52,31,68,.55)"></path></marker></defs>' +
     /* edges */
     '<line class="edge" x1="106" y1="56" x2="152" y2="56"></line>' +
     '<line class="edge inferred" x1="298" y1="56" x2="344" y2="56"></line>' +
@@ -2081,7 +2058,7 @@ function makeGalaxy(w, h) {
   var x = c.getContext('2d');
   for (var i = 0; i < 2600; i++) {
     var a = Math.random();
-    x.fillStyle = 'rgba(' + (a > .7 ? '190,200,235' : '232,222,240') + ',' + (0.05 + Math.random() * 0.22) + ')';
+    x.fillStyle = 'rgba(' + (a > .7 ? '107,95,120' : '52,31,68') + ',' + (0.05 + Math.random() * 0.22) + ')';
     var r = Math.random() * 1.4 + 0.3;
     x.beginPath();
     x.arc(Math.random() * w, Math.random() * h, r, 0, 6.29);
@@ -2166,9 +2143,9 @@ function openScene(sc) {
         if (d.y < 0 || d.y > 1) d.vy *= -1;
         var a = pb * (.35 + .4 * Math.abs(Math.sin(t * 1.3 + d.tw)));
         if (d.you) {
-          glow(ctx, d.x * w, d.y * h, 3 + Math.sin(t * 2.5) * .8, 'rgba(254,124,43,' + (pb * .95) + ')', 14);
+          glow(ctx, d.x * w, d.y * h, 3 + Math.sin(t * 2.5) * .8, 'rgba(37,100,147,' + (pb * .95) + ')', 14);
         } else {
-          ctx.fillStyle = 'rgba(232,222,240,' + a + ')';
+          ctx.fillStyle = 'rgba(52,31,68,' + a + ')';
           ctx.beginPath(); ctx.arc(d.x * w, d.y * h, d.r, 0, 6.29); ctx.fill();
         }
       });
@@ -2178,38 +2155,38 @@ function openScene(sc) {
     var px = w * .5, py = h * .52;
     var phW = 56, phH = 100;
     ctx.save();
-    ctx.strokeStyle = 'rgba(252,243,214,' + (.6 + pa * .4) + ')';
+    ctx.strokeStyle = 'rgba(52,31,68,' + (.6 + pa * .4) + ')';
     ctx.lineWidth = 2.5;
-    ctx.fillStyle = 'rgba(26,16,37,.9)';
+    ctx.fillStyle = 'rgba(255,255,255,.96)';
     ctx.beginPath(); ctx.roundRect(px - phW / 2, py - phH / 2, phW, phH, 12); ctx.fill(); ctx.stroke();
     // empty slot inside the phone
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = 'rgba(252,243,214,' + (.25 + .35 * Math.abs(Math.sin(t * 2))) + ')';
+    ctx.strokeStyle = 'rgba(52,31,68,' + (.25 + .35 * Math.abs(Math.sin(t * 2))) + ')';
     ctx.strokeRect(px - phW / 2 + 8, py - 16, phW - 16, 32);
     ctx.setLineDash([]);
     ctx.restore();
-    glow(ctx, px, py - phH / 2 - 22, 7, 'rgba(252,243,214,.9)', 16);
-    ctx.font = '600 11px Poppins, sans-serif';
-    ctx.fillStyle = 'rgba(252,243,214,.6)';
+    glow(ctx, px, py - phH / 2 - 22, 7, 'rgba(52,31,68,.9)', 16);
+    ctx.font = '600 11px Poppins, "Poppins Fallback", sans-serif';
+    ctx.fillStyle = 'rgba(52,31,68,.6)';
     ctx.textAlign = 'center';
     ctx.fillText(dtxt('the visitor', 'one person', 'the request'), px, py + phH / 2 + 20);
 
     // candidate counter
     if (pb > 0.05) {
       var count = lerp(0, 41700000, Math.pow(pb, .6));
-      ctx.font = '700 ' + Math.min(26, w * .04) + 'px Poppins, sans-serif';
-      ctx.fillStyle = 'rgba(252,243,214,' + (.5 + pb * .5) + ')';
+      ctx.font = '700 ' + Math.min(26, w * .04) + 'px Poppins, "Poppins Fallback", sans-serif';
+      ctx.fillStyle = 'rgba(52,31,68,' + (.5 + pb * .5) + ')';
       ctx.fillText(fmtN(count), w / 2, 44);
-      ctx.font = '500 11px Poppins, sans-serif';
-      ctx.fillStyle = BRAND ? 'rgba(254,124,43,.85)' : 'rgba(252,243,214,.5)';
+      ctx.font = '500 11px Poppins, "Poppins Fallback", sans-serif';
+      ctx.fillStyle = BRAND ? 'rgba(37,100,147,.85)' : 'rgba(52,31,68,.5)';
       ctx.fillText(BRAND
         ? 'somewhere in those millions is ' + BRAND.name + '’s ad'
         : dtxt('signs hoping to be seen', 'eligible ads for this one slot', 'eligible candidates, this request'), w / 2, 62);
     }
     // the question
     if (pc > 0.05) {
-      ctx.font = 'italic 600 ' + Math.min(19, w * .032) + 'px Poppins, sans-serif';
-      ctx.fillStyle = 'rgba(255,197,69,' + pc + ')';
+      ctx.font = 'italic 600 ' + Math.min(19, w * .032) + 'px Poppins, "Poppins Fallback", sans-serif';
+      ctx.fillStyle = 'rgba(138,93,0,' + pc + ')';
       ctx.fillText(dtxt('“which sign fits this visitor?”', '“which ad fits this person?”', 'user-conditioned selection, stage one'), w / 2, h - 74);
     }
     sc.setCap(p < .3 ? 'j.open.cap.a' : p < .68 ? 'j.open.cap.b' : 'j.open.cap.c');
@@ -2268,18 +2245,18 @@ function retrievalScene(sc) {
       var lit = clamp(1 - Math.abs(cp - (L + .5)) * 1.6, 0, 1);
       ctx.fillStyle = 'rgba(37,100,147,' + (lit * .16) + ')';
       ctx.fillRect(0, y0, w, bandH - 4);
-      ctx.strokeStyle = 'rgba(127,200,240,' + (.08 + lit * .5) + ')';
+      ctx.strokeStyle = 'rgba(28,138,138,' + (.08 + lit * .5) + ')';
       ctx.lineWidth = 1.2;
       ctx.strokeRect(6, y0, w - 12, bandH - 4);
-      ctx.font = '600 10px Poppins, sans-serif';
+      ctx.font = '600 10px Poppins, "Poppins Fallback", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(127,200,240,' + (.3 + lit * .6) + ')';
+      ctx.fillStyle = 'rgba(28,138,138,' + (.3 + lit * .6) + ')';
       ctx.fillText(dtxt('shelf ' + (L + 1), 'index level ' + (L + 1), 'index level ' + (L + 1)), 14, y0 + 15);
       if (lit > .1) { // sweep line
         var swx = ((t * .55 + L * .3) % 1) * w;
         var grad = ctx.createLinearGradient(swx - 70, 0, swx, 0);
-        grad.addColorStop(0, 'rgba(127,200,240,0)');
-        grad.addColorStop(1, 'rgba(127,200,240,' + lit * .5 + ')');
+        grad.addColorStop(0, 'rgba(28,138,138,0)');
+        grad.addColorStop(1, 'rgba(28,138,138,' + lit * .5 + ')');
         ctx.fillStyle = grad;
         ctx.fillRect(swx - 70, y0, 70, bandH - 4);
       }
@@ -2303,9 +2280,9 @@ function retrievalScene(sc) {
       var yy = fy + d.dead * .3;
       var a = (1 - d.dead) * (.3 + .5 * Math.abs(Math.sin(t * 1.4 + d.tw)));
       if (d.you) {
-        glow(ctx, fx * w, yy * h, 3.4, 'rgba(254,124,43,.95)', 15);
+        glow(ctx, fx * w, yy * h, 3.4, 'rgba(37,100,147,.95)', 15);
       } else if (a > .02) {
-        ctx.fillStyle = 'rgba(232,222,240,' + a + ')';
+        ctx.fillStyle = 'rgba(52,31,68,' + a + ')';
         ctx.beginPath(); ctx.arc(fx * w, yy * h, d.r, 0, 6.29); ctx.fill();
       }
     });
@@ -2314,12 +2291,12 @@ function retrievalScene(sc) {
     var i0 = clamp(Math.floor(cp), 0, 4), i1 = clamp(i0 + 1, 0, 4);
     var n = Math.exp(lerp(Math.log(STAGES[i0]), Math.log(STAGES[i1]), cp % 1 || (cp >= 4 ? 1 : 0)));
     if (cp >= 4) n = STAGES[4];
-    ctx.font = '800 ' + Math.min(40, w * .062) + 'px Poppins, sans-serif';
+    ctx.font = '800 ' + Math.min(40, w * .062) + 'px Poppins, "Poppins Fallback", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = cp > 3.6 ? 'rgba(255,197,69,.95)' : 'rgba(252,243,214,.9)';
+    ctx.fillStyle = cp > 3.6 ? 'rgba(138,93,0,.95)' : 'rgba(52,31,68,.9)';
     ctx.fillText(fmtN(n), w / 2, 52);
-    ctx.font = '500 11px Poppins, sans-serif';
-    ctx.fillStyle = 'rgba(252,243,214,.55)';
+    ctx.font = '500 11px Poppins, "Poppins Fallback", sans-serif';
+    ctx.fillStyle = 'rgba(52,31,68,.55)';
     ctx.fillText(dtxt('signs still standing', 'candidates still alive', 'candidates remaining'), w / 2, 70);
 
     ctx.restore();
@@ -2355,8 +2332,8 @@ function rankingScene(sc) {
     if (pa > 0 && pa < 1) {
       var bx = sweepX * w;
       var grad = ctx.createLinearGradient(bx - 60, 0, bx, 0);
-      grad.addColorStop(0, 'rgba(127,200,240,0)');
-      grad.addColorStop(1, 'rgba(127,200,240,.35)');
+      grad.addColorStop(0, 'rgba(28,138,138,0)');
+      grad.addColorStop(1, 'rgba(28,138,138,.35)');
       ctx.fillStyle = grad;
       ctx.fillRect(bx - 60, 0, 64, h);
     }
@@ -2378,15 +2355,15 @@ function rankingScene(sc) {
       var a = scored ? (dead ? .06 : .5 + d.score * .4) : .3;
       if (!dead) kept++;
       if (d.you) {
-        glow(ctx, d.fx * w, d.fy * h, d.finalist && pb > .2 ? 7 : 3.6, 'rgba(254,124,43,.95)', 16);
+        glow(ctx, d.fx * w, d.fy * h, d.finalist && pb > .2 ? 7 : 3.6, 'rgba(37,100,147,.95)', 16);
         if (d.finalist && pb > .2) {
-          ctx.font = '700 10px Poppins, sans-serif';
+          ctx.font = '700 10px Poppins, "Poppins Fallback", sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(254,124,43,.9)';
+          ctx.fillStyle = 'rgba(37,100,147,.9)';
           ctx.fillText(dtxt('yours', 'your ad', 'your ad'), d.fx * w, d.fy * h - 14);
         }
       } else {
-        ctx.fillStyle = scored && !dead ? 'rgba(255,197,69,' + a + ')' : 'rgba(232,222,240,' + a + ')';
+        ctx.fillStyle = scored && !dead ? 'rgba(234,164,0,' + a + ')' : 'rgba(52,31,68,' + a + ')';
         ctx.beginPath();
         ctx.arc(d.fx * w, d.fy * h, d.finalist && pb > .2 ? 6 : 1.6 + d.score * 1.6, 0, 6.29);
         ctx.fill();
@@ -2395,12 +2372,12 @@ function rankingScene(sc) {
 
     // counter
     var label = pb > .2 ? 8 : Math.max(8, Math.round(lerp(2000, 500, pa)));
-    ctx.font = '800 ' + Math.min(34, w * .05) + 'px Poppins, sans-serif';
+    ctx.font = '800 ' + Math.min(34, w * .05) + 'px Poppins, "Poppins Fallback", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(252,243,214,.9)';
+    ctx.fillStyle = 'rgba(52,31,68,.9)';
     ctx.fillText(fmtN(label), w / 2, 48);
-    ctx.font = '500 11px Poppins, sans-serif';
-    ctx.fillStyle = 'rgba(252,243,214,.55)';
+    ctx.font = '500 11px Poppins, "Poppins Fallback", sans-serif';
+    ctx.fillStyle = 'rgba(52,31,68,.55)';
     ctx.fillText(pb > .2 ? dtxt('finalists', 'the shortlist', 'final-stage candidates') : dtxt('after the once-over', 'after the light pass', 'post early-stage'), w / 2, 66);
 
     sc.setCap(p < .5 ? 'j.rank.cap.a' : 'j.rank.cap.b');
@@ -2434,13 +2411,13 @@ function valueScene(sc) {
     var eqY = 54;
     ctx.textAlign = 'center';
     var fs = Math.min(17, w * .026);
-    ctx.font = '700 ' + fs + 'px Poppins, sans-serif';
+    ctx.font = '700 ' + fs + 'px Poppins, "Poppins Fallback", sans-serif';
     var terms = [
-      { txt: dtxt('tickets', 'bid', 'bid'), col: '255,197,69', on: pa },
-      { txt: ' × ', col: '252,243,214', on: 1 },
-      { txt: dtxt('will-they-want-it guess', 'est. action rate', 'est. action rate'), col: '127,200,240', on: pb },
-      { txt: ' + ', col: '252,243,214', on: 1 },
-      { txt: dtxt('niceness', 'quality', 'quality'), col: '143,214,148', on: pc },
+      { txt: dtxt('tickets', 'bid', 'bid'), col: '138,93,0', on: pa },
+      { txt: ' × ', col: '52,31,68', on: 1 },
+      { txt: dtxt('will-they-want-it guess', 'est. action rate', 'est. action rate'), col: '28,138,138', on: pb },
+      { txt: ' + ', col: '52,31,68', on: 1 },
+      { txt: dtxt('niceness', 'quality', 'quality'), col: '31,122,69', on: pc },
     ];
     var pre = dtxt('score = ', 'total value = ', 'total value = ');
     var widths = [ctx.measureText(pre).width];
@@ -2448,7 +2425,7 @@ function valueScene(sc) {
     var total = widths.reduce(function (a, b) { return a + b; }, 0);
     var x0 = w / 2 - total / 2;
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(252,243,214,.85)';
+    ctx.fillStyle = 'rgba(52,31,68,.85)';
     ctx.fillText(pre, x0, eqY);
     x0 += widths[0];
     terms.forEach(function (tm, i) {
@@ -2474,8 +2451,8 @@ function valueScene(sc) {
         ctx.fillText(ev.g, ex, ey);
       });
       ctx.globalAlpha = 1;
-      ctx.font = '500 10px Poppins, sans-serif';
-      ctx.fillStyle = 'rgba(127,200,240,' + pb * .8 + ')';
+      ctx.font = '500 10px Poppins, "Poppins Fallback", sans-serif';
+      ctx.fillStyle = 'rgba(28,138,138,' + pb * .8 + ')';
       ctx.textAlign = 'center';
       ctx.fillText(dtxt('what they did just now, in order', 'their recent actions, in sequence', 'ordered event sequence → eAR'), w * .27, h * .2 + 26);
     }
@@ -2488,33 +2465,33 @@ function valueScene(sc) {
       var bidH = f.bid * 60 * pa;
       var earH = f.ear * 90 * pb;
       var qH = f.q * 60 * pc;
-      var col = f.you ? '254,124,43' : '125,116,160';
+      var col = f.you ? '37,100,147' : '165,155,189';
       // bid
       ctx.fillStyle = 'rgba(255,197,69,' + (.35 + pa * .4) + ')';
       ctx.fillRect(fx - barW / 2, baseY - bidH, barW, bidH);
       // ear
-      ctx.fillStyle = 'rgba(127,200,240,' + (.35 + pb * .4) + ')';
+      ctx.fillStyle = 'rgba(28,138,138,' + (.35 + pb * .4) + ')';
       ctx.fillRect(fx - barW / 2, baseY - bidH - earH, barW, earH);
       // quality (can be negative: drawn red, pulling down)
       if (pc > .02) {
         if (qH >= 0) {
-          ctx.fillStyle = 'rgba(143,214,148,.7)';
+          ctx.fillStyle = 'rgba(31,122,69,.7)';
           ctx.fillRect(fx - barW / 2, baseY - bidH - earH - qH, barW, qH);
         } else {
           ctx.fillStyle = 'rgba(229,52,11,.65)';
           ctx.fillRect(fx - barW / 2, baseY - bidH - earH, barW, -qH);
-          ctx.font = '700 11px Poppins, sans-serif';
+          ctx.font = '700 11px Poppins, "Poppins Fallback", sans-serif';
           ctx.textAlign = 'center';
           ctx.fillStyle = 'rgba(229,52,11,.9)';
           ctx.fillText('−', fx, baseY - bidH - earH - qH - 6);
         }
       }
       // the ad dot
-      if (f.you) glow(ctx, fx, baseY + 14, 6.5, 'rgba(254,124,43,.95)', 14);
+      if (f.you) glow(ctx, fx, baseY + 14, 6.5, 'rgba(37,100,147,.95)', 14);
       else { ctx.fillStyle = 'rgba(' + col + ',.8)'; ctx.beginPath(); ctx.arc(fx, baseY + 14, 5, 0, 6.29); ctx.fill(); }
     });
-    ctx.font = '500 10px Poppins, sans-serif';
-    ctx.fillStyle = 'rgba(252,243,214,.45)';
+    ctx.font = '500 10px Poppins, "Poppins Fallback", sans-serif';
+    ctx.fillStyle = 'rgba(52,31,68,.45)';
     ctx.textAlign = 'center';
     ctx.fillText(dtxt('the eight finalists, scorecards filling in', 'the shortlist, term by term', 'shortlist · per-user terms assembling'), w / 2, h * .93);
 
@@ -2545,16 +2522,16 @@ function auctionScene(sc) {
       f.cur = lerp(f.cur, f.tv * pa, dt * 3);
       var fx = xoff + gap * (f.slot + .5);
       var bh = f.cur * maxH;
-      var col = f.you ? '254,124,43' : '125,116,160';
+      var col = f.you ? '37,100,147' : '165,155,189';
       ctx.fillStyle = 'rgba(' + col + ',' + (f.you ? .9 : .55) + ')';
       ctx.beginPath();
       ctx.roundRect(fx - 13, baseY - bh, 26, bh, 6);
       ctx.fill();
       if (f.you && pa > .9) {
         glow(ctx, fx, baseY - bh - 14, 5, 'rgba(255,197,69,.95)', 14);
-        ctx.font = '700 12px Poppins, sans-serif';
+        ctx.font = '700 12px Poppins, "Poppins Fallback", sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(255,197,69,.95)';
+        ctx.fillStyle = 'rgba(138,93,0,.95)';
         ctx.fillText(dtxt('winner!', 'highest total value', 'clears'), fx, baseY - bh - 26);
       }
     });
@@ -2563,13 +2540,13 @@ function auctionScene(sc) {
     if (pb > .02) {
       var ly = baseY - runnerUp * maxH - 4;
       ctx.setLineDash([7, 6]);
-      ctx.strokeStyle = 'rgba(255,197,69,' + pb * .85 + ')';
+      ctx.strokeStyle = 'rgba(234,164,0,' + pb * .85 + ')';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(xoff - 6, ly); ctx.lineTo(xoff + gap * 8 + 6, ly); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.font = '600 11px Poppins, sans-serif';
+      ctx.font = '600 11px Poppins, "Poppins Fallback", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(255,197,69,' + pb * .9 + ')';
+      ctx.fillStyle = 'rgba(138,93,0,' + pb * .9 + ')';
       ctx.fillText(dtxt('pays just a whisker above this line', 'pays the minimum needed — this line, not the bid', 'clearing price: runner-up value, backed out'), xoff, ly - 8);
     }
 
@@ -2577,33 +2554,33 @@ function auctionScene(sc) {
     if (pc > .02) {
       var phX = w * .76, phY = h * .5, phW = Math.min(120, w * .2), phH = phW * 1.9;
       ctx.globalAlpha = pc;
-      ctx.strokeStyle = 'rgba(252,243,214,.85)';
+      ctx.strokeStyle = 'rgba(52,31,68,.85)';
       ctx.lineWidth = 3;
-      ctx.fillStyle = 'rgba(26,16,37,.95)';
+      ctx.fillStyle = 'rgba(255,255,255,.96)';
       ctx.beginPath(); ctx.roundRect(phX - phW / 2, phY - phH / 2, phW, phH, 16); ctx.fill(); ctx.stroke();
       // feed lines
-      ctx.fillStyle = 'rgba(252,243,214,.18)';
+      ctx.fillStyle = 'rgba(52,31,68,.18)';
       ctx.fillRect(phX - phW / 2 + 10, phY - phH / 2 + 14, phW - 20, 8);
       ctx.fillRect(phX - phW / 2 + 10, phY - phH / 2 + 28, phW * .5, 8);
       // the ad slides in
       var slide = lerp(40, 0, pc);
-      ctx.fillStyle = 'rgba(254,124,43,' + pc * .95 + ')';
+      ctx.fillStyle = 'rgba(37,100,147,' + pc * .95 + ')';
       ctx.beginPath();
       ctx.roundRect(phX - phW / 2 + 10, phY - 14 + slide, phW - 20, phH * .32, 8);
       ctx.fill();
-      ctx.font = '700 10px Poppins, sans-serif';
+      ctx.font = '700 10px Poppins, "Poppins Fallback", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(254,124,43,.9)';
+      ctx.fillStyle = 'rgba(37,100,147,.9)';
       ctx.fillText(BRAND ? BRAND.name + '’s ad' : dtxt('your sign!', 'your ad', 'your ad'), phX, phY + phH / 2 + 16);
       ctx.globalAlpha = 1;
 
       // the timer
       var ms = Math.round(lerp(0, 103, clamp(pc * 1.3, 0, 1)));
       ctx.font = '800 ' + Math.min(30, w * .045) + 'px ui-monospace, monospace';
-      ctx.fillStyle = 'rgba(252,243,214,.92)';
+      ctx.fillStyle = 'rgba(52,31,68,.92)';
       ctx.fillText('~' + ms + ' ms', phX, phY - phH / 2 - 18);
-      ctx.font = '500 10px Poppins, sans-serif';
-      ctx.fillStyle = 'rgba(252,243,214,.5)';
+      ctx.font = '500 10px Poppins, "Poppins Fallback", sans-serif';
+      ctx.fillStyle = 'rgba(52,31,68,.5)';
       ctx.fillText(dtxt('the whole journey', 'request to render', 'end-to-end latency'), phX, phY - phH / 2 - 4);
     }
 
@@ -2796,15 +2773,15 @@ function drawCollapse(c, W, H, alpha) {
     var d = Math.hypot(x - FX, y - FY);
     if (d < 34) continue;
     var a = (0.05 + rnd() * 0.25) * (0.3 + 0.7 * Math.min(1, (W - x) / (W * 0.8))) * (alpha || 1);
-    c.fillStyle = 'rgba(252,243,214,' + a.toFixed(3) + ')';
+    c.fillStyle = 'rgba(52,31,68,' + a.toFixed(3) + ')';
     c.beginPath(); c.arc(x, y, 0.8 + rnd() * 1.5, 0, 7); c.fill();
   }
   c.save();
-  c.shadowColor = 'rgba(254,124,43,.9)'; c.shadowBlur = 26;
-  c.fillStyle = '#fe7c2b';
+  c.shadowColor = 'rgba(37,100,147,.9)'; c.shadowBlur = 26;
+  c.fillStyle = '#256493';
   c.beginPath(); c.arc(FX, FY, 6, 0, 7); c.fill();
   c.restore();
-  c.strokeStyle = 'rgba(254,124,43,.45)'; c.lineWidth = 1.4;
+  c.strokeStyle = 'rgba(37,100,147,.45)'; c.lineWidth = 1.4;
   c.beginPath(); c.arc(FX, FY, 13, 0, 7); c.stroke();
 }
 
@@ -2819,7 +2796,7 @@ function viewDispatch() {
     '<h1 class="room-title">📰 The Dispatch</h1>' +
     '<p class="room-tag" style="margin-bottom:20px">' + d3('dispatch.tag') + '</p>' +
     '<div class="card"><div style="font-size:14.5px;line-height:1.7;color:var(--muted)">' + d3('d.intro') + '</div>' +
-    '<p style="margin-top:10px;font-size:12px;color:rgba(252,243,214,.5)">' + d3('d.current') + '</p></div>' +
+    '<p style="margin-top:10px;font-size:12px;color:rgba(52,31,68,.5)">' + d3('d.current') + '</p></div>' +
     '<div class="card">' +
       '<div class="log-filters" id="logFilters">' +
         ['all', 'delivery', 'creative', 'measurement', 'policy'].map(function (t, i) {
@@ -2883,12 +2860,12 @@ function makeDotSprite(color, glowy) {
   var g = c.createRadialGradient(24, 24, 0, 24, 24, 24);
   g.addColorStop(0, color);
   g.addColorStop(glowy ? .25 : .45, color);
-  g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
   c.fillStyle = g; c.fillRect(0, 0, 48, 48);
   return s;
 }
-var SPRITE_BASE = makeDotSprite('rgba(232,222,240,.85)', false);
-var SPRITE_GLOW = [makeDotSprite('rgba(254,124,43,1)', true), makeDotSprite('rgba(255,197,69,1)', true), makeDotSprite('rgba(127,200,240,1)', true)];
+var SPRITE_BASE = makeDotSprite('rgba(52,31,68,.45)', false);
+var SPRITE_GLOW = [makeDotSprite('rgba(37,100,147,1)', true), makeDotSprite('rgba(234,164,0,1)', true), makeDotSprite('rgba(28,138,138,1)', true)];
 var CCHIPS = [
   { cat: 'hook', label: '“My dentist yelled at me”', spec: .85, ages: [.5, .6, .75], ints: { 4: .95, 8: .6 } },
   { cat: 'hook', label: '“POV: your kid actually brushes”', spec: .9, ages: [.15, .95, .35], ints: { 1: .98, 64: .5 } },
@@ -3538,22 +3515,22 @@ var initAuctionSim = function () {
       var x = f.x * W, y = (f.y + Math.sin(t * .8 + f.ph) * .02) * H;
       var r = 7 + c.bid * 2.2;
       cx.save();
-      cx.shadowColor = 'rgba(127,200,240,.6)'; cx.shadowBlur = c.cs * 1.6;
+      cx.shadowColor = 'rgba(28,138,138,.6)'; cx.shadowBlur = c.cs * 1.6;
       cx.fillStyle = 'rgba(125,116,160,' + (.4 + c.fresh * .4) + ')';
       cx.beginPath(); cx.arc(x, y, r, 0, 6.29); cx.fill();
       cx.restore();
     });
     var yx = W * .5, yy = H * .82;
     cx.save();
-    cx.shadowColor = 'rgba(254,124,43,.9)'; cx.shadowBlur = 8 + AU.cs * 2;
-    cx.fillStyle = 'rgba(254,124,43,' + (.55 + AU.fresh * .45) + ')';
+    cx.shadowColor = 'rgba(37,100,147,.9)'; cx.shadowBlur = 8 + AU.cs * 2;
+    cx.fillStyle = 'rgba(37,100,147,' + (.55 + AU.fresh * .45) + ')';
     cx.beginPath(); cx.arc(yx, yy, 9 + AU.bid * 2.2, 0, 6.29); cx.fill();
     cx.restore();
-    cx.font = '700 11px Poppins, sans-serif'; cx.textAlign = 'center';
-    cx.fillStyle = 'rgba(254,124,43,.9)';
+    cx.font = '700 11px Poppins, "Poppins Fallback", sans-serif'; cx.textAlign = 'center';
+    cx.fillStyle = 'rgba(37,100,147,.9)';
     cx.fillText(BRAND ? BRAND.name + '’s ad' : dtxt('you', 'your ad', 'your ad'), yx, yy + 28);
-    cx.font = '600 11px Poppins, sans-serif';
-    cx.fillStyle = 'rgba(252,243,214,.5)';
+    cx.font = '600 11px Poppins, "Poppins Fallback", sans-serif';
+    cx.fillStyle = 'rgba(52,31,68,.5)';
     cx.fillText(dtxt('the other stands drift and change each day', 'competitors drift daily — size = bid, glow = creative', 'competitor set · size=bid, glow=cs, alpha=freshness'), W / 2, 24);
   }
   function drawAuction(a, p) {
@@ -3562,21 +3539,21 @@ var initAuctionSim = function () {
     a.bars.forEach(function (b, i) {
       var bh = (b.v / maxV) * H * .5 * Math.min(1, p * 1.6);
       var x = x0 + gap * i;
-      cx.fillStyle = b.you ? 'rgba(254,124,43,.92)' : 'rgba(125,116,160,.6)';
+      cx.fillStyle = b.you ? 'rgba(37,100,147,.92)' : 'rgba(125,116,160,.6)';
       cx.beginPath(); cx.roundRect(x - 16, baseY - bh, 32, bh, 6); cx.fill();
       if (i === 0 && p > .6) {
-        cx.font = '700 12px Poppins, sans-serif'; cx.textAlign = 'center';
-        cx.fillStyle = 'rgba(255,197,69,.95)';
+        cx.font = '700 12px Poppins, "Poppins Fallback", sans-serif'; cx.textAlign = 'center';
+        cx.fillStyle = 'rgba(138,93,0,.95)';
         cx.fillText(a.capped ? dtxt('too pricey — you sat out', 'over your cap — skipped', 'cap gate: no entry') : dtxt('wins!', 'wins the slot', 'clears'), x, baseY - bh - 12);
       }
     });
     if (a.won && p > .7) {
-      cx.font = '800 15px Poppins, sans-serif'; cx.textAlign = 'center';
-      cx.fillStyle = 'rgba(143,214,148,' + clamp((p - .7) * 4, 0, 1) + ')';
+      cx.font = '800 15px Poppins, "Poppins Fallback", sans-serif'; cx.textAlign = 'center';
+      cx.fillStyle = 'rgba(31,122,69,' + clamp((p - .7) * 4, 0, 1) + ')';
       cx.fillText('paid ' + fm(a.pay) + dtxt(' (you offered ' + fm(AU.bid) + ')', ' — bid was ' + fm(AU.bid), ' · bid ' + fm(AU.bid)), W / 2, H * .12);
     }
-    cx.font = '600 10px Poppins, sans-serif'; cx.textAlign = 'center';
-    cx.fillStyle = 'rgba(252,243,214,.45)';
+    cx.font = '600 10px Poppins, "Poppins Fallback", sans-serif'; cx.textAlign = 'center';
+    cx.fillStyle = 'rgba(52,31,68,.45)';
     cx.fillText(dtxt('stacks = each racer’s total score', 'bars = total value per contender', 'bars = TV per contender, this auction'), W / 2, baseY + 22);
   }
   raf = requestAnimationFrame(loop);
@@ -3710,7 +3687,7 @@ function render() {
    dots always visible, visited screens jumpable.
    ============================================================ */
 var V5 = { screen: 0, visited: [0], run: null, dom: null, ad: { data: null, thumb: null } };
-var V5_LOGO = '../../uploads/Growth_Den__Logo_Horizontal_Dark.svg';
+var V5_LOGO = '/uploads/Growth_Den__Logo_Horizontal_Dark.png';
 var V5_SCREENS = [];   // render fns by index, filled in below
 
 function loadAdImage(dataUrl, cb) {
@@ -3749,7 +3726,6 @@ function v5Shell(inner, opts) {
       ' aria-label="screen ' + i + '"></button>';
   }
   return '<div class="v5"><div class="v5-wrap">' +
-    '<img class="v5-logo" src="' + V5_LOGO + '" alt="The Growth Den">' +
     '<div class="v5-dots">' + dots + '</div>' +
     inner + '</div></div>';
 }
@@ -3775,7 +3751,9 @@ function goScreen(i) {
 V5_SCREENS[0] = function screenEnter() {
   var prev = lastSaved();
   v5Mount(
-    '<h2 style="margin-top:6px">What does Meta see when it looks at your brand?</h2>' +
+    '<h1 class="v5-kick">The Machine</h1>' +
+    '<h2>What does Meta see when it looks at your brand?</h2>' +
+    '<p class="v5-lede">Paste your site and The Machine reads it the way Meta&rsquo;s ad system would. It shows you who your message would reach and gives you two or three ads worth running next.</p>' +
     '<input class="v5-field" id="v5Url" type="text" inputmode="url" placeholder="yourbrand.com" autocomplete="off" aria-label="Your site">' +
     '<div class="v5-drop" id="v5Drop" role="button" tabindex="0" aria-label="Optional: drop an ad">' +
       '<input type="file" id="v5File" accept="image/*">' +
@@ -3974,7 +3952,7 @@ V5_SCREENS[1] = function screenRead() {
       var s = d.signals[parseInt(c.dataset.sig, 10)];
       var typeName = s.type === 'strong' ? 'a strong signal' : s.type === 'warm' ? 'a warm signal — useful, not yet working for you' : 'missing — the machine hears nothing here';
       openWhy(s.label, '<p style="font-size:11px;font-weight:600;color:' +
-        (s.type === 'missing' ? '#a08e69' : s.type === 'warm' ? '#fe7c2b' : '#256493') + '">' + typeName + '</p>' +
+        (s.type === 'missing' ? '#a08e69' : s.type === 'warm' ? '#8a5d00' : '#256493') + '">' + typeName + '</p>' +
         '<p style="margin-top:8px">' + escHtml(s.why) + '</p>');
     });
   });
@@ -3996,7 +3974,7 @@ V5_SCREENS[2] = function screenFrames() {
     }).join('') + '</div>' +
     '<div class="v5-canvas"><canvas id="v5Field"></canvas><div class="v5-cap" id="v5FieldCap"></div></div>' +
     '<div class="v5-verdict in">Your targeting settings didn’t change. <b>Your words did.</b> ' +
-      '<button class="v5-why" type="button" id="v5WhyFrames" style="color:#ffc545">why?</button></div>' +
+      '<button class="v5-why" type="button" id="v5WhyFrames">why?</button></div>' +
     '<button class="v5-next" id="v5Next" type="button">next →</button>'
   );
   var cv = $('v5Field'), ctx = cv.getContext('2d');
@@ -4121,7 +4099,7 @@ V5_SCREENS[3] = function screenMap() {
     '</div>' +
     '<p class="v5-terr-note" id="v5TerrNote">tap a territory — who wins there</p>' +
     '<div class="v5-verdict in">' + boldFirstSentence(eco.verdictLine || '') + ' ' +
-      '<button class="v5-why" type="button" id="v5WhyMap" style="color:#ffc545">why?</button></div>' +
+      '<button class="v5-why" type="button" id="v5WhyMap">why?</button></div>' +
     '<p class="v5-map-note">map is an informed read, not scraped data</p>' +
     '<button class="v5-next" id="v5Next" type="button">next →</button>'
   );
@@ -4185,7 +4163,7 @@ V5_SCREENS[4] = function screenPlays() {
         '<p style="margin-top:8px">' + escHtml(p.principle) + '</p>' +
         '<p style="font-size:12px;margin-top:10px">' + claim('A genuinely different frame is a different retrieval signal — it recruits its own audience instead of re-bidding on the crowded one.', 'meta', SRC.andromeda.name, SRC.andromeda.url) + '</p>' +
         '<p style="font-size:12px">' + claim('Fewer rivals on the angle means a lower clearing price: the auction charges the minimum needed to beat the runner-up.', 'meta', SRC.auction.name, SRC.auction.url) + '</p>' +
-        (p.complianceNote ? '<p style="font-size:11.5px;color:#fe7c2b;margin-top:10px">⚖ ' + escHtml(p.complianceNote) + '</p>' : ''));
+        (p.complianceNote ? '<p style="font-size:11.5px;color:#8a5d00;margin-top:10px">⚖ ' + escHtml(p.complianceNote) + '</p>' : ''));
     });
   });
   $('v5Next').addEventListener('click', function () { goScreen(5); });
@@ -4213,7 +4191,7 @@ function buildV5CardPng(cb) {
     /* the ink card */
     var cx = 64, cy = 150, cw = W - 128, ch = 380;
     var g = c.createLinearGradient(cx, cy, cx + cw, cy + ch);
-    g.addColorStop(0, '#341f44'); g.addColorStop(1, '#4b2f66');
+    g.addColorStop(0, '#256493'); g.addColorStop(1, '#1c4f76');
     c.fillStyle = g;
     c.beginPath(); c.roundRect(cx, cy, cw, ch, 26); c.fill();
     /* dot-cluster motif, right side */
@@ -4243,7 +4221,7 @@ function buildV5CardPng(cb) {
     chips.forEach(function (t) {
       c.font = '300 17px Poppins, Arial, sans-serif';
       var w2 = c.measureText(t).width + 34;
-      c.fillStyle = 'rgba(252,243,214,.14)';
+      c.fillStyle = 'rgba(52,31,68,.14)';
       c.beginPath(); c.roundRect(chx, chy, w2, 40, 10); c.fill();
       c.fillStyle = '#fcf3d6';
       c.fillText(t, chx + 17, chy + 27);
@@ -4282,7 +4260,7 @@ V5_SCREENS[5] = function screenCard() {
     '<button class="v5-copylink" id="v5Rival" type="button" style="color:#341f44">Think a competitor’s ad beats yours? →</button>' +
     '<div class="v5-foot">' +
       '<p>Curious how the machine actually works? <a href="#/machine">Walk through the full lab →</a></p>' +
-      '<p class="receipt">Built with AI · <a href="/">The Growth Den</a></p>' +
+      '<p class="receipt">Built by Logan Ice at <a href="/">The Growth Den</a> · <a href="/labs/">More from the Lab</a></p>' +
     '</div>'
   );
   $('v5Rival').addEventListener('click', function () { screenRival(); });
