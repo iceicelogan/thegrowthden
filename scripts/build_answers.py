@@ -31,7 +31,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_notes import md_to_html, inline, nice, GTM, load as load_notes, latest_list, ORG, PERSON  # noqa: E402
+from build_notes import md_to_html, inline, nice, GTM, load as load_notes, latest_list, ORG, PERSON, SKIN  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "answers" / "_src"
@@ -53,7 +53,7 @@ ANSWER_PAGES = [
 # points at the new home plus an instant meta refresh, which Google treats as a
 # permanent redirect. GitHub Pages can't send a real 301.
 REDIRECTS = {
-    "pricing": "/#pricing",
+    "pricing": "/",
     "answers": "/notes/#straight-answers",
     "fractional-growth-strategy": "/fractional-head-of-growth/",
     "who-owns-strategy": "/marketing-system-you-own/",
@@ -198,6 +198,8 @@ STYLE = """
   footer a.li:hover { opacity:1; }
   footer a.li svg { width:16px; height:16px; fill:currentColor; display:block; }
 """
+STYLE += SKIN  # the shared blue-and-cream look, defined once in build_notes.py
+
 
 CALC_MER = """<div class="calc" id="calc-mer">
   <h3>Your break-even MER</h3>
@@ -403,7 +405,7 @@ def page_shell(title, desc, url, ld, content, kind="article"):
 <style>{STYLE}</style>
 </head>
 <body>
-<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="{CAL}" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="{CAL}" target="_blank">Let's Talk</a></div></header>
+<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="{CAL}" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="{CAL}" target="_blank">Let's Talk</a></div></header>
 <main>
 {content}
 </main>
@@ -551,7 +553,7 @@ def build_service_page(p, services, notes):
   <div class="box">
     <h2>{html.escape(p.get("cta_title") or "Work with Logan")}</h2>
     <p>{inline(p.get("cta_text") or "I'm a fractional growth advisor for growth-stage DTC and e-commerce brands. I handle strategy and take execution off your plate, strategic growth advisory with the execution built in, from $7,500 a month.")}</p>
-    <a class="cta" href="{CAL}" target="_blank">{html.escape(p.get("cta_button") or "Let's see if we're a fit")}</a><a class="more" href="/#pricing">How the pricing works →</a>
+    <a class="cta" href="{CAL}" target="_blank">{html.escape(p.get("cta_button") or "Let's see if we're a fit")}</a>
   </div>
   {related_html(p, notes)}
   {more}

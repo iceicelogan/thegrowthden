@@ -24,6 +24,7 @@ import html
 import json
 import pathlib
 import re
+from urllib.parse import urlparse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "notes" / "_src"
@@ -236,6 +237,41 @@ STYLE = """
   footer a.li:hover { opacity:1; }
   footer a.li svg { width:16px; height:16px; fill:currentColor; display:block; }
 """
+
+
+# The blue-and-cream look. It sits after the base rules so one block restyles every page that
+# uses this shell: notes here, the answer and service pages (build_answers.py imports it), and
+# the hand-built About page, which carries a copy. Cream ground, a slim blue bar, yellow for the
+# main button and highlights, blue for accents. Purple is the ink, never a block of colour.
+SKIN = """
+  /* skin:start */
+  :root { --ink:#341f44; --paper:#fff9e6; }
+  html { scroll-padding-top:76px; }
+  body { background:var(--paper); color:var(--purple); }
+  header { background:var(--blue); padding:7px 16px; box-shadow:none; }
+  header nav a.nav-cta, .site-menu a.nav-cta { background:var(--gold); color:var(--purple); }
+  header nav a:not(.nav-cta):hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:5px; }
+  header a:focus-visible, .hamburger:focus-visible { outline:2px solid #fff; outline-offset:3px; border-radius:6px; }
+  .tag { color:var(--blue); }
+  h1 { letter-spacing:-.025em; }
+  .body blockquote, .calc, .known li { border-left-color:var(--gold); }
+  .body pre.prompt, .body pre { border-left-color:var(--blue); }
+  .body th { background:var(--blue); }
+  .body td[data-label]:not(:first-child)::before { color:var(--blue); }
+  .calc input[type=range] { accent-color:var(--blue); }
+  .links li a:hover { border-color:var(--blue); }
+  .cta, .box a.cta { background:var(--gold); color:var(--purple); }
+  .cta:hover, .box a.cta:hover, header nav a.nav-cta:hover { background:#ffd160; }
+  .box { background:var(--cream); color:var(--purple); border:1.5px solid var(--border); }
+  .box h2 { color:var(--purple); }
+  .box a.more { color:var(--blue); }
+  .cover, .cover-none { background-color:var(--cream); }
+  .card a:focus-visible { outline-color:var(--blue); }
+  footer { background:none; color:var(--muted); border-top:1px solid var(--border); }
+  footer a, footer a.li { color:var(--purple); }
+  /* skin:end */
+"""
+STYLE += SKIN
 
 
 FALLBACK_IMAGE = "/uploads/og-default.png"
@@ -456,19 +492,33 @@ def build_index(notes):
 # ---------- the pages the homepage links to: /notes-from-the-den/ and /labs/ ----------
 # Same look as the homepage: slim blue bar, cream page, yellow marker on one word.
 # Add a Lab build here and run this script; lab/<slug>/ pages themselves are hand-built.
+# Each entry: name, link, kind, one line, picture. The picture is a real screenshot of the
+# build, 960x600, saved in /uploads/lab/. A link that starts with https:// opens off the site.
 LABS = [
     ("The Machine", "/lab/the-machine/", "Advertising",
-     "Paste your site, and the machine tells you what Meta sees and what to run instead."),
+     "Paste your site, and the machine tells you what Meta sees and what to run instead.",
+     "/uploads/lab/the-machine.webp"),
     ("The Auction, In Human Terms", "/lab/the-auction/", "Advertising",
-     "How Meta decides who sees your ad, explained with physics and plain words."),
+     "How Meta decides who sees your ad, explained with physics and plain words.",
+     "/uploads/lab/the-auction.webp"),
     ("Creative Is the Targeting", "/lab/creative-is-the-targeting/", "Advertising",
-     "Two thousand dots show why the ad itself finds the people."),
+     "Two thousand dots show why the ad itself finds the people.",
+     "/uploads/lab/creative-is-the-targeting.webp"),
+    ("MER Target Calculator", "/mer-target/#calc-mer", "Advertising",
+     "Put in your contribution margin and get the break-even MER to hold your ads to.",
+     "/uploads/lab/mer-target.webp"),
     ("Level Dial Explainer", "/lab/explain/", "Learning",
-     "Ask anything, then slide the dial from Child to Advanced."),
+     "Ask anything, then slide the dial from Child to Advanced.",
+     "/uploads/lab/explain.webp"),
     ("Lemonade Economy", "/lab/lemonade-economy/", "Learning",
-     "Run a lemonade stand for one summer and secretly learn real economics."),
+     "Run a lemonade stand for one summer and secretly learn real economics.",
+     "/uploads/lab/lemonade-economy.webp"),
     ("Collage Den", "/collage/", "Just for fun",
-     "A collage maker for moodboards and outfits, in the spirit of Polyvore."),
+     "A collage maker for moodboards and outfits, in the spirit of Polyvore.",
+     "/uploads/lab/collage.webp"),
+    ("Co-ffee", "https://co-ffee.xyz/", "St. Louis",
+     "Co-ffee puts remote workers in St. Louis into four-person coworking pods at local coffee shops.",
+     "/uploads/lab/co-ffee.webp"),
 ]
 
 DEN_STYLE = "".join(re.findall(r"@font-face \{[^}]*\}", STYLE)) + """
@@ -478,8 +528,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--purple);font-family:'Poppins','Poppins Fallback',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:1.06rem;line-height:1.6}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-h1,p,ul{margin:0}
-.wrap{max-width:52rem;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,p,ul{margin:0}
+.wrap{max-width:70rem;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .bar{background:var(--blue)}
 .bar :focus-visible{outline-color:#fff}
@@ -490,24 +540,33 @@ h1,p,ul{margin:0}
 h1{font-weight:600;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.03;letter-spacing:-.04em;margin-top:clamp(1.5rem,6vh,3.5rem)}
 h1 mark{display:inline-block;color:inherit;font-weight:700;padding:0 .12em;margin:0 -.04em;transform:rotate(-1.5deg);border-radius:.1em .22em .12em .2em;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 70%/100% 66%}
 .sub{font-weight:400;font-size:1.12rem;margin-top:.9rem;max-width:34rem}
-.rows{list-style:none;padding:0;margin-top:2rem;border-top:1px solid var(--rule)}
-.rows li{border-bottom:1px solid var(--rule)}
-.rows a{display:grid;gap:.15rem 1.5rem;padding:1rem 0;text-decoration:none;transition:padding .2s}
-.rows b{font-weight:500;font-size:1.18rem;line-height:1.3}
-.rows span{color:var(--muted);font-size:.96rem;line-height:1.5}
-.rows small{color:var(--blue);font-size:.82rem;font-variant-numeric:tabular-nums}
-.rows a:hover{padding-left:.6rem}
-.rows a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
-.other{margin-top:2rem;font-size:.98rem}
+.cards{list-style:none;padding:0;margin-top:2.25rem;display:grid;gap:2.25rem 1.75rem}
+.card a{display:grid;gap:.85rem;text-decoration:none;align-content:start}
+.pic{display:block;aspect-ratio:var(--ar,16/10);border-radius:14px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 1.5px var(--rule);transition:transform .25s cubic-bezier(.3,.8,.3,1),box-shadow .25s cubic-bezier(.3,.8,.3,1)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.card a:hover .pic,.card a:focus-visible .pic{transform:translate(-4px,-4px);box-shadow:0 0 0 1.5px var(--purple),7px 7px 0 var(--gold)}
+.txt{display:grid;gap:.2rem}
+.card small{color:var(--blue);font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.card b{font-weight:600;font-size:1.22rem;line-height:1.25;letter-spacing:-.015em}
+.card span.line{color:var(--muted);font-size:.96rem;line-height:1.5}
+.card a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.out{font-weight:500;font-size:.86rem;color:var(--blue)}
+.cards--notes .pic{--ar:16/9}
+.other{margin-top:2.5rem;font-size:.98rem}
 .other a{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 .foot{padding-block:2.5rem 2rem;font-size:.8rem;color:var(--muted)}
-@media (min-width:40rem){.rows a{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}.rows span{grid-column:1}.rows small{grid-row:1;grid-column:2}}
+@media (min-width:40rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards--notes .card:first-child{grid-column:1/-1}
+  .cards--notes .card:first-child a{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.75rem;align-items:center}
+  .cards--notes .card:first-child b{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;letter-spacing:-.03em}
+  .cards--notes .card:first-child span.line{font-size:1.05rem}}
+@media (min-width:64rem){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (prefers-reduced-motion:no-preference){h1 mark{animation:sweep .7s .3s cubic-bezier(.3,.8,.3,1) both}@keyframes sweep{from{background-size:0 66%}to{background-size:100% 66%}}}
-@media (prefers-reduced-motion:reduce){.rows a{transition:none}}
+@media (prefers-reduced-motion:reduce){.pic{transition:none}.card a:hover .pic{transform:none}}
 """
 
 
-def den_page(title, desc, url, ld, h1, sub, rows, other, image=FALLBACK_IMAGE):
+def den_page(title, desc, url, ld, h1, sub, cards, other, image=FALLBACK_IMAGE, kind=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -541,13 +600,32 @@ def den_page(title, desc, url, ld, h1, sub, rows, other, image=FALLBACK_IMAGE):
 <main class="wrap">
   <h1>{h1}</h1>
   <p class="sub">{sub}</p>
-  <ul class="rows">{rows}</ul>
+  <ul class="cards{kind}">{cards}</ul>
   <p class="other">{other}</p>
 </main>
 <footer class="foot wrap">© {dt.date.today().year} The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a></footer>
 </body>
 </html>
 """
+
+
+def small_cover(src):
+    """A light copy of a note's cover for the listing: 800px wide WebP beside the original.
+    It is made once, when Pillow is installed; without Pillow the listing uses the original file."""
+    if not src or not src.startswith("/uploads/"):
+        return src
+    orig = ROOT / src.lstrip("/")
+    small = orig.with_name(orig.stem + "-800.webp")
+    if not small.exists():
+        try:
+            from PIL import Image
+            im = Image.open(orig).convert("RGB")
+            if im.width > 800:
+                im = im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS)
+            im.save(small, "WEBP", quality=80, method=6)
+        except Exception:
+            return src
+    return "/" + str(small.relative_to(ROOT))
 
 
 def build_den_index(notes):
@@ -559,35 +637,50 @@ def build_den_index(notes):
          "hasPart": [{"@type": "BlogPosting", "headline": n["title"], "url": f"{SITE}/notes/{n['slug']}/",
                       "datePublished": n["date"]} for n in notes]},
         PERSON, ORG]}
-    rows = "".join(
-        f'<li><a href="/notes/{n["slug"]}/"><b>{html.escape(n["title"])}</b><small>{nice(n["date"])}</small>'
-        f'<span>{html.escape(n.get("hook") or n["description"])}</span></a></li>' for n in notes)
+
+    def pic(n, i):
+        if not n["cover"]:
+            return '<span class="pic"><img src="/uploads/Growth_Den__Illustration_Denny.png" alt="" style="object-fit:contain;padding:8%" loading="lazy" /></span>'
+        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        return f'<span class="pic"><img src="{small_cover(n["cover"])}" alt="{html.escape(n["cover_alt"])}" {load} /></span>'
+    cards = "".join(
+        f'<li class="card"><a href="/notes/{n["slug"]}/">{pic(n, i)}<span class="txt"><small>{nice(n["date"])}</small>'
+        f'<b>{html.escape(n["title"])}</b><span class="line">{html.escape(n.get("hook") or n["description"])}</span></span></a></li>'
+        for i, n in enumerate(notes))
     d = ROOT / "notes-from-the-den"
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(den_page(
         "Notes from the Den", desc, url, ld, "Notes from the <mark>Den</mark>",
-        "This is what I'm writing about these days. A new one goes up most weeks.", rows,
+        "This is what I'm writing about these days. A new one goes up most weeks.", cards,
         '<a href="/labs/">If you\'d rather see what I\'ve been building, the Lab is here.</a>',
-        next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE)), encoding="utf-8")
+        next((n["cover"] for n in notes if n["cover"]), FALLBACK_IMAGE), " cards--notes"), encoding="utf-8")
 
 
 def build_labs():
     url = f"{SITE}/labs/"
     desc = "The Lab is where Logan Ice keeps the things he builds, from interactive explainers on how Meta advertising works to a lemonade stand that teaches real economics."
+    full = lambda path: path if path.startswith("http") else SITE + path
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#page", "name": "The Lab", "url": url,
          "description": desc, "author": AUTHOR, "publisher": {"@id": f"{SITE}/#org"},
-         "hasPart": [{"@type": "CreativeWork", "name": name, "url": SITE + path, "description": line}
-                     for name, path, kind, line in LABS]},
+         "hasPart": [{"@type": "CreativeWork", "name": name, "url": full(path), "description": line}
+                     for name, path, kind, line, img in LABS]},
         PERSON, ORG]}
-    rows = "".join(
-        f'<li><a href="{path}"><b>{html.escape(name)}</b><small>{html.escape(kind)}</small>'
-        f'<span>{html.escape(line)}</span></a></li>' for name, path, kind, line in LABS)
+
+    def card(i, name, path, kind, line, img):
+        out = path.startswith("http")
+        attrs = ' target="_blank" rel="noopener"' if out else ""
+        host = f'<span class="out">{html.escape(urlparse(path).netloc)} &#8599;</span>' if out else ""
+        load = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        return (f'<li class="card"><a href="{path}"{attrs}><span class="pic"><img src="{img}" alt="A screenshot of {html.escape(name)}" width="960" height="600" {load} /></span>'
+                f'<span class="txt"><small>{html.escape(kind)}</small><b>{html.escape(name)}</b>'
+                f'<span class="line">{html.escape(line)}</span>{host}</span></a></li>')
+    cards = "".join(card(i, *row) for i, row in enumerate(LABS))
     d = ROOT / "labs"
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(den_page(
         "The Lab", desc, url, ld, "The <mark>Lab</mark>",
-        "These are some of the things I've been building. Every one of them is live, so go ahead and play with them.", rows,
+        "These are some of the things I've been building. Every one of them is live, so go ahead and play with them.", cards,
         '<a href="/notes-from-the-den/">If you\'d rather read what I\'ve been writing, the Notes are here.</a>'), encoding="utf-8")
 
 
