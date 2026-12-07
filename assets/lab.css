@@ -13,18 +13,19 @@
   --lab-paper:#fff9e6; --lab-cream:#fcf3d6; --lab-ink:#341f44; --lab-blue:#256493; --lab-blue-deep:#1c4f76;
   --lab-gold:#ffc545; --lab-gold-hi:#ffd160; --lab-muted:#6b5f78; --lab-line:rgba(52,31,68,.16);
   --lab-font:'Poppins','Poppins Fallback',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
-  --labbar-h:52px;
+  --labbar-h:54px;
 }
 .labbar{
   position:sticky; top:0; z-index:80; height:var(--labbar-h); box-sizing:border-box;
   display:flex; align-items:center; gap:10px 14px;
-  padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));
+  /* the logo sits where it sits on every other page: on the edge of a 70rem column */
+  padding:0 max(20px,env(safe-area-inset-right,0px),calc((100vw - 70rem)/2 + 20px)) 0 max(15px,env(safe-area-inset-left,0px),calc((100vw - 70rem)/2 + 15px));
   background:var(--lab-blue); color:#fff; font-family:var(--lab-font);
 }
 .labbar--fixed{position:fixed; left:0; right:0}
 .labbar *{box-sizing:border-box}
 .labbar__logo{flex:none; display:block; line-height:0}
-.labbar__logo img{display:block; height:38px; width:auto; max-width:none}
+.labbar__logo img{display:block; height:40px; width:auto; max-width:none}
 .labbar__mid{flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:8px}
 .labbar__back{
   flex:none; margin-left:auto; display:inline-flex; align-items:center; gap:6px;

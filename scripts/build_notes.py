@@ -249,7 +249,10 @@ SKIN = """
   :root { --ink:#341f44; --paper:#fff9e6; }
   html { scroll-padding-top:76px; }
   body { background:var(--paper); color:var(--purple); }
-  header { background:var(--blue); padding:7px 16px; box-shadow:none; }
+  header { background:var(--blue); padding:7px 20px; box-shadow:none; }
+  header .in { max-width:calc(70rem - 40px); min-height:40px; }
+  header img { margin-left:-.3rem; }
+  @media (max-width:700px) { header img { height:2rem; } }
   header nav a.nav-cta, .site-menu a.nav-cta { background:var(--gold); color:var(--purple); }
   header nav a:not(.nav-cta):hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:5px; }
   header a:focus-visible, .hamburger:focus-visible { outline:2px solid #fff; outline-offset:3px; border-radius:6px; }
@@ -531,8 +534,9 @@ h1,h2,p,ul{margin:0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .bar{background:var(--blue)}
 .bar :focus-visible{outline-color:#fff}
-.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.4rem}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.4rem;min-height:54px}
 .top img{height:2.5rem;width:auto;margin-left:-.3rem}
+@media (max-width:560px){.top img{height:2rem}}
 .back{font-weight:500;font-size:.92rem;text-decoration:none;color:#fff}
 .back:hover{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
 h1{font-weight:600;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.03;letter-spacing:-.04em;margin-top:clamp(1.5rem,6vh,3.5rem)}
@@ -601,7 +605,7 @@ def den_page(title, desc, url, ld, h1, sub, cards, other, image=FALLBACK_IMAGE, 
   <ul class="cards{kind}">{cards}</ul>
   <p class="other">{other}</p>
 </main>
-<footer class="foot wrap">© {dt.date.today().year} The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a></footer>
+<footer class="foot wrap">© {dt.date.today().year} The Growth Den LLC · <a href="/logan/">Logan Ice</a>, St. Louis, Missouri · <a href="mailto:logan@thegrowthden.com">logan@thegrowthden.com</a> · <a href="https://www.linkedin.com/in/loganice" target="_blank" rel="noopener">LinkedIn</a></footer>
 </body>
 </html>
 """

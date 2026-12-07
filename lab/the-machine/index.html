@@ -10,26 +10,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TR4S2MZM');</script>
 <!-- End Google Tag Manager -->
-<title>The Machine: what Meta sees when it reads your brand · The Growth Den Lab</title>
+<title>The Machine: what Meta sees when it reads your brand | The Growth Den</title>
 <link rel="canonical" href="https://thegrowthden.com/lab/the-machine/" />
-<meta name="description" content="Paste your site. The machine tells you what Meta sees and and what to run instead.">
+<meta name="description" content="Paste your site. The machine tells you what Meta sees and what to run instead.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Machine: what Meta sees when it reads your brand">
-<meta property="og:description" content="Paste your site. The machine tells you what Meta sees and and what to run instead.">
+<meta property="og:description" content="Paste your site. The machine tells you what Meta sees and what to run instead.">
 <meta property="og:url" content="https://thegrowthden.com/lab/the-machine/">
 <meta property="og:image" content="https://thegrowthden.com/lab/the-machine/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Machine: what Meta sees when it reads your brand">
-<meta name="twitter:description" content="Paste your site. The machine tells you what Meta sees and and what to run instead.">
+<meta name="twitter:description" content="Paste your site. The machine tells you what Meta sees and what to run instead.">
 <meta name="twitter:image" content="https://thegrowthden.com/lab/the-machine/og.png">
-<link rel="icon" href="../../favicon-32x32.png">
+<link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/lab.css">
 
 <style>
-/* ============ The Machine · The Growth Den Lab ============ */
+/* ============ The Machine | The Growth Den ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
 :root {
@@ -54,7 +54,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      this color means "your ad" and is never used for anything else. */
   --your-ad: #256493;
 
-  --topbar-h: 52px;
+  --topbar-h: 54px;
   --tabs-h: 54px;
   --pin-top: calc(var(--topbar-h) + var(--tabs-h));
 }
@@ -95,7 +95,7 @@ body.d-kid .d3 > .kid, body.d-cmo .d3 > .cmo, body.d-pro .d3 > .pro { display: b
   color: var(--your-ad); margin-bottom: 10px;
 }
 h1.room-title {
-  font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.01em;
+  font-size: clamp(30px, 5vw, 46px); font-weight: 700; letter-spacing: -.01em;
   color: var(--white); line-height: 1.1; margin-bottom: 10px;
 }
 .room-tag { font-size: 16px; color: var(--muted); line-height: 1.6; max-width: 680px; margin-bottom: 8px; }
@@ -856,10 +856,11 @@ body.entry-mode #askBtn, body.entry-mode #askPanel { display: none !important; }
   display: flex; flex-direction: column;
   background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
   border-left: 1px solid rgba(52,31,68,.3);
-  box-shadow: -30px 0 80px rgba(52,31,68,.18);
+  box-shadow: none;
   transform: translateX(105%); transition: transform .28s ease;
 }
-#whyPanel.open { transform: none; }
+/* the shadow only exists while the drawer is open; closed, it used to shade the right edge of every screen */
+#whyPanel.open { transform: none; box-shadow: -30px 0 80px rgba(52,31,68,.18); }
 .why-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
 .why-head b { font-size: 15px; color: var(--white); }
 .why-body { flex: 1; overflow-y: auto; padding: 16px 18px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
@@ -1049,7 +1050,6 @@ body.v5 { background: #fff9e6; background-image: none; color: #341f44; font-weig
 /* the tap drawer, restyled for the cream system */
 body.v5 #whyPanel {
   background: #fffdf5; border-left: 1px solid #e8dcb8; color: #341f44;
-  box-shadow: -30px 0 80px rgba(52,31,68,.18);
 }
 body.v5 .why-head { border-bottom: 1px solid #e8dcb8; }
 body.v5 .why-head b { color: #341f44; }
@@ -1079,9 +1079,10 @@ body.v5 .folk-card::after { color: #a08e69; }
 
 @media (max-width: 900px) {
   .jgrid {
-    grid-template-columns: 1fr; grid-template-rows: auto minmax(180px, 1fr);
+    grid-template-columns: 1fr; grid-template-rows: minmax(0, auto) minmax(200px, 1fr);
     gap: 12px; align-content: stretch; padding: 10px 14px 14px; height: 100%;
   }
+  .jcopy { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px; -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
   .jcopy h2 { font-size: 19px; margin-bottom: 8px; }
   .jcopy .jbody p { font-size: 12.5px; line-height: 1.58; margin-bottom: 6px; }
   .jcopy .jclaims { margin-top: 6px; padding-top: 6px; }
@@ -1119,7 +1120,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </main>
 
 <div id="foot"><footer class="labfoot" role="contentinfo">
-  <p><a href="#/dispatch">Lab notes: what&rsquo;s changed at Meta lately</a></p>
+  <!-- The Dispatch (#/dispatch) is unlinked until dispatch.json has real entries; the page itself still works. -->
   <p>Built by Logan Ice at The Growth Den.</p>
   <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
 </footer></div>
@@ -1551,7 +1552,7 @@ var CONTENT = {
     pro: '<b>Old:</b> fragmented model estate; per-model training pipelines; cross-surface transfer approximately zero.',
   },
   'm.lat.new': {
-    kid: '<b>The new way:</b> one enormous machine that does all those jobs at once and and gets smarter everywhere every time it learns anywhere.',
+    kid: '<b>The new way:</b> one enormous machine that does all those jobs at once and gets smarter everywhere every time it learns anywhere.',
     cmo: '<b>The new way:</b> one trillion-parameter lattice. Meta reported an ~8% ads-quality lift in an Instagram test from the consolidation alone.',
     pro: '<b>New:</b> unified architecture, joint multi-objective training; ~8% quality lift reported on Instagram testing.',
   },
@@ -2657,6 +2658,10 @@ function journeyStop() {
    local previews get a friendly explanation instead.
    ============================================================ */
 var PROXY_URL = 'https://growth-den-lab-proxy.growth-den-lab-proxy.workers.dev';
+/* One place to change when a model is retired. claude-sonnet-4-5 was retired on 2026-11-30 and every
+   read failed until this was updated. */
+var LAB_MODEL = 'claude-sonnet-5-5';
+var IS_LOCAL = !/(^|\.)thegrowthden\.com$/.test(location.hostname);
 var MSG_BUSY = { kid: '🥼 The lab is super busy right now and every bench is taken! Try again in a minute.', cmo: '🥼 The lab is busy: rate limit reached. Give it a minute.', pro: '🥼 429: lab at capacity. Retry shortly.' };
 var MSG_NAP = { kid: '😴 The AI is taking a nap. Even machines rest! Try again soon.', cmo: '😴 The AI is napping (upstream unavailable). Try again shortly.', pro: '😴 503 upstream. Retry shortly.' };
 var MSG_LOCAL = { kid: 'The talking part only works on the real website (thegrowthden.com) and this is just the workshop copy!', cmo: 'AI features run only on the live site because the proxy rejects local previews. Push, then test on thegrowthden.com.', pro: 'Origin-locked proxy: serve from thegrowthden.com to exercise AI paths.' };
@@ -3678,7 +3683,7 @@ function render() {
   void view.offsetWidth;
   view.style.animation = '';
   if (INITS[room.slug]) roomCleanup = INITS[room.slug]() || null;
-  document.title = room.name + ' · The Machine · The Growth Den Lab';
+  document.title = room.name + ' · The Machine | The Growth Den';
   window.scrollTo(0, 0);
 }
 
@@ -3793,7 +3798,7 @@ V5_SCREENS[0] = function screenEnter() {
   $('v5Url').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('v5Go').click(); });
   $('v5Demo').addEventListener('click', function (e) { e.preventDefault(); runRead('thegrowthden.com', { demo: true }); });
   if (prev && prev.dom && !$('v5Url').value) $('v5Url').value = prev.dom;
-  document.title = 'The Machine: what Meta sees when it reads your brand · The Growth Den Lab';
+  document.title = 'The Machine: what Meta sees when it reads your brand | The Growth Den';
 }
 
 function showProduct() {
@@ -3853,7 +3858,7 @@ function analyze(dom, adData) {
     content.push({ type: 'text', text: 'HOMEPAGE (' + dom + '):\n' + JSON.stringify(sig, null, 1) +
       (adData ? '\n\nThe attached image is one of this brand’s ads. Factor it into the read.' : '') });
     return streamClaude({
-      model: 'claude-sonnet-4-5', max_tokens: 3500, stream: false,
+      model: LAB_MODEL, max_tokens: 3500, stream: false,
       system: v5Prompt(!!adData),
       messages: [{ role: 'user', content: content }],
     }, function () { }).then(function (full) {
@@ -3889,7 +3894,8 @@ function v5Fail(err) {
   else if (err && err.code === 413) s.textContent = 'that ad image is too heavy. Try a smaller crop.';
   else if (err && err.code === 'blocked') s.textContent = 'that site bounced our reader, which some do. Try another domain, or the demo.';
   else if (err instanceof SyntaxError) s.textContent = 'the read came back garbled. Run it once more.';
-  else s.textContent = 'the reader only runs on the live site (thegrowthden.com), and this is a local preview.';
+  else if (IS_LOCAL) s.textContent = 'the reader only runs on the live site (thegrowthden.com), and this is a local preview.';
+  else s.textContent = 'the reader is down right now. Try again in a few minutes, or see the demo read.';
 }
 /* ---- depth on tap: the small explanation drawer ---- */
 function openWhy(title, html) {
@@ -4092,7 +4098,7 @@ function v5PlaceDot(mapEl, label, dotEl, labEl, byLabel, fx, fy) {
 V5_SCREENS[3] = function screenMap() {
   var T = v5Territories(), eco = T.eco;
   v5Mount(
-    '<h2>Where your category shouts and and where it’s quiet.</h2>' +
+    '<h2>Where your category shouts and where it’s quiet.</h2>' +
     '<div class="v5-canvas" style="height:250px" id="v5Map">' + T.html +
       '<div class="v5-you" id="v5You" style="display:none"></div>' +
       '<div class="v5-you-lab" id="v5YouLab" style="display:none">you</div>' +
@@ -4103,7 +4109,7 @@ V5_SCREENS[3] = function screenMap() {
     '<p class="v5-map-note">map is an informed read, not scraped data</p>' +
     '<button class="v5-next" id="v5Next" type="button">next →</button>'
   );
-  v5PlaceDot($('v5Map'), eco.you, $('v5You'), $('v5YouLab'), T.byLabel, .32, .38);
+  v5PlaceDot($('v5Map'), eco.you, $('v5You'), $('v5YouLab'), T.byLabel, .3, .13);
   document.querySelectorAll('[data-terr]').forEach(function (el) {
     el.addEventListener('click', function () {
       var label = Object.keys(T.byLabel).filter(function (k) { return T.byLabel[k].key === el.dataset.terr; })[0];
@@ -4141,7 +4147,7 @@ V5_SCREENS[4] = function screenPlays() {
         '<div class="ph">' + escHtml(p.hook) + '</div>' +
         (p.complianceNote ? '<div class="pcomp">⚖ ' + escHtml(p.complianceNote) + '</div>' : '') +
         '<div class="pc"><button type="button" data-copy="' + i + '">copy the brief →</button>' +
-        ' · <button type="button" data-pwhy="' + i + '">why this works ?</button></div>' +
+        ' · <button type="button" data-pwhy="' + i + '">why this works?</button></div>' +
       '</div>';
     }).join('') +
     '<button class="v5-next" id="v5Next" type="button">next →</button>'
@@ -4341,7 +4347,7 @@ function runRival(imgData, T) {
     '"read": [exactly 2 lines, 14 words max each, comparing whose territory is smarter, in plain speech]}. ' +
     'Rules: never invent spend, reach, or audience numbers; never mention pixels, tags, tracking, or analytics; never use em dashes.';
   streamClaude({
-    model: 'claude-sonnet-4-5', max_tokens: 600, stream: false, system: sys,
+    model: LAB_MODEL, max_tokens: 600, stream: false, system: sys,
     messages: [{ role: 'user', content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imgData } },
       { type: 'text', text: 'The competitor’s ad is attached.' },
@@ -4353,8 +4359,8 @@ function runRival(imgData, T) {
     var theirsStatus = data.status === 'open' ? 'open' : 'crowded';
     $('rvStatus').textContent = '';
     $('rvOut').style.display = 'block';
-    v5PlaceDot($('rvMap'), T.eco.you, $('rvYou'), $('rvYouLab'), T.byLabel, .32, .38);
-    v5PlaceDot($('rvMap'), data.theirsTerritory, $('rvThem'), $('rvThemLab'), T.byLabel, .62, .55);
+    v5PlaceDot($('rvMap'), T.eco.you, $('rvYou'), $('rvYouLab'), T.byLabel, .3, .13);
+    v5PlaceDot($('rvMap'), data.theirsTerritory, $('rvThem'), $('rvThemLab'), T.byLabel, .68, .87);
     var yoursWin = yoursStatus === 'open' && theirsStatus === 'crowded';
     var theirsWin = theirsStatus === 'open' && yoursStatus === 'crowded';
     $('rvSide').innerHTML =
@@ -4366,7 +4372,8 @@ function runRival(imgData, T) {
     if (err && err.code === 429) s.textContent = 'the lab is busy. Give it a minute.';
     else if (err && err.code === 503) s.textContent = 'the machine is napping. Try again shortly.';
     else if (err instanceof SyntaxError) s.textContent = 'the read came back garbled. Drop it once more.';
-    else s.textContent = 'the reader only runs on the live site, and this is a local preview.';
+    else if (IS_LOCAL) s.textContent = 'the reader only runs on the live site, and this is a local preview.';
+    else s.textContent = 'the reader is down right now. Try again in a few minutes.';
   }).then(function () { V5.busy = false; });
 }
 

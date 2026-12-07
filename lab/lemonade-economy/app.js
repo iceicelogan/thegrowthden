@@ -322,8 +322,10 @@ const INSIGHTS = {
     cmo: (h) => 'Heat spike: demand surged to ' + h.cups + ' units. Willingness to pay rises with need, so peak-demand days are when you have the most pricing power.',
   },
   rival: {
-    kid: (h) => 'Uh oh, Riley\'s stand across the street is cheaper, and ' + h.rival + ' people went there instead! You could lower your price… or make YOUR lemonade so yummy they come back anyway.',
-    cmo: (h) => 'Competitive response: the rival undercuts you by ~25¢ and captured ' + h.rival + ' buyers. You can compete on price (margin war) or differentiate on quality and hold price. Loyalty is your moat.',
+    kid: (h) => h.rival > 0
+      ? 'Uh oh, Riley\'s stand across the street is cheaper, and ' + h.rival + (h.rival === 1 ? ' person' : ' people') + ' went there instead! You could lower your price… or make YOUR lemonade so yummy they come back anyway.'
+      : 'Uh oh, Riley opened a cheaper stand across the street! Nobody switched today, but keep an eye on it. You could lower your price… or make YOUR lemonade so yummy nobody wants to leave.',
+    cmo: (h) => 'Competitive response: the rival undercuts you by ~25¢ and captured ' + (h.rival === 1 ? '1 buyer' : h.rival + ' buyers') + (h.rival > 0 ? '' : ' today') + '. You can compete on price (margin war) or differentiate on quality and hold price. Loyalty is your moat.',
   },
   soccer: {
     kid: (h) => 'The big soccer game brought a giant crowd, and ' + h.walkers + ' people walked by! When lots of people pass your stand, you sell lots more cups.',

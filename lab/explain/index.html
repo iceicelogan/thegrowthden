@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TR4S2MZM');</script>
 <!-- End Google Tag Manager -->
-<title>Level Dial Explainer: ask anything, slide to change the depth</title>
+<title>Level Dial Explainer: ask anything, slide to change the depth | The Growth Den</title>
 <link rel="canonical" href="https://thegrowthden.com/lab/explain/" />
 <meta property="og:url" content="https://thegrowthden.com/lab/explain/" />
 <meta property="og:title" content="Level Dial Explainer" />
@@ -23,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://thegrowthden.com/uploads/og-default.png" />
 <meta name="description" content="Ask any question and drag a dial between Child, Beginner, Intermediate and Advanced explanations. A free build from The Growth Den.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../../favicon-32x32.png">
+<link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/lab.css">
 <style>
 html{-webkit-text-size-adjust:100%}
@@ -189,7 +189,7 @@ const $ = id => document.getElementById(id);
 let level = 0;
 let current = makeDone("Why is the sky blue?", PREBUILT["Why is the sky blue?"]);
 const PROXY_URL = 'https://growth-den-lab-proxy.growth-den-lab-proxy.workers.dev';
-const MODEL = 'claude-sonnet-4-5';
+const MODEL = 'claude-sonnet-5-5';  // claude-sonnet-4-5 was retired on 2026-11-30; change it here when a model is retired
 let ctl = null;
 
 function makeDone(title, texts){
