@@ -275,10 +275,37 @@
   footer a.li { display:inline-block; vertical-align:-3px; margin-left:10px; color:#fff; opacity:.85; }
   footer a.li:hover { opacity:1; }
   footer a.li svg { width:16px; height:16px; fill:currentColor; display:block; }
+
+  /* skin:start */
+  :root { --ink:#341f44; --paper:#fff9e6; }
+  html { scroll-padding-top:76px; }
+  body { background:var(--paper); color:var(--purple); }
+  header { background:var(--blue); padding:7px 16px; box-shadow:none; }
+  header nav a.nav-cta, .site-menu a.nav-cta { background:var(--gold); color:var(--purple); }
+  header nav a:not(.nav-cta):hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:5px; }
+  header a:focus-visible, .hamburger:focus-visible { outline:2px solid #fff; outline-offset:3px; border-radius:6px; }
+  .tag { color:var(--blue); }
+  h1 { letter-spacing:-.025em; }
+  .body blockquote, .calc, .known li { border-left-color:var(--gold); }
+  .body pre.prompt, .body pre { border-left-color:var(--blue); }
+  .body th { background:var(--blue); }
+  .body td[data-label]:not(:first-child)::before { color:var(--blue); }
+  .calc input[type=range] { accent-color:var(--blue); }
+  .links li a:hover { border-color:var(--blue); }
+  .cta, .box a.cta { background:var(--gold); color:var(--purple); }
+  .cta:hover, .box a.cta:hover, header nav a.nav-cta:hover { background:#ffd160; }
+  .box { background:var(--cream); color:var(--purple); border:1.5px solid var(--border); }
+  .box h2 { color:var(--purple); }
+  .box a.more, .box p.svc a { color:var(--blue); }
+  .cover, .cover-none { background-color:var(--cream); }
+  .card a:focus-visible { outline-color:var(--blue); }
+  footer { background:none; color:var(--muted); border-top:1px solid var(--border); }
+  footer a, footer a.li { color:var(--purple); }
+  /* skin:end */
 </style>
 </head>
 <body>
-<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
+<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
 <main>
   <div class="tag">Services · Logan Ice</div>
   <h1>Help building a marketing team and its systems</h1>
@@ -314,7 +341,7 @@
   <div class="box">
     <h2>Hiring, or about to be?</h2>
     <p>Write down the work that needs doing every week and bring it to the call. I'll tell you which role it actually is, and whether to build the system before you post the job. Most of the time, it's before.</p>
-    <a class="cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let&#x27;s map the roles</a><a class="more" href="/#pricing">How the pricing works →</a>
+    <a class="cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let&#x27;s map the roles</a>
   </div>
   <h2 class="more-h">Related reading</h2><ul class="list"><li><a href="/marketing-system-you-own/">How do I build a marketing system my team owns instead of relying on an agency?</a> <span class="d">Straight answer</span></li><li><a href="/ai-training-for-marketing-teams/">A consultant who trains your marketing team to use AI for creative and reporting, then leaves them running it</a> <span class="d">Straight answer</span></li><li><a href="/notes/dnd-dialogue-six-years-later/">Dungeons &amp; Dragons &amp; Dialogue, Six Years Later</a> <span class="d">Notes from the Den</span></li></ul>
   <h2 class="more-h">Other services</h2><ul class="list"><li><a href="/fractional-head-of-growth/">What a fractional head of growth actually does for a DTC brand</a></li><li><a href="/fractional-head-of-creative/">A fractional head of creative for DTC and e-commerce ads</a></li><li><a href="/meta-media-buyer/">A Meta media buyer who also brings strategy</a></li><li><a href="/interim-head-of-marketing/">An interim head of marketing, or CMO, for the gap between leaders</a></li></ul>

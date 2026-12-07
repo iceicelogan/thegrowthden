@@ -279,10 +279,37 @@
   footer a.li { display:inline-block; vertical-align:-3px; margin-left:10px; color:#fff; opacity:.85; }
   footer a.li:hover { opacity:1; }
   footer a.li svg { width:16px; height:16px; fill:currentColor; display:block; }
+
+  /* skin:start */
+  :root { --ink:#341f44; --paper:#fff9e6; }
+  html { scroll-padding-top:76px; }
+  body { background:var(--paper); color:var(--purple); }
+  header { background:var(--blue); padding:7px 16px; box-shadow:none; }
+  header nav a.nav-cta, .site-menu a.nav-cta { background:var(--gold); color:var(--purple); }
+  header nav a:not(.nav-cta):hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:5px; }
+  header a:focus-visible, .hamburger:focus-visible { outline:2px solid #fff; outline-offset:3px; border-radius:6px; }
+  .tag { color:var(--blue); }
+  h1 { letter-spacing:-.025em; }
+  .body blockquote, .calc, .known li { border-left-color:var(--gold); }
+  .body pre.prompt, .body pre { border-left-color:var(--blue); }
+  .body th { background:var(--blue); }
+  .body td[data-label]:not(:first-child)::before { color:var(--blue); }
+  .calc input[type=range] { accent-color:var(--blue); }
+  .links li a:hover { border-color:var(--blue); }
+  .cta, .box a.cta { background:var(--gold); color:var(--purple); }
+  .cta:hover, .box a.cta:hover, header nav a.nav-cta:hover { background:#ffd160; }
+  .box { background:var(--cream); color:var(--purple); border:1.5px solid var(--border); }
+  .box h2 { color:var(--purple); }
+  .box a.more, .box p.svc a { color:var(--blue); }
+  .cover, .cover-none { background-color:var(--cream); }
+  .card a:focus-visible { outline-color:var(--blue); }
+  footer { background:none; color:var(--muted); border-top:1px solid var(--border); }
+  footer a, footer a.li { color:var(--purple); }
+  /* skin:end */
 </style>
 </head>
 <body>
-<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/#services">Services</a><a href="/#pricing">Pricing</a><a href="/notes/">Notes</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
+<header><div class="in"><a href="/"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" /></a><nav><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></nav><button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="site-menu" hidden><a href="/notes-from-the-den/">Notes</a><a href="/labs/">Lab</a><a href="/logan/">About</a><a class="nav-cta" href="https://calendar.app.google/dy8683mNDXyWAkPo9" target="_blank">Let's Talk</a></div></header>
 <main>
   <div class="tag">Straight answers · Logan Ice</div>
   <h1>A consultant who trains your marketing team to use AI for creative and reporting, then leaves them running it</h1>
@@ -316,7 +343,7 @@
 <h2>If you want to start before you call anyone</h2>
 <ol><li>Pick one job the team does every week, not a department. The Monday report or the creative brief are the usual two.</li><li>Watch how it happens now, start to finish, including the parts nobody thinks are worth mentioning. Write the steps down.</li><li>Build one AI step into that job, in the tool the team already opens, with one named owner who signs off on the output.</li><li>Run it for four weeks before you touch a second job. If the owner stops using it, find out why before adding anything.</li><li>Only then look at tools. Most teams already pay for one and use a tenth of it.</li></ol>
 <h2>What it costs</h2>
-<p>Inside any of my <a href="/#services">services</a>, this is just part of the job. As a standalone program it's scoped as the three parts above: a one-time audit, a couple of months of building, then a small monthly coaching retainer. Ask and I'll give you the number on the first call. Software stays in your accounts, and I'll push for the cheapest tool that does the job.</p>
+<p>Inside any of my services, this is just part of the job. As a standalone program it's scoped as the three parts above: a one-time audit, a couple of months of building, then a small monthly coaching retainer. Ask and I'll give you the number on the first call. Software stays in your accounts, and I'll push for the cheapest tool that does the job.</p>
   <h2>Questions people ask</h2><details><summary>What&#x27;s the difference between AI training and what you do?</summary><p>Training teaches tools in a room. I change how two specific jobs get done, creative and reporting, by building the workflows with your team inside their real work and coaching them until they run it alone.</p></details><details><summary>Which AI tools do you train marketing teams on?</summary><p>Whatever fits the job. For ad creative I mostly use Higgsfield to generate and CapCut to finish. For reporting and workflow tooling I use Claude. I'll teach your team those, or the tools you already pay for if they're good enough.</p></details><details><summary>How long does it take to see results?</summary><p>Quick wins ship during the audit, in the first two to four weeks. The workflows are usually running on their own by the end of month three.</p></details><details><summary>Do you do this for agencies as well as brands?</summary><p>Yes. Agencies want their own teams to produce more creative tests and clearer client reporting, and the same workflows apply. I've run it as a workshop and as a longer program.</p></details><details><summary>Do we need to buy new software?</summary><p>Usually not much. Most teams already pay for one AI tool and use ten percent of it. The gap is ownership and workflow, not licences.</p></details><details><summary>Can you just come do a workshop?</summary><p>I can, and I'll be honest that a single session moves knowledge more than behavior. If a workshop is the budget, I'll design it so people leave with one workflow installed, not a list of tips.</p></details>
   </article>
   <aside class="author" aria-label="About the author">

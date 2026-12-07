@@ -15,7 +15,8 @@ then run:  python3 scripts/build_notes.py
 
 It renders notes/<slug>/index.html for every issue, the notes/index.html
 archive, the /notes-from-the-den/ and /labs/ pages the homepage links to, the
-sitemap and the Notes section of llms.txt. No dependencies beyond Python 3.
+sitemap and the Notes section of llms.txt. No dependencies beyond Python 3
+(Pillow, when it is installed, makes the small cover pictures for the Notes listing).
 
 To add a Lab build to /labs/, add a line to LABS below and run the script.
 """
@@ -264,7 +265,7 @@ SKIN = """
   .cta:hover, .box a.cta:hover, header nav a.nav-cta:hover { background:#ffd160; }
   .box { background:var(--cream); color:var(--purple); border:1.5px solid var(--border); }
   .box h2 { color:var(--purple); }
-  .box a.more { color:var(--blue); }
+  .box a.more, .box p.svc a { color:var(--blue); }
   .cover, .cover-none { background-color:var(--cream); }
   .card a:focus-visible { outline-color:var(--blue); }
   footer { background:none; color:var(--muted); border-top:1px solid var(--border); }
