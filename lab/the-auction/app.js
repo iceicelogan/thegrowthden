@@ -157,7 +157,7 @@ function pokeBodies(sc, bodies, x, y, power) {
   });
 }
 function noMatterNote(sc) {
-  label(sc.ctx, 'physics module could not load — the words above still tell the whole story', sc.w / 2, sc.h / 2, 13, C.muted, 400);
+  label(sc.ctx, 'physics module could not load. The words above still tell the whole story', sc.w / 2, sc.h / 2, 13, C.muted, 400);
 }
 
 /* ============================================================
@@ -269,10 +269,10 @@ function seesawScene(sc) {
       'Bid alone: the incumbent weight on the scale.');
     else if (p < 0.62) this.setCap('b',
       '…but your side gets the magnet chip: “people will actually <b>like</b> this ad.”',
-      'Add estimated action rate — predicted response is weight you don’t pay for.');
+      'Add estimated action rate: predicted response is weight you don’t pay for.');
     else this.setCap('c',
-      'The wind chip hops on too — and now <b>your</b> side wins the seat!',
-      'Add quality. Highest <b>total value</b> takes the impression — not highest bid.');
+      'The wind chip hops on too, and now <b>your</b> side wins the seat!',
+      'Add quality. Highest <b>total value</b> takes the impression, not highest bid.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [big, you, chipM, chipW].filter(Boolean), x, y, pow); };
 }
@@ -373,17 +373,17 @@ function forcesScene(sc) {
     if (val >= 0.99) label(ctx, '✨ WINNING ✨', w / 2, winY - 26, 14, C.goldInk, 700);
 
     if (p < 0.33) this.setCap('a',
-      'Your <b>bid</b> = how heavy your ball is. Money buys weight — and that is <i>all</i> it buys.',
+      'Your <b>bid</b> = how heavy your ball is. Money buys weight, and that is <i>all</i> it buys.',
       '<b>Bid</b>: the purchased term. Necessary, nowhere near sufficient.');
     else if (p < 0.66) this.setCap('b',
-      'The sky-magnet switches on: Meta’s guess that people will <b>click</b>. Strong ad, strong pull — free.',
+      'The sky-magnet switches on: Meta’s guess that people will <b>click</b>. Strong ad, strong pull, and it’s free.',
       '<b>Estimated action rate</b>: per-person probability of your optimization event. It <i>multiplies</i> your bid.');
     else if (windGood > 0) this.setCap('c1',
       'Nice, honest ad → the wind lifts you over the win line!',
-      'Positive <b>quality</b> adds value — over the line with zero extra spend.');
+      'Positive <b>quality</b> adds value and gets you over the line with zero extra spend.');
     else this.setCap('c2',
       'Tricky, annoying ad → the wind shoves you back down.',
-      'Low-quality attributes (bait, sensationalism) subtract — quality can go <i>negative</i>.');
+      'Low-quality attributes (bait, sensationalism) subtract, and quality can go <i>negative</i>.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [you], x, y, pow); };
 }
@@ -430,7 +430,7 @@ function discountScene(sc) {
     // beat-this line
     ctx.strokeStyle = C.gold; ctx.setLineDash([8, 7]); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(24, floorY - need); ctx.lineTo(w - 24, floorY - need); ctx.stroke(); ctx.setLineDash([]);
-    label(ctx, dualText('beat this line — that’s ALL', 'clearing threshold'), w / 2, floorY - need - 10, 11.5, C.goldInk, 700);
+    label(ctx, dualText('beat this line, that’s ALL', 'clearing threshold'), w / 2, floorY - need - 10, 11.5, C.goldInk, 700);
 
     // your stack: creative lift (bottom, accent) + cash (top, gold)
     ctx.fillStyle = 'rgba(37,100,147,.85)';
@@ -467,7 +467,7 @@ function discountScene(sc) {
       'To win, you only need to reach <b>just above</b> the gray tower. Money promised above that? Never charged.',
       'Second-price on total value: clear the runner-up by ε. Surplus bid is never billed.');
     else this.setCap('b',
-      'Watch: as your ad gets better, the free lift grows — and the money part <b>shrinks</b>. Same win, smaller allowance.',
+      'Watch: as your ad gets better, the free lift grows, and the money part <b>shrinks</b>. Same win, smaller allowance.',
       'Better creative → higher action rate → cash displaced from the clearing price. Identical impression, lower CPM.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [you], x, y, pow); };
@@ -552,7 +552,7 @@ function learningScene(sc) {
     }
 
     if (edited) this.setCap('c',
-      'You changed the ad — so the magnet thinks it’s brand new. Wobble city, all over again.',
+      'You changed the ad, so the magnet thinks it’s brand new. Wobble city, all over again.',
       'Significant edits (creative, targeting, optimization event, big budget moves) <b>reset learning</b>.');
     else if (events >= 50) this.setCap('b',
       'About 50 successes later: <b>locked on</b>. The magnet barely misses now.',
@@ -681,13 +681,13 @@ function pacingScene(sc) {
     ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(mode === 'burst' ? dualText('“spend it NOW” day', 'accelerated delivery') : dualText('“slow valve” day', 'discount pacing'), w - 184, 33);
     ctx.fillStyle = C.cream; ctx.font = '700 16px Poppins, "Poppins Fallback", sans-serif';
-    ctx.fillText(caught + dualText(' seats · avg $', ' results · avg $') + (caught ? (spent / caught).toFixed(2) : '—'), w - 184, 57);
+    ctx.fillText(caught + dualText(' seats · avg $', ' results · avg $') + (caught ? (spent / caught).toFixed(2) : '–'), w - 184, 57);
 
     if (mode === 'burst') this.setCap('a',
       'Whole jug at breakfast… empty by lunch, while the <b>bargain seats</b> float past untouched.',
       'Front-loaded spend buys expensive early auctions, then goes dark for the cheap late inventory.');
     else this.setCap('b',
-      'The valve drips all day — and catches the cheap dinner seats too. Same money, more wins.',
+      'The valve drips all day and and catches the cheap dinner seats too. Same money, more wins.',
       'Discount pacing: deliberately skip winnable-but-pricey auctions to buy comparable results cheaper across the schedule.');
   };
   sc.poke = function (x, y, pow) {
@@ -759,7 +759,7 @@ function fatigueScene(sc) {
     ctx.fillText(freq.toFixed(1) + '×', 26, 57);
 
     if (fresh) this.setCap('d',
-      'Fresh ad! Everyone’s curious again — full-strength tugs, like day one.',
+      'Fresh ad! Everyone’s curious again, so it’s full-strength tugs, like day one.',
       'New creative resets the per-user prediction. Reach re-opens at prior cost.');
     else if (freq < 1.4) this.setCap('a',
       'First lap past your ad: <i>“ooh!”</i> The magnet gives every person a big tug.',
@@ -768,7 +768,7 @@ function fatigueScene(sc) {
       'Third time past… smaller tug. They’ve <i>seen</i> it already.',
       'Frequency climbing: per-user estimated action rates decay; your total value erodes.');
     else this.setCap('c',
-      'Five times?! Barely a twitch — and winning them now costs extra. Time for a NEW ad.',
+      'Five times?! Barely a twitch, and winning them now costs extra. Time for a NEW ad.',
       'Saturated audience: same people, rising CPM. Creative refresh is scheduled maintenance.');
   };
   sc.poke = function (x, y) {
@@ -866,8 +866,8 @@ function sandboxScene(sc) {
       toastMsg = dualText('🎉 You won the seat! You pay $' + needed.toFixed(2) + ' (you promised $' + Y.bid.toFixed(2) + ')',
                           '🎉 Won. Cleared at $' + needed.toFixed(2) + ' CPM (bid $' + Y.bid.toFixed(2) + ')');
     } else {
-      toastMsg = dualText('😮 Rival #' + (win.i + 1) + ' won — their total score beat yours',
-                          'Lost to rival #' + (win.i + 1) + ' — total value ' + win.v.toFixed(0) + ' vs your ' + all.find((a) => a.you).v.toFixed(0));
+      toastMsg = dualText('😮 Rival #' + (win.i + 1) + ' won because their total score beat yours',
+                          'Lost to rival #' + (win.i + 1) + ': total value ' + win.v.toFixed(0) + ' vs your ' + all.find((a) => a.you).v.toFixed(0));
     }
     updateStats();
     if (animate) animateAuction(win, toastMsg);
@@ -892,14 +892,14 @@ function sandboxScene(sc) {
   function updateStats() {
     $('stAuctions').textContent = S.auctions;
     $('stWins').textContent = S.wins + ' · ' + (S.auctions ? Math.round((S.wins / S.auctions) * 100) : 0) + '%';
-    $('stCpm').textContent = S.wins ? '$' + (S.paySum / S.wins).toFixed(2) : '—';
+    $('stCpm').textContent = S.wins ? '$' + (S.paySum / S.wins).toFixed(2) : '–';
     $('freshFill').style.width = Math.round(S.fresh * 100) + '%';
   }
   function resetStats(note) {
     S.auctions = 0; S.wins = 0; S.paySum = 0;
     updateStats();
-    if (note) $('deckNote').innerHTML = dual('You changed something — the scoreboard starts fresh so you can see what it did.',
-                                            'Settings changed — tallies reset for a clean read.');
+    if (note) $('deckNote').innerHTML = dual('You changed something. The scoreboard starts fresh so you can see what it did.',
+                                            'Settings changed, so tallies reset for a clean read.');
   }
 
   sc.tick = function (dt, t) {
@@ -968,7 +968,7 @@ function sandboxScene(sc) {
   $('ctlCreative').addEventListener('input', () => { refreshVals(); resetStats(true); });
   $('btnRefresh').addEventListener('click', () => {
     S.fresh = 1; updateStats();
-    toast(dualText('✨ Brand-new ad — everyone’s curious again!', '✨ Creative refreshed — freshness back to 100%'));
+    toast(dualText('✨ Brand-new ad and everyone’s curious again!', '✨ Creative refreshed, freshness back to 100%'));
   });
   $('btnReroll').addEventListener('click', () => {
     rollRivals(); sc.build(sc.w, sc.h); resetStats(false);
@@ -986,8 +986,8 @@ function sandboxScene(sc) {
         clearInterval(iv);
         S.running = false;
         animateAuction(res.win, dualText(
-          '⚡ 20 contests done — you won ' + S.wins + ' of ' + S.auctions + ' (see the price box!)',
-          '⚡ Batch complete — ' + S.wins + '/' + S.auctions + ' won · eCPM $' + (S.wins ? (S.paySum / S.wins).toFixed(2) : '—')));
+          '⚡ 20 contests done and you won ' + S.wins + ' of ' + S.auctions + ' (see the price box!)',
+          '⚡ Batch complete: ' + S.wins + '/' + S.auctions + ' won · eCPM $' + (S.wins ? (S.paySum / S.wins).toFixed(2) : '–')));
       }
     }, 70);
   });

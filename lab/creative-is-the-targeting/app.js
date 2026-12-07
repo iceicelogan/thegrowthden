@@ -511,7 +511,7 @@ function updateReadout() {
   const roN = $('roCount'), roT = $('roTight'), roC = $('roCost'), roP = $('roPersona'), note = $('roNote');
   if (!idxs.length) {
     roP.innerHTML = dual('pick some chips and see…', 'select chips to resolve a cohort…');
-    roN.textContent = '—'; roT.style.width = '0%'; roC.textContent = '—';
+    roN.textContent = '–'; roT.style.width = '0%'; roC.textContent = '–';
     note.innerHTML = '';
     return;
   }
@@ -555,11 +555,11 @@ function updateReadout() {
     'See? A boring whistle empties the street. Add something only <b>some</b> people would love.',
     'Sub-threshold signal: expect broad exploration, slow learning, premium CPAs. Sharpen a dimension.');
   else if (builderSignal < .6) note.innerHTML = dual(
-    'Getting warmer — a little crowd is forming. Make it weirder. More specific!',
+    'Getting warmer and a little crowd is forming. Make it weirder. More specific!',
     'Partial resolution. Push specificity on the weakest slot; coherence beats coverage.');
   else note.innerHTML = dual(
     'Look at them huddle! This ad knows <b>exactly</b> who it’s for.',
-    'Tight cohort, high-resolution signal. Ship it — then build the next concept for a different pocket.');
+    'Tight cohort, high-resolution signal. Ship it, then build the next concept for a different pocket.');
 }
 
 /* ---------------- tap a dot, meet a person ---------------- */

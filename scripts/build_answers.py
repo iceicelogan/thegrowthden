@@ -59,6 +59,7 @@ REDIRECTS = {
     "who-owns-strategy": "/marketing-system-you-own/",
     "ai-ad-angles": "/notes/angle-storm-pack/",
     "lab": "/labs/",
+    "collage": "/labs/",
 }
 
 # Service pages (the five service areas). Built from answers/_src/<slug>.md with kind: service
