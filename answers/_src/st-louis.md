@@ -55,7 +55,7 @@ Apparel, food and beverage, supplements and wellness, beauty, pet, and home are 
 
 ## The services
 
-The same five as everywhere: [head of growth](/fractional-head-of-growth/), [head of creative](/fractional-head-of-creative/), a [Meta media buyer who also brings strategy](/meta-media-buyer/), [building your marketing team and its systems](/marketing-team-builder/), and an [interim head of marketing](/interim-head-of-marketing/) when you're between leaders. From $7,500 a month, whichever one I'm in. Details on [how engagements are scoped](/#pricing).
+The same five as everywhere: [head of growth](/fractional-head-of-growth/), [head of creative](/fractional-head-of-creative/), a [Meta media buyer who also brings strategy](/meta-media-buyer/), [building your marketing team and its systems](/marketing-team-builder/), and an [interim head of marketing](/interim-head-of-marketing/) when you're between leaders. From $7,500 a month, whichever one I'm in.
 
 ## Speaking and workshops
 

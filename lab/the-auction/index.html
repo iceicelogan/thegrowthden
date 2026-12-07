@@ -10,23 +10,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TR4S2MZM');</script>
 <!-- End Google Tag Manager -->
-<title>The Auction, In Human Terms — how Meta decides who sees your ad</title>
+<title>The Auction, In Human Terms: how Meta decides who sees your ad</title>
 <link rel="canonical" href="https://thegrowthden.com/lab/the-auction/" />
 <meta property="og:url" content="https://thegrowthden.com/lab/the-auction/" />
-<meta property="og:title" content="The Auction, In Human Terms — how Meta decides who sees your ad" />
-<meta property="og:description" content="A scrollytelling, physics-powered explainer of Meta's ad auction: total value, estimated action rates, ad quality, the learning phase, pacing and fatigue — in plain human terms." />
+<meta property="og:title" content="The Auction, In Human Terms: how Meta decides who sees your ad" />
+<meta property="og:description" content="A scrollytelling, physics-powered explainer of Meta's ad auction: total value, estimated action rates, ad quality, the learning phase, pacing and fatigue, in plain human terms." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://thegrowthden.com/uploads/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://thegrowthden.com/uploads/og-default.png" />
-<meta name="description" content="A scrollytelling, physics-powered explainer of Meta's ad auction: total value, estimated action rates, ad quality, the learning phase, pacing and fatigue — in plain human terms.">
+<meta name="description" content="A scrollytelling, physics-powered explainer of Meta's ad auction: total value, estimated action rates, ad quality, the learning phase, pacing and fatigue, in plain human terms.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lab.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="mode-cmo">
@@ -35,15 +33,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
 
-<header id="topbar">
-  <a class="logo" href="/" aria-label="The Growth Den home">
-    <img src="../../uploads/Growth_Den__Logo_Horizontal_White.svg" alt="The Growth Den">
-    <span class="lab-tag">Lab</span>
-  </a>
-  <div id="modeToggle" class="mode-toggle" role="group" aria-label="Explanation mode">
-    <button id="modeKidBtn" class="mode-btn" type="button">Explain like I'm 8</button>
-    <button id="modeCmoBtn" class="mode-btn active" type="button">Explain like I'm a CMO</button>
-  </div>
+<header class="labbar labbar--fixed">
+  <a class="labbar__logo" href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150"></a>
+  <div class="labbar__mid"><div id="modeToggle" class="labseg" role="group" aria-label="Explanation mode"><button id="modeKidBtn" class="mode-btn" type="button"><span class="x-long">Explain like </span>I'm 8</button><button id="modeCmoBtn" class="mode-btn active" type="button"><span class="x-long">Explain like </span>I'm a CMO</button></div></div>
+  <a class="labbar__back" href="/labs/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg><span><i>Back to the </i>Lab</span></a>
 </header>
 
 <!-- progress rail -->
@@ -64,13 +57,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ============ HERO ============ -->
 <section id="hero">
-  <p class="kicker">The Growth Den Lab presents</p>
+  <p class="kicker">From the Growth Den Lab</p>
   <h1>The Auction,<br><em>In Human Terms</em></h1>
   <div class="dual hero-sub">
-    <p class="kid">Every ad you've ever seen won a race to get there. Here's how the race really works — with balls, magnets, wind and water.</p>
-    <p class="cmo">How Meta's delivery system actually decides who sees your ad — the documented mechanics, told with physics you can poke.</p>
+    <p class="kid">Every ad you've ever seen won a race to get there. Here's how the race really works, with balls, magnets, wind and water.</p>
+    <p class="cmo">How Meta's delivery system actually decides who sees your ad: the documented mechanics, told with physics you can poke.</p>
   </div>
-  <p class="hero-legend"><span class="you-dot"></span><span>This orange ball is <b>your ad</b>, in every scene. Everything else is the competition.</span></p>
+  <p class="hero-legend"><span class="you-dot"></span><span>This blue ball is <b>your ad</b>, in every scene. Everything else is the competition.</span></p>
   <div class="scroll-cue" aria-hidden="true"><span>scroll</span><i>↓</i></div>
 </section>
 
@@ -80,15 +73,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="step-grid">
       <div class="copy">
         <p class="kicker">01 · the seat</p>
-        <h2 class="dual"><span class="kid">It's a contest — but not the one you think.</span><span class="cmo">It's an auction — but not the one you think.</span></h2>
+        <h2 class="dual"><span class="kid">It's a contest, but not the one you think.</span><span class="cmo">It's an auction, but not the one you think.</span></h2>
         <div class="dual body">
           <div class="kid">
             <p>Every time someone opens Instagram or Facebook, there's <b>one empty seat</b> where an ad can sit. In that split second, all the ads race for it.</p>
-            <p>Here's the twist: the ad that promised the <b>most money</b> doesn't automatically win. The seat goes to the ad with the biggest <b>total score</b> — and money is only one part of the score. It's like a lemonade contest where the judges actually <i>taste</i> the lemonade instead of just checking who paid the biggest entry fee.</p>
+            <p>Here's the twist: the ad that promised the <b>most money</b> doesn't automatically win. The seat goes to the ad with the biggest <b>total score</b>, and money is only one part of the score. It's like a lemonade contest where the judges actually <i>taste</i> the lemonade instead of just checking who paid the biggest entry fee.</p>
           </div>
           <div class="cmo">
-            <p>Every impression on Meta is allocated by a real-time auction — billions per day, resolved in milliseconds, one per slot per person.</p>
-            <p>But it isn't a highest-bid-wins auction. Meta's own docs: the slot goes to the highest <b>total value</b> — a composite of your bid, the <b>estimated action rate</b> for that specific person, and your <b>ad quality</b>. A bigger budget can be — and constantly is — outweighed by a better ad.</p>
+            <p>Every impression on Meta is allocated by a real-time auction: billions per day, resolved in milliseconds, one per slot per person.</p>
+            <p>But it isn't a highest-bid-wins auction. Meta's own docs: the slot goes to the highest <b>total value</b>, a composite of your bid, the <b>estimated action rate</b> for that specific person, and your <b>ad quality</b>. A bigger budget can be, and constantly is, outweighed by a better ad.</p>
           </div>
         </div>
       </div>
@@ -110,14 +103,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="formula">total value&nbsp;=&nbsp;<b class="f-bid">bid</b>&nbsp;×&nbsp;<b class="f-rate">estimated action rate</b>&nbsp;+&nbsp;<b class="f-quality">ad quality</b></p>
         <div class="dual body">
           <div class="kid">
-            <p>Your ad is a ball. Your <b class="f-bid">bid</b> is how <b>heavy</b> it is — that's the part you buy with money.</p>
-            <p>But look up: there's a <b class="f-rate">magnet</b> in the sky. That's Meta guessing how much people will actually <i>like</i> and click your ad. A cool ad makes the magnet strong — and it pulls you up <b>for free</b>.</p>
+            <p>Your ad is a ball. Your <b class="f-bid">bid</b> is how <b>heavy</b> it is, and that's the part you buy with money.</p>
+            <p>But look up: there's a <b class="f-rate">magnet</b> in the sky. That's Meta guessing how much people will actually <i>like</i> and click your ad. A cool ad makes the magnet strong, and it pulls you up <b>for free</b>.</p>
             <p>And feel that? <b class="f-quality">Wind.</b> A fun, honest ad gets pushed higher. An annoying, tricky ad gets shoved down. Money can't buy the magnet or the wind. Only a good ad can.</p>
           </div>
           <div class="cmo">
             <p><b class="f-bid">Bid</b> is the only lever you purchase directly.</p>
-            <p><b class="f-rate">Estimated action rate</b> is a per-person, per-auction prediction of the probability they take your optimization event — driven by your creative and the system's conversion history with you.</p>
-            <p><b class="f-quality">Ad quality</b> is a separate signal built from user feedback and low-quality attributes — engagement bait, withheld information, sensational language — and it can go <i>negative</i>. Two of your three levers are earned, not bought.</p>
+            <p><b class="f-rate">Estimated action rate</b> is a per-person, per-auction prediction of the probability they take your optimization event, driven by your creative and the system's conversion history with you.</p>
+            <p><b class="f-quality">Ad quality</b> is a separate signal built from user feedback and low-quality attributes like engagement bait, withheld information, sensational language, and it can go <i>negative</i>. Two of your three levers are earned, not bought.</p>
           </div>
         </div>
       </div>
@@ -139,11 +132,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="dual body">
           <div class="kid">
             <p>Best secret in the whole game: when your ad wins the seat, you <b>don't</b> pay everything you promised. You pay the <b>tiniest amount that still beats second place</b>. Not a penny more.</p>
-            <p>And remember the magnet? When Meta thinks people will love your ad, the magnet does most of the lifting — so the money part you need gets <b>smaller and smaller</b>. Making a better ad is like earning a discount on everything, forever.</p>
+            <p>And remember the magnet? When Meta thinks people will love your ad, the magnet does most of the lifting, so the money part you need gets <b>smaller and smaller</b>. Making a better ad is like earning a discount on everything, forever.</p>
           </div>
           <div class="cmo">
             <p>The auction is effectively second-price on total value: winners are charged the <b>minimum necessary to have won</b>, not their bid.</p>
-            <p>Run the formula backwards: your cost ≈ (runner-up's total value − your quality) ÷ your estimated action rate. Every point of predicted action rate and quality directly displaces cash. That's the whole economic case for creative — it isn't brand polish, it's a <b>structural CPM discount</b>.</p>
+            <p>Run the formula backwards: your cost ≈ (runner-up's total value − your quality) ÷ your estimated action rate. Every point of predicted action rate and quality directly displaces cash. That's the whole economic case for creative. It isn't brand polish, it's a <b>structural CPM discount</b>.</p>
           </div>
         </div>
       </div>
@@ -165,11 +158,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="dual body">
           <div class="kid">
             <p>When your ad is brand new, the magnet doesn't know <b>who</b> to point at yet. So it wobbles around, guessing.</p>
-            <p>Every time somebody does the thing you wanted — clicks, buys, signs up — the magnet learns a little and steadies. After about <b>50</b> of those, it's locked on. But careful: if you <b>change your ad</b>, the magnet thinks it's a brand-new ad… and starts wobbling all over again.</p>
+            <p>Every time somebody does the thing you wanted (clicks, buys, signs up), the magnet learns a little and steadies. After about <b>50</b> of those, it's locked on. But careful: if you <b>change your ad</b>, the magnet thinks it's a brand-new ad… and starts wobbling all over again.</p>
           </div>
           <div class="cmo">
-            <p>New ad sets enter the <b>learning phase</b> while the delivery system explores who converts. Expect volatile delivery and hot CPAs until it stabilizes — Meta's guidance is roughly <b>50 optimization events</b> within a week of the last significant edit.</p>
-            <p>Significant edits — creative, targeting, optimization event, large budget or bid changes — <b>reset learning</b>. So: consolidate ad sets so events pool, resist mid-learning tinkering, and count events before judging performance.</p>
+            <p>New ad sets enter the <b>learning phase</b> while the delivery system explores who converts. Expect volatile delivery and hot CPAs until it stabilizes. Meta's guidance is roughly <b>50 optimization events</b> within a week of the last significant edit.</p>
+            <p>Significant edits (creative, targeting, optimization event, large budget or bid changes) <b>reset learning</b>. So: consolidate ad sets so events pool, resist mid-learning tinkering, and count events before judging performance.</p>
           </div>
         </div>
       </div>
@@ -190,11 +183,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="dual"><span class="kid">Your budget is water through a valve.</span><span class="cmo">Pacing: your budget through a valve.</span></h2>
         <div class="dual body">
           <div class="kid">
-            <p>Say you've got $20 for the whole day. Meta doesn't spend it like birthday money — all at once, first thing. It opens a little <b>valve</b> and lets it drip out all day long.</p>
+            <p>Say you've got $20 for the whole day. Meta doesn't spend it like birthday money, all at once, first thing. It opens a little <b>valve</b> and lets it drip out all day long.</p>
             <p>Why? Because seats get cheaper and pricier at different times. Dump everything at breakfast and you miss all the bargain seats at dinner. <b>Slow and steady buys more.</b></p>
           </div>
           <div class="cmo">
-            <p>Delivery uses <b>discount pacing</b>: the system deliberately sits out auctions it could win early in order to capture comparable, cheaper results later — optimizing for lowest average cost across the full schedule.</p>
+            <p>Delivery uses <b>discount pacing</b>: the system deliberately sits out auctions it could win early in order to capture comparable, cheaper results later, optimizing for lowest average cost across the full schedule.</p>
             <p>This is why panic reactions to a slow morning backfire: big midday budget changes force the pacer to recalibrate. Judge spend against the day or schedule, not the first hours of it.</p>
           </div>
         </div>
@@ -217,10 +210,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="dual body">
           <div class="kid">
             <p>The same people keep walking past your ad. First time: <i>"ooh!"</i> Second time: <i>"seen it."</i> Fifth time: <i>"ugh, this again."</i></p>
-            <p>Every repeat makes your magnet <b>weaker on that person</b> — your score drops and winning costs more. The happy part: make a <b>fresh ad</b>, and the magnet switches right back on.</p>
+            <p>Every repeat makes your magnet <b>weaker on that person</b>, so your score drops and winning costs more. The happy part: make a <b>fresh ad</b>, and the magnet switches right back on.</p>
           </div>
           <div class="cmo">
-            <p>As frequency climbs, estimated action rates and quality feedback decline for saturated users — the total value the system can find for you erodes while your clearing price creeps up.</p>
+            <p>As frequency climbs, estimated action rates and quality feedback decline for saturated users, so the total value the system can find for you erodes while your clearing price creeps up.</p>
             <p>So watch frequency next to CPM and CTR trend, and treat creative refresh as <b>scheduled maintenance</b>, not an emergency response. New creative restores the prediction; louder budget doesn't.</p>
           </div>
         </div>
@@ -241,12 +234,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Prove it to yourself.</h2>
       <div class="dual body">
         <div class="kid">
-          <p>You're the orange ball. Eight rivals want the seat too. Slide your money up, make your ad better, keep it fresh — then run auctions and watch what happens.</p>
+          <p>You're the blue ball. Eight rivals want the seat too. Slide your money up, make your ad better, keep it fresh, then run auctions and watch what happens.</p>
           <p><b>Try this:</b> double your money and look at the price you pay. Then put it back… and double your ad-goodness instead. Which one made winning <b>cheaper</b>?</p>
         </div>
         <div class="cmo">
           <p>A live second-price simulator: 8 competitors with randomized bid, creative and freshness. Run auctions; watch win rate and effective CPM respond.</p>
-          <p><b>The homework:</b> 2× your bid — win rate rises, CPM doesn't improve. Reset, then 2× creative strength — win rate rises <i>and</i> CPM collapses, because action rate raises your total value and divides your clearing price. Freshness decays ~1% per auction; refresh resets it.</p>
+          <p><b>The homework:</b> 2× your bid: win rate rises, CPM doesn't improve. Reset, then 2× creative strength: win rate rises <i>and</i> CPM collapses, because action rate raises your total value and divides your clearing price. Freshness decays ~1% per auction; refresh resets it.</p>
         </div>
       </div>
     </div>
@@ -282,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="deck-stats">
         <div class="stat"><span class="dual-inline"><span class="kid">contests</span><span class="cmo">auctions</span></span><b id="stAuctions">0</b></div>
         <div class="stat"><span class="dual-inline"><span class="kid">you won</span><span class="cmo">win rate</span></span><b id="stWins">0 · 0%</b></div>
-        <div class="stat accent"><span class="dual-inline"><span class="kid">price when you win</span><span class="cmo">effective CPM</span></span><b id="stCpm">—</b></div>
+        <div class="stat accent"><span class="dual-inline"><span class="kid">price when you win</span><span class="cmo">effective CPM</span></span><b id="stCpm">–</b></div>
       </div>
       <p class="deck-note dual-cap" id="deckNote"></p>
     </div>
@@ -290,9 +283,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer id="plain-foot" role="contentinfo">
-  <p>Sources: Meta Ads Help Center — “About the ad auction”, “About the learning phase”, “About budget pacing” (<a href="https://www.facebook.com/business/help" rel="noopener noreferrer" target="_blank">facebook.com/business/help</a>). Metaphors ours; numbers illustrative; simulator simplified. Not affiliated with Meta.</p>
-  <p><a href="/">The Growth Den</a> · Enter with problems. Exit with systems.</p>
+<footer class="labfoot" role="contentinfo">
+  <p>Sources: Meta Ads Help Center, &ldquo;About the ad auction&rdquo;, &ldquo;About the learning phase&rdquo; and &ldquo;About budget pacing&rdquo; (<a href="https://www.facebook.com/business/help" rel="noopener noreferrer" target="_blank">facebook.com/business/help</a>). The metaphors are mine, the numbers are illustrative and the simulator is simplified. Not affiliated with Meta.</p>
+  <p>Built by Logan Ice at The Growth Den.</p>
+  <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
 </footer>
 
 </main>

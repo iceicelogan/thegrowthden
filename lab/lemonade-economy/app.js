@@ -43,10 +43,10 @@ const RECIPES = {
   fresh: { cost: 50, label: 'Fresh-squeezed' },
 };
 const WEATHER = {
-  sun:   { icon: '☀️', thirst: 1.0,  traffic: 0.40, kid: 'Sunny and warm',            cmo: 'Sunny — baseline demand' },
-  cloud: { icon: '⛅', thirst: 0.65, traffic: 0.33, kid: 'Cloudy and cool-ish',        cmo: 'Overcast — demand softens' },
-  rain:  { icon: '🌧', thirst: 0.30, traffic: 0.16, kid: 'Rainy — bring an umbrella!', cmo: 'Rain — traffic and intent both drop' },
-  heat:  { icon: '🥵', thirst: 1.55, traffic: 0.52, kid: 'HEATWAVE! Super duper hot!', cmo: 'Heat spike — peak seasonal demand' },
+  sun:   { icon: '☀️', thirst: 1.0,  traffic: 0.40, kid: 'Sunny and warm',            cmo: 'Sunny: baseline demand' },
+  cloud: { icon: '⛅', thirst: 0.65, traffic: 0.33, kid: 'Cloudy and cool-ish',        cmo: 'Overcast: demand softens' },
+  rain:  { icon: '🌧', thirst: 0.30, traffic: 0.16, kid: 'Rainy, bring an umbrella!', cmo: 'Rain: traffic and intent both drop' },
+  heat:  { icon: '🥵', thirst: 1.55, traffic: 0.52, kid: 'HEATWAVE! Super duper hot!', cmo: 'Heat spike: peak seasonal demand' },
 };
 
 /* ---------------- sound ---------------- */
@@ -122,7 +122,7 @@ function makeAgents() {
       bought: 0,                         // lifetime cups
       // looks (stable so regulars are recognizable)
       skin: pick(['#f7d3b0', '#eab98b', '#c98d5e', '#8d5a3b', '#6e4428']),
-      shirt: pick(['#e5340b', '#fe7c2b', '#ffc545', '#256493', '#7c4fa8', '#3e8e4e', '#e05a7a']),
+      shirt: pick(['#e5340b', '#1c8a8a', '#ffc545', '#256493', '#7c4fa8', '#3e8e4e', '#e05a7a']),
       kidSize: rand() < 0.45,
       hat: rand() < 0.25,
     });
@@ -314,43 +314,43 @@ function pickInsight(plan, g) {
 
 const INSIGHTS = {
   rain: {
-    kid: (h) => 'It rained today, so almost nobody wanted a cold drink — only ' + h.cups + ' cups. Rainy days are just bad for lemonade. It\'s not your fault! Save your sign money for sunny days.',
-    cmo: (h) => 'Rain suppressed both foot traffic and purchase intent — ' + h.cups + ' units. That\'s seasonality: an external demand driver no pricing move fully offsets. Cut variable spend (the sign) on low-demand days.',
+    kid: (h) => 'It rained today, so almost nobody wanted a cold drink, only ' + h.cups + ' cups. Rainy days are just bad for lemonade. It\'s not your fault! Save your sign money for sunny days.',
+    cmo: (h) => 'Rain suppressed both foot traffic and purchase intent: ' + h.cups + ' units. That\'s seasonality: an external demand driver no pricing move fully offsets. Cut variable spend (the sign) on low-demand days.',
   },
   heat: {
-    kid: (h) => 'A HEATWAVE! Everybody was thirsty, so you sold ' + h.cups + ' cups. On super hot days people really, really want lemonade — some would even pay more for it!',
-    cmo: (h) => 'Heat spike: demand surged to ' + h.cups + ' units. Willingness to pay rises with need — peak-demand days are when you have the most pricing power.',
+    kid: (h) => 'A HEATWAVE! Everybody was thirsty, so you sold ' + h.cups + ' cups. On super hot days people really, really want lemonade, and some would even pay more for it!',
+    cmo: (h) => 'Heat spike: demand surged to ' + h.cups + ' units. Willingness to pay rises with need, so peak-demand days are when you have the most pricing power.',
   },
   rival: {
-    kid: (h) => 'Uh oh — Riley\'s stand across the street is cheaper, and ' + h.rival + ' people went there instead! You could lower your price… or make YOUR lemonade so yummy they come back anyway.',
+    kid: (h) => 'Uh oh, Riley\'s stand across the street is cheaper, and ' + h.rival + ' people went there instead! You could lower your price… or make YOUR lemonade so yummy they come back anyway.',
     cmo: (h) => 'Competitive response: the rival undercuts you by ~25¢ and captured ' + h.rival + ' buyers. You can compete on price (margin war) or differentiate on quality and hold price. Loyalty is your moat.',
   },
   soccer: {
-    kid: (h) => 'The big soccer game brought a giant crowd — ' + h.walkers + ' people walked by! When lots of people pass your stand, you sell lots more cups.',
-    cmo: (h) => 'Event-driven traffic: ' + h.walkers + ' passersby. Volume days convert even at higher prices — location and timing are distribution.',
+    kid: (h) => 'The big soccer game brought a giant crowd, and ' + h.walkers + ' people walked by! When lots of people pass your stand, you sell lots more cups.',
+    cmo: (h) => 'Event-driven traffic: ' + h.walkers + ' passersby. Volume days convert even at higher prices because location and timing are distribution.',
   },
   priced: {
     kid: (h) => 'Lots of people said "too pricey!" and walked away (' + h.priced + ' of them). When the price is high you make more on each cup, but fewer people buy one. Maybe try a bit lower tomorrow?',
-    cmo: (h) => h.priced + ' prospects were priced out — you\'re on the steep part of the demand curve. Revenue = price × volume; test 25¢ lower and watch whether volume more than compensates.',
+    cmo: (h) => h.priced + ' prospects were priced out, so you\'re on the steep part of the demand curve. Revenue = price × volume; test 25¢ lower and watch whether volume more than compensates.',
   },
   margin: {
-    kid: (h) => 'You sold ' + h.cups + ' cups — wow! But your price was so low you only kept a tiny bit of money from each one. Selling LOTS isn\'t the same as making lots of money.',
+    kid: (h) => 'You sold ' + h.cups + ' cups, wow! But your price was so low you only kept a tiny bit of money from each one. Selling LOTS isn\'t the same as making lots of money.',
     cmo: (h) => 'High volume, thin margin: ' + h.cups + ' units but unit economics near break-even. Optimize for contribution margin × volume, not units.',
   },
   fresh: {
     kid: (h) => h.repeat + ' people came back today because your fresh-squeezed lemonade is SO good. Good lemonade costs more to make, but it turns strangers into regulars!',
-    cmo: (h) => h.repeat + ' repeat purchases — quality COGS buying retention. Higher unit cost, but repeat customers arrive pre-converted: acquisition cost ~$0. That\'s LTV compounding.',
+    cmo: (h) => h.repeat + ' repeat purchases: quality COGS buying retention. Higher unit cost, but repeat customers arrive pre-converted: acquisition cost ~$0. That\'s LTV compounding.',
   },
   sign: {
     kid: (h) => h.unnoticed + ' people walked right past without even noticing your stand! A big colorful sign would help them spot you.',
-    cmo: (h) => h.unnoticed + ' passersby never entered the funnel — an awareness problem, not a conversion problem. That\'s what the $2 sign (marketing reach) fixes.',
+    cmo: (h) => h.unnoticed + ' passersby never entered the funnel, which is an awareness problem, not a conversion problem. That\'s what the $2 sign (marketing reach) fixes.',
   },
   cloud: {
-    kid: (h) => 'Kind of a gray day — people weren\'t super thirsty, so you sold ' + h.cups + ' cups. Not bad! Weather changes how much people want lemonade.',
-    cmo: (h) => 'Overcast: demand softened to ' + h.cups + ' units. Track weather like a demand index — it should drive your daily price and spend decisions.',
+    kid: (h) => 'Kind of a gray day and people weren\'t super thirsty, so you sold ' + h.cups + ' cups. Not bad! Weather changes how much people want lemonade.',
+    cmo: (h) => 'Overcast: demand softened to ' + h.cups + ' units. Track weather like a demand index because it should drive your daily price and spend decisions.',
   },
   sunny: {
-    kid: (h) => 'A nice sunny day — ' + h.cups + ' cups sold and ' + money(h.profit) + ' kept in your pocket. The sun does half the selling for you!',
+    kid: (h) => 'A nice sunny day, with ' + h.cups + ' cups sold and ' + money(h.profit) + ' kept in your pocket. The sun does half the selling for you!',
     cmo: (h) => 'Baseline conditions: ' + h.cups + ' units, ' + money(h.profit) + ' contribution. Use days like this as your control group when reading price tests.',
   },
 };
@@ -359,11 +359,11 @@ const INSIGHTS = {
 const BUBBLES = {
   price:  { text: 'Too pricey! 💸',            kid: 'Someone thought it was too pricey!',        cmo: 'Priced above willingness to pay.' },
   rival:  { text: 'Cheaper over there! 🏃',    kid: 'Someone went to Riley\'s cheaper stand…',   cmo: 'Lost to competitor undercut.' },
-  repeat: { text: 'Back for the good stuff! 😋', kid: 'A regular came back for more!',            cmo: 'Repeat purchase — retention working.' },
+  repeat: { text: 'Back for the good stuff! 😋', kid: 'A regular came back for more!',            cmo: 'Repeat purchase: retention working.' },
   sign:   { text: 'Ooh, I saw the sign! 🪧',   kid: 'Your sign brought someone new!',            cmo: 'Acquired via marketing reach.' },
   hot:    { text: 'SOOO hot! 🥵',              kid: 'The heat is making everyone thirsty!',      cmo: 'Heat-driven demand spike.' },
   rain:   { text: 'Too rainy for me ☔',       kid: 'The rain is keeping people away…',          cmo: 'Weather suppressing demand.' },
-  watery: { text: 'Hmm… kinda watery 🤨',      kid: 'Someone thought the cheap mix was watery…', cmo: 'Quality gap — churn risk.' },
+  watery: { text: 'Hmm… kinda watery 🤨',      kid: 'Someone thought the cheap mix was watery…', cmo: 'Quality gap: churn risk.' },
   yum:    { text: 'Yum!! 🍋',                  kid: 'Someone loved their lemonade!',             cmo: 'Clean conversion.' },
 };
 
@@ -396,11 +396,11 @@ function renderMorning() {
   // event news
   const evRow = $('newsEventRow');
   let evIcon = '📣', evHtml = null;
-  if (d === 1) evHtml = dual('Grand opening! Sunnyville can\'t wait to meet your lemonade stand.', 'Day 1: cold start. Awareness is near zero — most of the town doesn\'t know you exist yet.');
+  if (d === 1) evHtml = dual('Grand opening! Sunnyville can\'t wait to meet your lemonade stand.', 'Day 1: cold start. Awareness is near zero, and most of the town doesn\'t know you exist yet.');
   else if (d === HEAT_DAY) { evIcon = '🔥'; evHtml = dual('HEATWAVE WARNING! Tomorrow\'s news says today will be the hottest day of the summer!', 'Heat advisory: expect a demand spike and elevated willingness to pay.'); }
-  else if (d === RIVAL_DAY) { evIcon = '😱'; evHtml = dual('BIG NEWS: Riley opened a lemonade stand ACROSS THE STREET… and it\'s cheap! Only ' + money(G.rivalPrice) + ' a cup!', 'A competitor entered at ' + money(G.rivalPrice) + ' — a classic undercut. Compete on price, or differentiate on quality.'); }
-  else if (d > RIVAL_DAY) { evIcon = '🥤'; evHtml = dual('Riley\'s stand is selling cups for ' + money(G.rivalPrice) + ' today.', 'Competitor priced at ' + money(G.rivalPrice) + ' (they shadow you at −25¢ — a reactive pricing strategy).'); }
-  if (d === SOCCER_DAY) { evIcon = '⚽'; evHtml = dual('The BIG soccer game is today — a huge crowd will walk right past your stand!', 'Event day: foot traffic will spike. Volume days reward being ready (and priced right).'); }
+  else if (d === RIVAL_DAY) { evIcon = '😱'; evHtml = dual('BIG NEWS: Riley opened a lemonade stand ACROSS THE STREET… and it\'s cheap! Only ' + money(G.rivalPrice) + ' a cup!', 'A competitor entered at ' + money(G.rivalPrice) + ', a classic undercut. Compete on price, or differentiate on quality.'); }
+  else if (d > RIVAL_DAY) { evIcon = '🥤'; evHtml = dual('Riley\'s stand is selling cups for ' + money(G.rivalPrice) + ' today.', 'Competitor priced at ' + money(G.rivalPrice) + ' (they shadow you at −25¢, a reactive pricing strategy).'); }
+  if (d === SOCCER_DAY) { evIcon = '⚽'; evHtml = dual('The BIG soccer game is today, and a huge crowd will walk right past your stand!', 'Event day: foot traffic will spike. Volume days reward being ready (and priced right).'); }
   if (evHtml) { evRow.style.display = 'flex'; $('newsEventIcon').textContent = evIcon; $('newsEventText').innerHTML = evHtml; }
   else evRow.style.display = 'none';
 
@@ -419,7 +419,7 @@ function updatePriceUI() {
   $('marginLine').innerHTML = m >= 0
     ? dual('Each cup: you get ' + money(G.price) + ', lemons cost ' + money(cost) + ' → you keep <b>' + money(m) + '</b>! 🎉',
            'Unit margin: ' + money(m) + ' (' + Math.round((m / G.price) * 100) + '%) · COGS ' + money(cost) + '/unit')
-    : dual('Uh oh — each cup costs MORE to make than you\'re charging! 😬', 'Negative unit margin: ' + money(m) + '/unit. You lose money on every sale.');
+    : dual('Uh oh, each cup costs MORE to make than you\'re charging! 😬', 'Negative unit margin: ' + money(m) + '/unit. You lose money on every sale.');
 }
 function updateRecipeUI() {
   $('recipeCheap').classList.toggle('selected', G.recipe === 'cheap');
@@ -444,7 +444,7 @@ function renderEvening() {
   pv.classList.toggle('down', h.profit < 0);
 
   $('cmoTraffic').textContent = h.walkers;
-  $('cmoConv').textContent = h.walkers ? Math.round((h.cups / h.walkers) * 100) + '%' : '—';
+  $('cmoConv').textContent = h.walkers ? Math.round((h.cups / h.walkers) * 100) + '%' : '–';
   $('cmoRepeat').textContent = h.repeat;
   $('cmoPriced').textContent = h.priced;
   $('cmoRival').textContent = h.rival;
@@ -480,7 +480,7 @@ function renderReport() {
   $('rpCups').textContent = cups;
   $('rpRepeat').textContent = repeat;
   $('rpBestDay').textContent = 'Day ' + best.day;
-  $('rpRainAvg').textContent = rainDays.length ? rainAvg + ' vs ' + sunAvg + ' ☀️' : '—';
+  $('rpRainAvg').textContent = rainDays.length ? rainAvg + ' vs ' + sunAvg + ' ☀️' : '–';
 
   $('rpBestDecision').innerHTML = bestDecision(H);
 
@@ -501,26 +501,26 @@ function bestDecision(H) {
   if (freshDays.length >= 4 && avg(freshDays) > avg(cheapDays) && totalRepeat >= 15) {
     return dual(
       'Making <b>fresh-squeezed lemonade</b>! It cost more, but ' + totalRepeat + ' times someone came BACK for more. Regulars are the best customers.',
-      '<b>Investing in product quality.</b> Fresh-squeezed days out-earned powder days on average, and drove ' + totalRepeat + ' repeat purchases — retention beat the extra COGS.');
+      '<b>Investing in product quality.</b> Fresh-squeezed days out-earned powder days on average, and drove ' + totalRepeat + ' repeat purchases, so retention beat the extra COGS.');
   }
   if (signDays.length >= 3 && noSignDays.length >= 3 && avg(signDays) > avg(noSignDays) + 100) {
     return dual(
-      'Painting the <b>big sign</b>! On sign days, way more people noticed your stand — and more noticing means more selling.',
-      '<b>Marketing spend.</b> Sign days averaged ' + money(Math.round(avg(signDays) - avg(noSignDays))) + ' more profit — awareness was your binding constraint.');
+      'Painting the <b>big sign</b>! On sign days, way more people noticed your stand, and more noticing means more selling.',
+      '<b>Marketing spend.</b> Sign days averaged ' + money(Math.round(avg(signDays) - avg(noSignDays))) + ' more profit, which means awareness was your binding constraint.');
   }
   if (best.weather === 'heat' && best.price >= 125) {
     return dual(
-      'Charging <b>' + money(best.price) + ' on the heatwave day</b>! When everyone is super thirsty, your lemonade is worth more — and Day ' + best.day + ' was your best day of the whole summer.',
+      'Charging <b>' + money(best.price) + ' on the heatwave day</b>! When everyone is super thirsty, your lemonade is worth more, and Day ' + best.day + ' was your best day of the whole summer.',
       '<b>Dynamic pricing.</b> You held ' + money(best.price) + ' into peak demand on Day ' + best.day + ' and it produced your best contribution of the season. Pricing power lives on high-demand days.');
   }
   const prices = H.map((h) => h.price);
   if (Math.max(...prices) - Math.min(...prices) >= 75) {
     return dual(
-      '<b>Trying different prices!</b> You experimented instead of guessing — that\'s how you found out what people would really pay.',
-      '<b>Price testing.</b> You explored a ' + money(Math.min(...prices)) + '–' + money(Math.max(...prices)) + ' range — which is exactly why your demand curve below has real signal in it.');
+      '<b>Trying different prices!</b> You experimented instead of guessing, and that\'s how you found out what people would really pay.',
+      '<b>Price testing.</b> You explored a ' + money(Math.min(...prices)) + '–' + money(Math.max(...prices)) + ' range, which is exactly why your demand curve below has real signal in it.');
   }
   return dual(
-    '<b>Not giving up on the rainy days!</b> Every stand has bad days — the trick is showing up again tomorrow.',
+    '<b>Not giving up on the rainy days!</b> Every stand has bad days, and the trick is showing up again tomorrow.',
     '<b>Consistency.</b> You traded through the down days without panic-pricing. Survivorship is an underrated growth strategy.');
 }
 
@@ -544,14 +544,14 @@ function drawDemandCurve(H) {
   wobblyLine(ctx, padL, padT, padL, Hh - padB);
   wobblyLine(ctx, padL, Hh - padB, W - padR, Hh - padB);
   ctx.fillStyle = '#341f44';
-  ctx.font = '700 16px Nunito, sans-serif';
+  ctx.font = '600 15px Poppins, "Poppins Fallback", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText('price of one cup →', (padL + W - padR) / 2, Hh - 14);
   ctx.save();
   ctx.translate(20, (padT + Hh - padB) / 2); ctx.rotate(-Math.PI / 2);
   ctx.fillText('cups sold →', 0, 0);
   ctx.restore();
-  ctx.font = '600 13px Nunito, sans-serif';
+  ctx.font = '400 12px Poppins, "Poppins Fallback", sans-serif';
   [50, 100, 150, 200, 250, 300].forEach((p) => ctx.fillText('$' + (p / 100).toFixed(2).replace('.00', ''), X(p), Hh - padB + 20));
 
   // best-fit line (their personal demand curve)
@@ -563,18 +563,18 @@ function drawDemandCurve(H) {
   const varied = den > 100;
   if (varied) {
     const slope = num / den, icpt = my - slope * mx;
-    ctx.strokeStyle = '#fe7c2b'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = '#256493'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
     const y1 = clamp(slope * minP + icpt, 0, maxQ), y2 = clamp(slope * maxP + icpt, 0, maxQ);
     wobblyLine(ctx, X(minP), Y(y1), X(maxP), Y(y2));
     ctx.setLineDash([]);
     const elast = my > 0 ? (slope * mx / my) : 0;
     $('curveCaption').innerHTML = dual(
-      'Every dot is one day of YOUR summer: how much a cup cost, and how many cups sold. See how the dots slide down as the price goes up? <b>Cheaper lemonade = more buyers. Pricier lemonade = fewer buyers.</b> Grown-ups call that picture a <b>demand curve</b> — and you just drew one with real lemonade! (Blue dots are rainy days — low no matter the price!)',
-      'A real demand curve fit to your 14 days (colored by weather: gold sun, blue rain, red heat — that vertical scatter is seasonality noise). Estimated slope ' + slope.toFixed(2) + ' cups/¢; point elasticity at your mean price ≈ <b>' + elast.toFixed(2) + '</b>. ' + (Math.abs(elast) > 1 ? 'Demand was elastic: price cuts grew revenue.' : 'Demand was relatively inelastic around your price point: you had room to charge more.'));
+      'Every dot is one day of YOUR summer: how much a cup cost, and how many cups sold. See how the dots slide down as the price goes up? <b>Cheaper lemonade = more buyers. Pricier lemonade = fewer buyers.</b> Grown-ups call that picture a <b>demand curve</b>, and you just drew one with real lemonade! (Blue dots are rainy days, low no matter the price!)',
+      'A real demand curve fit to your 14 days (colored by weather: gold sun, blue rain, red heat; that vertical scatter is seasonality noise). Estimated slope ' + slope.toFixed(2) + ' cups/¢; point elasticity at your mean price ≈ <b>' + elast.toFixed(2) + '</b>. ' + (Math.abs(elast) > 1 ? 'Demand was elastic: price cuts grew revenue.' : 'Demand was relatively inelastic around your price point: you had room to charge more.'));
   } else {
     $('curveCaption').innerHTML = dual(
-      'Every dot is one day: your price, and how many cups sold. You kept the price the same almost every day, so the dots stack up in a line! Next summer, try lots of different prices — you\'ll draw a cool downhill picture called a <b>demand curve</b>.',
-      'Insufficient price variance to estimate a slope — you never really A/B tested price. Next run, spread your price points; without variation there\'s no curve to learn from.');
+      'Every dot is one day: your price, and how many cups sold. You kept the price the same almost every day, so the dots stack up in a line! Next summer, try lots of different prices and you\'ll draw a cool downhill picture called a <b>demand curve</b>.',
+      'Insufficient price variance to estimate a slope because you never really A/B tested price. Next run, spread your price points; without variation there\'s no curve to learn from.');
   }
 
   // dots (lemon-ish)
@@ -607,7 +607,7 @@ function startMidday() {
   $('dDayNum').textContent = 'Day ' + G.day;
   $('hudCups').textContent = '0';
   $('hudMoney').textContent = '$0.00';
-  setTicker(dual('Ding ding! The stand is open!', 'Doors open — watching the funnel…'));
+  setTicker(dual('Ding ding! The stand is open!', 'Doors open, watching the funnel…'));
   show('midday');
   const h = G.history[G.history.length - 1]; // already applied
   anim = {
@@ -648,7 +648,7 @@ function tick(now) {
 
   if (anim.t >= DAY_LEN + 2 && anim.walkers.length === 0 && !anim.done) {
     anim.done = true;
-    setTicker(dual('The sun is setting… time to count the money!', 'End of trading — closing the till.'));
+    setTicker(dual('The sun is setting… time to count the money!', 'End of trading, closing the till.'));
     setTimeout(() => { if (anim) { stopAnim(); sfx.night(); renderEvening(); } }, 900 / (anim ? anim.speed : 1));
   }
   if (anim) anim.raf = requestAnimationFrame(tick);
@@ -780,7 +780,7 @@ function draw() {
   if (plan.soccer) {
     ctx.font = '26px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('⚽', 400, 232);
-    ctx.fillStyle = '#341f44'; ctx.font = '700 15px Caveat, cursive';
+    ctx.fillStyle = '#341f44'; ctx.font = '600 12px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText('BIG GAME TODAY →', 400, 252);
   }
 
@@ -791,7 +791,7 @@ function draw() {
   anim.walkers.filter((x) => x.y < 300).sort((a, b) => a.y - b.y).forEach((x) => drawPerson(ctx, x, t));
 
   // your stand (near side)
-  drawStand(ctx, STAND_X, FRONT_Y - 6, '#ffc545', '#fe7c2b', 'LEMONADE', money(plan.price), 1.15);
+  drawStand(ctx, STAND_X, FRONT_Y - 6, '#ffc545', '#256493', 'LEMONADE', money(plan.price), 1.15);
   if (plan.sign) {
     ctx.save();
     ctx.translate(STAND_X - 118, FRONT_Y - 40);
@@ -799,7 +799,7 @@ function draw() {
     ctx.fillStyle = '#fffdf4'; ctx.strokeStyle = '#341f44'; ctx.lineWidth = 3;
     ctx.beginPath(); rrect(ctx, -34, -46, 68, 52, 8); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, 34); ctx.stroke();
-    ctx.fillStyle = '#e5340b'; ctx.font = '700 17px Caveat, cursive'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#e5340b'; ctx.font = '600 14px Poppins, "Poppins Fallback", sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('ICE COLD', 0, -26);
     ctx.fillText('LEMONADE!', 0, -8);
     ctx.restore();
@@ -828,7 +828,7 @@ function draw() {
   }
 
   // floating money
-  ctx.font = '900 20px Nunito, sans-serif'; ctx.textAlign = 'center';
+  ctx.font = '700 19px Poppins, "Poppins Fallback", sans-serif'; ctx.textAlign = 'center';
   anim.floats.forEach((f) => {
     ctx.fillStyle = 'rgba(62,142,78,' + clamp(f.life, 0, 1) + ')';
     ctx.fillText(f.txt, f.x, f.y);
@@ -883,11 +883,11 @@ function drawStand(ctx, x, groundY, topColor, stripeColor, label, priceTxt, scal
   ctx.fillText('🍋', -28, -60);
   ctx.fillText('🥤', 26, -60);
   // label + price tag
-  ctx.fillStyle = '#341f44'; ctx.font = '700 16px Caveat, cursive';
+  ctx.fillStyle = '#341f44'; ctx.font = '600 13px Poppins, "Poppins Fallback", sans-serif';
   ctx.fillText(label, 0, -93);
   ctx.fillStyle = '#fffdf4';
   ctx.beginPath(); rrect(ctx, -26, -80, 52, 20, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#e5340b'; ctx.font = '800 14px Nunito, sans-serif';
+  ctx.fillStyle = '#e5340b'; ctx.font = '600 13px Poppins, "Poppins Fallback", sans-serif';
   ctx.fillText(priceTxt, 0, -65);
   ctx.restore();
 }
@@ -933,7 +933,7 @@ function drawPerson(ctx, p, t) {
 }
 function drawBubble(ctx, x, y, text) {
   ctx.save();
-  ctx.font = '700 15px Nunito, sans-serif';
+  ctx.font = '600 14px Poppins, "Poppins Fallback", sans-serif';
   const wTxt = ctx.measureText(text).width;
   const bw = wTxt + 26, bh = 32;
   let bx = clamp(x - bw / 2, 8, 800 - bw - 8);
@@ -991,7 +991,7 @@ function init() {
     $('btnContinue').classList.remove('hidden');
     $('btnResetTitle').classList.remove('hidden');
     $('btnNewGame').textContent = '🍋 Start a new summer instead';
-    $('btnContinue').textContent = '▶️ Keep playing — Day ' + Math.min(G.day, DAYS);
+    $('btnContinue').textContent = '▶️ Keep playing: Day ' + Math.min(G.day, DAYS);
   }
 
   // top bar

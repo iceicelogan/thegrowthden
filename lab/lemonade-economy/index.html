@@ -10,23 +10,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TR4S2MZM');</script>
 <!-- End Google Tag Manager -->
-<title>Lemonade Economy — run a lemonade stand for one summer</title>
+<title>Lemonade Economy: run a lemonade stand for one summer</title>
 <link rel="canonical" href="https://thegrowthden.com/lab/lemonade-economy/" />
 <meta property="og:url" content="https://thegrowthden.com/lab/lemonade-economy/" />
-<meta property="og:title" content="Lemonade Economy — run a lemonade stand for one summer" />
-<meta property="og:description" content="Run a lemonade stand for 14 summer days in a little simulated town. Set your price, pick your recipe, paint a sign — and secretly learn real economics." />
+<meta property="og:title" content="Lemonade Economy: run a lemonade stand for one summer" />
+<meta property="og:description" content="Run a lemonade stand for 14 summer days in a little simulated town. Set your price, pick your recipe, paint a sign, and secretly learn real economics." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://thegrowthden.com/uploads/og-default.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://thegrowthden.com/uploads/og-default.png" />
-<meta name="description" content="Run a lemonade stand for 14 summer days in a little simulated town. Set your price, pick your recipe, paint a sign — and secretly learn real economics.">
+<meta name="description" content="Run a lemonade stand for 14 summer days in a little simulated town. Set your price, pick your recipe, paint a sign, and secretly learn real economics.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/lab.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="mode-kid">
@@ -35,18 +33,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
 
-<header id="topbar">
-  <a class="logo" href="/" aria-label="The Growth Den home">
-    <img src="../../uploads/Growth_Den__Logo_Horizontal_Primary.svg" alt="The Growth Den">
-    <span class="lab-tag">Lab</span>
-  </a>
-  <div class="top-actions">
-    <div id="modeToggle" class="mode-toggle" role="group" aria-label="Explanation mode">
-      <button id="modeKidBtn" class="mode-btn active" type="button">🧒 I'm 8</button>
-      <button id="modeCmoBtn" class="mode-btn" type="button">💼 I'm a CMO</button>
-    </div>
-    <button id="muteBtn" class="icon-btn" type="button" aria-label="Sound on or off">🔊</button>
-  </div>
+<header class="labbar labbar--stack">
+  <a class="labbar__logo" href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150"></a>
+  <div class="labbar__mid"><div id="modeToggle" class="labseg" role="group" aria-label="Explanation mode"><button id="modeKidBtn" class="mode-btn active" type="button">I'm 8</button><button id="modeCmoBtn" class="mode-btn" type="button">I'm a CMO</button></div><button id="muteBtn" class="labbar__icon" type="button" aria-label="Sound on or off">🔊</button></div>
+  <a class="labbar__back" href="/labs/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg><span><i>Back to the </i>Lab</span></a>
 </header>
 
 <main id="game">
@@ -60,7 +50,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1 class="game-title">Lemonade Economy</h1>
       <p class="subtitle">
         <span class="kid">Run your very own lemonade stand for 14 summer days. Pick your price, make yummy lemonade, and see how much money you can make!</span>
-        <span class="cmo">A 14-day demand simulation with ~120 autonomous customer agents — price elasticity, COGS, marketing reach and competitive response, disguised as a lemonade stand.</span>
+        <span class="cmo">A 14-day demand simulation with ~120 autonomous customer agents: price elasticity, COGS, marketing reach and competitive response, disguised as a lemonade stand.</span>
       </p>
       <button id="btnContinue" class="btn-big btn-go hidden" type="button">▶️ Keep playing my summer</button>
       <button id="btnNewGame" class="btn-big btn-go" type="button">🍋 Start my summer!</button>
@@ -83,7 +73,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="news-text">
           <b class="kid">Weather guess:</b><b class="cmo">Forecast (imperfect):</b>
           <span id="newsWeatherText">Sunny</span>
-          <span class="cmo cmo-note" id="cmoWeatherNote">Weather is your seasonality — demand moves with it.</span>
+          <span class="cmo cmo-note" id="cmoWeatherNote">Weather is your seasonality, and demand moves with it.</span>
         </div>
       </div>
       <div class="news-row" id="newsEventRow">
@@ -121,7 +111,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button class="sign-card" id="signToggle" type="button">
         <span class="sign-emoji">🪧</span>
         <span class="sign-text">
-          <b><span class="kid">Hand-drawn sign — $2 today</span><span class="cmo">Sign — $2/day (awareness radius +)</span></b>
+          <b><span class="kid">Hand-drawn sign: $2 today</span><span class="cmo">Sign: $2/day (awareness radius +)</span></b>
           <span class="sign-sub"><span class="kid">More people will notice your stand!</span><span class="cmo">Boosts reach; converts strangers into aware prospects.</span></span>
         </span>
         <span class="sign-check" id="signCheck">＋</span>
@@ -196,8 +186,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="report-grid">
         <div class="report-stat">🥤 <b id="rpCups">0</b><span><span class="kid">cups all summer</span><span class="cmo">total units</span></span></div>
         <div class="report-stat">🔁 <b id="rpRepeat">0</b><span><span class="kid">friends who came back</span><span class="cmo">repeat customers</span></span></div>
-        <div class="report-stat">📅 <b id="rpBestDay">—</b><span><span class="kid">your best day</span><span class="cmo">peak revenue day</span></span></div>
-        <div class="report-stat">🌧 <b id="rpRainAvg">—</b><span><span class="kid">cups on rainy days</span><span class="cmo">avg units, rain days</span></span></div>
+        <div class="report-stat">📅 <b id="rpBestDay">–</b><span><span class="kid">your best day</span><span class="cmo">peak revenue day</span></span></div>
+        <div class="report-stat">🌧 <b id="rpRainAvg">–</b><span><span class="kid">cups on rainy days</span><span class="cmo">avg units, rain days</span></span></div>
       </div>
 
       <div class="report-best">
@@ -216,6 +206,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
 </main>
+
+<footer class="labfoot" role="contentinfo">
+  <p>A pretend lemonade stand that teaches real pricing, supply and demand. Your game is saved only in this browser.</p>
+  <p>Built by Logan Ice at The Growth Den.</p>
+  <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
+</footer>
 
 <script src="app.js"></script>
 </body>

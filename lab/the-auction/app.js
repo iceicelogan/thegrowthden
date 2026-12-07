@@ -14,10 +14,10 @@ const rand = Math.random;
 const dual = (kid, cmo) => '<span class="kid">' + kid + '</span><span class="cmo">' + cmo + '</span>';
 
 const C = {
-  accent: '#fe7c2b', gold: '#ffc545', cream: '#fcf3d6', white: '#fefefe',
-  deep: '#1a1025', purple: '#341f44', blue: '#256493', red: '#e5340b',
-  rival: '#7d74a0', rivalDim: '#5a527a', good: '#8fd694', sky: '#7fc8f0',
-  muted: 'rgba(252,243,214,.6)',
+  accent: '#256493', gold: '#ffc545', cream: '#341f44', white: '#ffffff',
+  deep: '#341f44', purple: '#341f44', blue: '#256493', red: '#e5340b',
+  rival: '#a59bbd', rivalDim: '#c9c1d9', good: '#2e9a55', sky: '#5fb0de',
+  muted: 'rgba(52,31,68,.62)', panel: 'rgba(255,255,255,.94)', goldInk: '#9a6a00',
 };
 
 /* ---------------- mode toggle ---------------- */
@@ -47,7 +47,7 @@ function ball(ctx, x, y, r, fill, glow) {
 }
 function label(ctx, text, x, y, size, color, weight) {
   ctx.fillStyle = color || C.cream;
-  ctx.font = (weight || 600) + ' ' + size + 'px Poppins, sans-serif';
+  ctx.font = (weight || 600) + ' ' + size + 'px Poppins, "Poppins Fallback", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(text, x, y);
 }
@@ -61,10 +61,10 @@ function magnet(ctx, x, y, s, angle, strength) {
   ctx.beginPath(); ctx.arc(0, 0, 16, Math.PI, 0); ctx.stroke();
   ctx.strokeStyle = C.red;
   ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-16, 16); ctx.moveTo(16, 0); ctx.lineTo(16, 16); ctx.stroke();
-  ctx.strokeStyle = '#e9e9f2';
+  ctx.strokeStyle = '#b9b1cc';
   ctx.beginPath(); ctx.moveTo(-16, 16); ctx.lineTo(-16, 26); ctx.moveTo(16, 16); ctx.lineTo(16, 26); ctx.stroke();
   if (strength > 0.02) {
-    ctx.strokeStyle = 'rgba(254,124,43,' + (0.25 + strength * 0.5) + ')';
+    ctx.strokeStyle = 'rgba(37,100,147,' + (0.25 + strength * 0.5) + ')';
     ctx.lineWidth = 2;
     for (let i = 0; i < 3; i++) {
       ctx.beginPath();
@@ -83,7 +83,7 @@ function person(ctx, x, y, s, tint, bored) {
   ctx.beginPath();                                                   // body
   ctx.moveTo(-7, 12); ctx.quadraticCurveTo(-8, -4, 0, -2);
   ctx.quadraticCurveTo(8, -4, 7, 12); ctx.closePath(); ctx.fill();
-  if (bored) label(ctx, 'z z', 12, -16, 10, 'rgba(252,243,214,.55)', 600);
+  if (bored) label(ctx, 'z z', 12, -16, 10, 'rgba(52,31,68,.55)', 600);
   ctx.restore();
 }
 
@@ -157,7 +157,7 @@ function pokeBodies(sc, bodies, x, y, power) {
   });
 }
 function noMatterNote(sc) {
-  label(sc.ctx, 'physics module could not load — the words above still tell the whole story', sc.w / 2, sc.h / 2, 13, C.muted, 400);
+  label(sc.ctx, 'physics module could not load. The words above still tell the whole story', sc.w / 2, sc.h / 2, 13, C.muted, 400);
 }
 
 /* ============================================================
@@ -213,21 +213,21 @@ function seesawScene(sc) {
 
     // fulcrum
     ctx.fillStyle = C.deep;
-    ctx.strokeStyle = 'rgba(252,243,214,.35)'; ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(52,31,68,.35)'; ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(pivot.x, pivot.y);
     ctx.lineTo(pivot.x - 34, h * 0.92);
     ctx.lineTo(pivot.x + 34, h * 0.92);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = 'rgba(252,243,214,.12)';
+    ctx.fillStyle = 'rgba(52,31,68,.12)';
     ctx.fillRect(0, h * 0.92, w, h * 0.08);
 
     // plank
     ctx.save();
     ctx.translate(plank.position.x, plank.position.y);
     ctx.rotate(plank.angle);
-    ctx.fillStyle = '#4a3a5e';
-    ctx.strokeStyle = 'rgba(252,243,214,.4)'; ctx.lineWidth = 2;
+    ctx.fillStyle = '#5a4a70';
+    ctx.strokeStyle = 'rgba(52,31,68,.4)'; ctx.lineWidth = 2;
     const pw = this.pw;
     ctx.beginPath(); ctx.roundRect(-pw / 2, -7, pw, 14, 7); ctx.fill(); ctx.stroke();
     ctx.fillRect(-pw / 2 + 1, -27, 10, 20); ctx.fillRect(pw / 2 - 11, -27, 10, 20);
@@ -237,7 +237,7 @@ function seesawScene(sc) {
     // balls
     ball(ctx, big.position.x, big.position.y, 42, C.rivalDim, 0);
     label(ctx, 'BIG BID', big.position.x, big.position.y - 4, 13, C.cream, 700);
-    label(ctx, '$9', big.position.x, big.position.y + 14, 15, C.gold, 700);
+    label(ctx, '$9', big.position.x, big.position.y + 14, 15, C.goldInk, 700);
     ball(ctx, you.position.x, you.position.y, 20, C.accent, 18);
     label(ctx, 'YOU · $3', you.position.x, you.position.y - 30, 12, C.accent, 700);
 
@@ -261,7 +261,7 @@ function seesawScene(sc) {
       const winner = side === 1 ? you : big;
       const wx = winner.position.x, wy = winner.position.y - (winner === big ? 66 : 46);
       label(ctx, '👑', wx, wy, 24, C.gold, 700);
-      label(ctx, 'WINS THE SEAT', wx, wy - 26, 11, C.gold, 700);
+      label(ctx, 'WINS THE SEAT', wx, wy - 26, 11, C.goldInk, 700);
     }
 
     if (p < 0.36) this.setCap('a',
@@ -269,10 +269,10 @@ function seesawScene(sc) {
       'Bid alone: the incumbent weight on the scale.');
     else if (p < 0.62) this.setCap('b',
       '…but your side gets the magnet chip: “people will actually <b>like</b> this ad.”',
-      'Add estimated action rate — predicted response is weight you don’t pay for.');
+      'Add estimated action rate: predicted response is weight you don’t pay for.');
     else this.setCap('c',
-      'The wind chip hops on too — and now <b>your</b> side wins the seat!',
-      'Add quality. Highest <b>total value</b> takes the impression — not highest bid.');
+      'The wind chip hops on too, and now <b>your</b> side wins the seat!',
+      'Add quality. Highest <b>total value</b> takes the impression, not highest bid.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [big, you, chipM, chipW].filter(Boolean), x, y, pow); };
 }
@@ -317,15 +317,15 @@ function forcesScene(sc) {
     M.Engine.update(this.engine, Math.min(dt, 0.033) * 1000);
 
     // floor + win line
-    ctx.fillStyle = 'rgba(252,243,214,.12)';
+    ctx.fillStyle = 'rgba(52,31,68,.12)';
     ctx.fillRect(0, floorY - 10, w, h);
     ctx.strokeStyle = C.gold; ctx.setLineDash([10, 8]); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(20, winY); ctx.lineTo(w - 20, winY); ctx.stroke(); ctx.setLineDash([]);
-    label(ctx, 'WIN LINE', w - 62, winY - 10, 11, C.gold, 700);
+    label(ctx, 'WIN LINE', w - 62, winY - 10, 11, C.goldInk, 700);
 
     // wind particles (phase C)
     if (pc > 0.02) {
-      ctx.strokeStyle = windGood > 0 ? 'rgba(143,214,148,.5)' : 'rgba(229,52,11,.45)';
+      ctx.strokeStyle = windGood > 0 ? 'rgba(46,154,85,.55)' : 'rgba(229,52,11,.45)';
       ctx.lineWidth = 2;
       gusts.forEach((g) => {
         g.x += g.v * dt; g.y -= windGood * 46 * dt * pc;
@@ -345,7 +345,7 @@ function forcesScene(sc) {
       if (w >= 640) label(ctx, dualText('sky-magnet: “will people click?”', 'estimated action rate'), w / 2 + 150, 44, 11, C.accent, 600);
       else label(ctx, dualText('sky-magnet: “will people click?”', 'estimated action rate'), w / 2, 92, 10.5, C.accent, 600);
       // field line to ball
-      ctx.strokeStyle = 'rgba(254,124,43,' + (0.15 + pb * 0.3) + ')';
+      ctx.strokeStyle = 'rgba(37,100,147,' + (0.15 + pb * 0.3) + ')';
       ctx.setLineDash([3, 7]); ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(w / 2, 60); ctx.lineTo(you.position.x, you.position.y - 26); ctx.stroke();
       ctx.setLineDash([]);
@@ -364,26 +364,26 @@ function forcesScene(sc) {
     // total-value meter
     const meterH = floorY - winY - 20;
     const val = clamp((floorY - 24 - you.position.y) / meterH, 0, 1.05);
-    ctx.fillStyle = 'rgba(252,243,214,.12)';
+    ctx.fillStyle = 'rgba(52,31,68,.12)';
     ctx.beginPath(); ctx.roundRect(w - 30, winY, 10, meterH, 5); ctx.fill();
     ctx.fillStyle = val >= 0.99 ? C.gold : C.accent;
     ctx.beginPath(); ctx.roundRect(w - 30, winY + meterH * (1 - clamp(val, 0, 1)), 10, meterH * clamp(val, 0, 1), 5); ctx.fill();
     label(ctx, 'total', w - 25, winY + meterH + 16, 9.5, C.muted, 500);
     label(ctx, 'value', w - 25, winY + meterH + 27, 9.5, C.muted, 500);
-    if (val >= 0.99) label(ctx, '✨ WINNING ✨', w / 2, winY - 26, 14, C.gold, 700);
+    if (val >= 0.99) label(ctx, '✨ WINNING ✨', w / 2, winY - 26, 14, C.goldInk, 700);
 
     if (p < 0.33) this.setCap('a',
-      'Your <b>bid</b> = how heavy your ball is. Money buys weight — and that is <i>all</i> it buys.',
+      'Your <b>bid</b> = how heavy your ball is. Money buys weight, and that is <i>all</i> it buys.',
       '<b>Bid</b>: the purchased term. Necessary, nowhere near sufficient.');
     else if (p < 0.66) this.setCap('b',
-      'The sky-magnet switches on: Meta’s guess that people will <b>click</b>. Strong ad, strong pull — free.',
+      'The sky-magnet switches on: Meta’s guess that people will <b>click</b>. Strong ad, strong pull, and it’s free.',
       '<b>Estimated action rate</b>: per-person probability of your optimization event. It <i>multiplies</i> your bid.');
     else if (windGood > 0) this.setCap('c1',
       'Nice, honest ad → the wind lifts you over the win line!',
-      'Positive <b>quality</b> adds value — over the line with zero extra spend.');
+      'Positive <b>quality</b> adds value and gets you over the line with zero extra spend.');
     else this.setCap('c2',
       'Tricky, annoying ad → the wind shoves you back down.',
-      'Low-quality attributes (bait, sensationalism) subtract — quality can go <i>negative</i>.');
+      'Low-quality attributes (bait, sensationalism) subtract, and quality can go <i>negative</i>.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [you], x, y, pow); };
 }
@@ -417,7 +417,7 @@ function discountScene(sc) {
     const platY = floorY - need;
     const pay = lerp(12.4, 3.9, p);
 
-    ctx.fillStyle = 'rgba(252,243,214,.12)';
+    ctx.fillStyle = 'rgba(52,31,68,.12)';
     ctx.fillRect(0, floorY, w, h - floorY);
 
     // runner-up tower
@@ -425,15 +425,15 @@ function discountScene(sc) {
     ctx.beginPath(); ctx.roundRect(rivX - rivW / 2, floorY - rivH, rivW, rivH, [10, 10, 0, 0]); ctx.fill();
     ball(ctx, rivX, floorY - rivH - 18, 16, C.rival, 0);
     label(ctx, dualText('2nd place', 'runner-up'), rivX, floorY - rivH - 46, 11.5, C.muted, 600);
-    label(ctx, dualText('their score', 'their total value'), rivX, floorY - rivH / 2, 11, 'rgba(252,243,214,.75)', 500);
+    label(ctx, dualText('their score', 'their total value'), rivX, floorY - rivH / 2, 11, 'rgba(52,31,68,.75)', 500);
 
     // beat-this line
     ctx.strokeStyle = C.gold; ctx.setLineDash([8, 7]); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(24, floorY - need); ctx.lineTo(w - 24, floorY - need); ctx.stroke(); ctx.setLineDash([]);
-    label(ctx, dualText('beat this line — that’s ALL', 'clearing threshold'), w / 2, floorY - need - 10, 11.5, C.gold, 700);
+    label(ctx, dualText('beat this line, that’s ALL', 'clearing threshold'), w / 2, floorY - need - 10, 11.5, C.goldInk, 700);
 
     // your stack: creative lift (bottom, accent) + cash (top, gold)
-    ctx.fillStyle = 'rgba(254,124,43,.85)';
+    ctx.fillStyle = 'rgba(37,100,147,.85)';
     ctx.beginPath(); ctx.roundRect(colX - colW / 2, floorY - liftH, colW, liftH, [0, 0, 0, 0]); ctx.fill();
     ctx.fillStyle = 'rgba(255,197,69,.9)';
     ctx.beginPath(); ctx.roundRect(colX - colW / 2, platY, colW, cashH, [10, 10, 0, 0]); ctx.fill();
@@ -458,6 +458,7 @@ function discountScene(sc) {
     const tagX = colX + colW / 2 + 14, tagY = platY + Math.max(cashH / 2, 20);
     ctx.fillStyle = C.white;
     ctx.beginPath(); ctx.roundRect(tagX, tagY - 20, 108, 40, 9); ctx.fill();
+    ctx.strokeStyle = 'rgba(52,31,68,.28)'; ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = C.deep;
     label(ctx, dualText('you pay', 'eff. CPM'), tagX + 54, tagY - 5, 10, '#6b5f78', 600);
     label(ctx, '$' + pay.toFixed(2), tagX + 54, tagY + 13, 17, C.red, 800);
@@ -466,7 +467,7 @@ function discountScene(sc) {
       'To win, you only need to reach <b>just above</b> the gray tower. Money promised above that? Never charged.',
       'Second-price on total value: clear the runner-up by ε. Surplus bid is never billed.');
     else this.setCap('b',
-      'Watch: as your ad gets better, the free lift grows — and the money part <b>shrinks</b>. Same win, smaller allowance.',
+      'Watch: as your ad gets better, the free lift grows, and the money part <b>shrinks</b>. Same win, smaller allowance.',
       'Better creative → higher action rate → cash displaced from the clearing price. Identical impression, lower CPM.');
   };
   sc.poke = function (x, y, pow) { if (M) pokeBodies(this, [you], x, y, pow); };
@@ -498,7 +499,7 @@ function learningScene(sc) {
 
     // mount + magnet
     const mx = w / 2, my = 34;
-    ctx.strokeStyle = 'rgba(252,243,214,.35)'; ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(52,31,68,.35)'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(mx, 0); ctx.lineTo(mx, my - 8); ctx.stroke();
     magnet(ctx, mx, my, 1.35, Math.PI + aim, steady);
 
@@ -506,8 +507,8 @@ function learningScene(sc) {
     const beamLen = h * 0.85;
     const bx = mx + Math.sin(aim) * beamLen, by = my + Math.cos(aim) * beamLen;
     const grad = ctx.createLinearGradient(mx, my, bx, by);
-    grad.addColorStop(0, 'rgba(254,124,43,.5)');
-    grad.addColorStop(1, 'rgba(254,124,43,0)');
+    grad.addColorStop(0, 'rgba(37,100,147,.5)');
+    grad.addColorStop(1, 'rgba(37,100,147,0)');
     ctx.strokeStyle = grad; ctx.lineWidth = lerp(26, 12, steady);
     ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(mx, my + 20); ctx.lineTo(bx, by); ctx.stroke();
@@ -528,14 +529,14 @@ function learningScene(sc) {
     sparks.forEach((s) => label(ctx, '⚡', s.x, s.y, 15, C.gold, 700));
 
     // events counter
-    ctx.fillStyle = 'rgba(26,16,37,.8)';
+    ctx.fillStyle = C.panel;
     ctx.beginPath(); ctx.roundRect(14, 14, 190, 54, 12); ctx.fill();
-    ctx.strokeStyle = events >= 50 ? C.gold : 'rgba(252,243,214,.25)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = events >= 50 ? C.gold : 'rgba(52,31,68,.25)'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(14, 14, 190, 54, 12); ctx.stroke();
     ctx.textAlign = 'left';
-    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, sans-serif';
+    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(dualText('successes the magnet learned from', 'optimization events'), 26, 33);
-    ctx.fillStyle = events >= 50 ? C.gold : C.cream; ctx.font = '700 20px Poppins, sans-serif';
+    ctx.fillStyle = events >= 50 ? C.goldInk : C.cream; ctx.font = '700 20px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(events + ' / 50' + (events >= 50 ? '  ✓ locked on' : ''), 26, 57);
 
     // edit stamp
@@ -551,7 +552,7 @@ function learningScene(sc) {
     }
 
     if (edited) this.setCap('c',
-      'You changed the ad — so the magnet thinks it’s brand new. Wobble city, all over again.',
+      'You changed the ad, so the magnet thinks it’s brand new. Wobble city, all over again.',
       'Significant edits (creative, targeting, optimization event, big budget moves) <b>reset learning</b>.');
     else if (events >= 50) this.setCap('b',
       'About 50 successes later: <b>locked on</b>. The magnet barely misses now.',
@@ -599,7 +600,7 @@ function pacingScene(sc) {
 
     // tank + valve
     const tx = 34, ty = 60, tw = 54, th = h * 0.34;
-    ctx.strokeStyle = 'rgba(252,243,214,.5)'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(52,31,68,.5)'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.roundRect(tx, ty, tw, th, 10); ctx.stroke();
     ctx.fillStyle = 'rgba(37,100,147,.8)';
     const wl = th * budget;
@@ -608,7 +609,7 @@ function pacingScene(sc) {
     // valve
     const vx = tx + tw / 2, vy = ty + th + 12;
     const open = mode === 'burst' ? (tDay < 0.22 ? 1 : 0) : 0.28;
-    ctx.fillStyle = open > 0 ? C.accent : '#5a527a';
+    ctx.fillStyle = open > 0 ? C.accent : '#a59bbd';
     ctx.beginPath(); ctx.roundRect(vx - 10, vy - 10, 20, 20, 5); ctx.fill();
     label(ctx, open > 0.6 ? dualText('WIDE OPEN', 'unconstrained') : open > 0 ? dualText('drip… drip…', 'paced delivery') : dualText('empty!', 'budget exhausted'), vx + 76, vy + 4, 11, open > 0 ? C.accent : C.red, 700);
 
@@ -659,7 +660,7 @@ function pacingScene(sc) {
         });
       }
       const x = d.body ? d.body.position.x : d.x, y = d.body ? d.body.position.y : (d.y += 120 * dt);
-      ctx.fillStyle = 'rgba(127,200,240,.95)';
+      ctx.fillStyle = 'rgba(95,176,222,.95)';
       ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.29); ctx.fill();
       if (y > floorY - 12) {
         const hit = buckets.find((b) => Math.abs(b.x - x) < 24);
@@ -671,22 +672,22 @@ function pacingScene(sc) {
       if (d.body && M) M.World.remove(this.engine.world, d.body);
       drops.splice(drops.indexOf(d), 1);
     });
-    ctx.fillStyle = 'rgba(252,243,214,.12)'; ctx.fillRect(0, floorY, w, h - floorY);
+    ctx.fillStyle = 'rgba(52,31,68,.12)'; ctx.fillRect(0, floorY, w, h - floorY);
 
     // scoreboard
-    ctx.fillStyle = 'rgba(26,16,37,.8)';
+    ctx.fillStyle = C.panel;
     ctx.beginPath(); ctx.roundRect(w - 196, 14, 182, 56, 12); ctx.fill();
     ctx.textAlign = 'left';
-    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, sans-serif';
+    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(mode === 'burst' ? dualText('“spend it NOW” day', 'accelerated delivery') : dualText('“slow valve” day', 'discount pacing'), w - 184, 33);
-    ctx.fillStyle = C.cream; ctx.font = '700 16px Poppins, sans-serif';
-    ctx.fillText(caught + dualText(' seats · avg $', ' results · avg $') + (caught ? (spent / caught).toFixed(2) : '—'), w - 184, 57);
+    ctx.fillStyle = C.cream; ctx.font = '700 16px Poppins, "Poppins Fallback", sans-serif';
+    ctx.fillText(caught + dualText(' seats · avg $', ' results · avg $') + (caught ? (spent / caught).toFixed(2) : '–'), w - 184, 57);
 
     if (mode === 'burst') this.setCap('a',
       'Whole jug at breakfast… empty by lunch, while the <b>bargain seats</b> float past untouched.',
       'Front-loaded spend buys expensive early auctions, then goes dark for the cheap late inventory.');
     else this.setCap('b',
-      'The valve drips all day — and catches the cheap dinner seats too. Same money, more wins.',
+      'The valve drips all day and and catches the cheap dinner seats too. Same money, more wins.',
       'Discount pacing: deliberately skip winnable-but-pricey auctions to buy comparable results cheaper across the schedule.');
   };
   sc.poke = function (x, y, pow) {
@@ -736,29 +737,29 @@ function fatigueScene(sc) {
       const inY = (cy - py0) / d * pull * (near ? 1 : 0.15);
       const px = px0 + inX, py = py0 + inY;
       const boredom = clamp((f.seen - 1) / 4, 0, 1);
-      const tint = fresh ? C.rival : blend(C.rival, '#3c3552', boredom);
+      const tint = fresh ? C.rival : blend(C.rival, '#ddd6e8', boredom);
       person(ctx, px, py, 1.25, tint, boredom > 0.7);
       if (f.kick > 0.3 && pull > 12) {
-        ctx.strokeStyle = 'rgba(254,124,43,' + f.kick * 0.5 + ')';
+        ctx.strokeStyle = 'rgba(37,100,147,' + f.kick * 0.5 + ')';
         ctx.lineWidth = 2; ctx.setLineDash([2, 5]);
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx, cy); ctx.stroke(); ctx.setLineDash([]);
       }
-      if (near && f.seen <= 1) label(ctx, dualText('ooh!', '+view'), px, py - 26, 11, C.gold, 700);
+      if (near && f.seen <= 1) label(ctx, dualText('ooh!', '+view'), px, py - 26, 11, C.goldInk, 700);
       totalSeen += f.seen;
     });
     const freq = totalSeen / folks.length;
 
     // frequency HUD
-    ctx.fillStyle = 'rgba(26,16,37,.8)';
+    ctx.fillStyle = C.panel;
     ctx.beginPath(); ctx.roundRect(14, 14, 176, 56, 12); ctx.fill();
     ctx.textAlign = 'left';
-    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, sans-serif';
+    ctx.fillStyle = C.muted; ctx.font = '500 10.5px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(dualText('times each person has seen it', 'frequency'), 26, 33);
-    ctx.fillStyle = freq > 3.5 ? C.red : C.cream; ctx.font = '700 20px Poppins, sans-serif';
+    ctx.fillStyle = freq > 3.5 ? C.red : C.cream; ctx.font = '700 20px Poppins, "Poppins Fallback", sans-serif';
     ctx.fillText(freq.toFixed(1) + '×', 26, 57);
 
     if (fresh) this.setCap('d',
-      'Fresh ad! Everyone’s curious again — full-strength tugs, like day one.',
+      'Fresh ad! Everyone’s curious again, so it’s full-strength tugs, like day one.',
       'New creative resets the per-user prediction. Reach re-opens at prior cost.');
     else if (freq < 1.4) this.setCap('a',
       'First lap past your ad: <i>“ooh!”</i> The magnet gives every person a big tug.',
@@ -767,7 +768,7 @@ function fatigueScene(sc) {
       'Third time past… smaller tug. They’ve <i>seen</i> it already.',
       'Frequency climbing: per-user estimated action rates decay; your total value erodes.');
     else this.setCap('c',
-      'Five times?! Barely a twitch — and winning them now costs extra. Time for a NEW ad.',
+      'Five times?! Barely a twitch, and winning them now costs extra. Time for a NEW ad.',
       'Saturated audience: same people, rising CPM. Creative refresh is scheduled maintenance.');
   };
   sc.poke = function (x, y) {
@@ -865,8 +866,8 @@ function sandboxScene(sc) {
       toastMsg = dualText('🎉 You won the seat! You pay $' + needed.toFixed(2) + ' (you promised $' + Y.bid.toFixed(2) + ')',
                           '🎉 Won. Cleared at $' + needed.toFixed(2) + ' CPM (bid $' + Y.bid.toFixed(2) + ')');
     } else {
-      toastMsg = dualText('😮 Rival #' + (win.i + 1) + ' won — their total score beat yours',
-                          'Lost to rival #' + (win.i + 1) + ' — total value ' + win.v.toFixed(0) + ' vs your ' + all.find((a) => a.you).v.toFixed(0));
+      toastMsg = dualText('😮 Rival #' + (win.i + 1) + ' won because their total score beat yours',
+                          'Lost to rival #' + (win.i + 1) + ': total value ' + win.v.toFixed(0) + ' vs your ' + all.find((a) => a.you).v.toFixed(0));
     }
     updateStats();
     if (animate) animateAuction(win, toastMsg);
@@ -891,14 +892,14 @@ function sandboxScene(sc) {
   function updateStats() {
     $('stAuctions').textContent = S.auctions;
     $('stWins').textContent = S.wins + ' · ' + (S.auctions ? Math.round((S.wins / S.auctions) * 100) : 0) + '%';
-    $('stCpm').textContent = S.wins ? '$' + (S.paySum / S.wins).toFixed(2) : '—';
+    $('stCpm').textContent = S.wins ? '$' + (S.paySum / S.wins).toFixed(2) : '–';
     $('freshFill').style.width = Math.round(S.fresh * 100) + '%';
   }
   function resetStats(note) {
     S.auctions = 0; S.wins = 0; S.paySum = 0;
     updateStats();
-    if (note) $('deckNote').innerHTML = dual('You changed something — the scoreboard starts fresh so you can see what it did.',
-                                            'Settings changed — tallies reset for a clean read.');
+    if (note) $('deckNote').innerHTML = dual('You changed something. The scoreboard starts fresh so you can see what it did.',
+                                            'Settings changed, so tallies reset for a clean read.');
   }
 
   sc.tick = function (dt, t) {
@@ -933,7 +934,7 @@ function sandboxScene(sc) {
       ctx.strokeStyle = 'rgba(255,197,69,.8)'; ctx.lineWidth = 2; ctx.setLineDash([4, 6]);
       ctx.beginPath(); ctx.arc(spot.x, spot.y, 26 + Math.sin(t * 8) * 3, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
       person(ctx, spot.x, spot.y, 1.4, C.gold, false);
-      label(ctx, dualText('one empty seat!', '1 impression'), spot.x, spot.y - 34, 11, C.gold, 700);
+      label(ctx, dualText('one empty seat!', '1 impression'), spot.x, spot.y - 34, 11, C.goldInk, 700);
     }
 
     // bodies
@@ -948,7 +949,7 @@ function sandboxScene(sc) {
         ctx.globalAlpha = 0.55 + rv.fresh * 0.45;
         ball(ctx, b.position.x, b.position.y, b.circleRadius, C.rival, rv.creative * 2);
         ctx.globalAlpha = 1;
-        label(ctx, '#' + (b.plugin.idx + 1), b.position.x, b.position.y + 4, 10, 'rgba(252,243,214,.85)', 600);
+        label(ctx, '#' + (b.plugin.idx + 1), b.position.x, b.position.y + 4, 10, 'rgba(52,31,68,.85)', 600);
       }
       if (b === winnerBody && spot) {
         ctx.strokeStyle = C.gold; ctx.lineWidth = 3;
@@ -967,7 +968,7 @@ function sandboxScene(sc) {
   $('ctlCreative').addEventListener('input', () => { refreshVals(); resetStats(true); });
   $('btnRefresh').addEventListener('click', () => {
     S.fresh = 1; updateStats();
-    toast(dualText('✨ Brand-new ad — everyone’s curious again!', '✨ Creative refreshed — freshness back to 100%'));
+    toast(dualText('✨ Brand-new ad and everyone’s curious again!', '✨ Creative refreshed, freshness back to 100%'));
   });
   $('btnReroll').addEventListener('click', () => {
     rollRivals(); sc.build(sc.w, sc.h); resetStats(false);
@@ -985,13 +986,13 @@ function sandboxScene(sc) {
         clearInterval(iv);
         S.running = false;
         animateAuction(res.win, dualText(
-          '⚡ 20 contests done — you won ' + S.wins + ' of ' + S.auctions + ' (see the price box!)',
-          '⚡ Batch complete — ' + S.wins + '/' + S.auctions + ' won · eCPM $' + (S.wins ? (S.paySum / S.wins).toFixed(2) : '—')));
+          '⚡ 20 contests done and you won ' + S.wins + ' of ' + S.auctions + ' (see the price box!)',
+          '⚡ Batch complete: ' + S.wins + '/' + S.auctions + ' won · eCPM $' + (S.wins ? (S.paySum / S.wins).toFixed(2) : '–')));
       }
     }, 70);
   });
   $('deckNote').innerHTML = dual(
-    'Tip: watch the orange price box. More <b>money</b> can’t shrink it. More <b>goodness</b> can.',
+    'Tip: watch the price box. More <b>money</b> can’t shrink it. More <b>goodness</b> can.',
     'Clearing price ≈ runner-up value ÷ your action rate. Bid↑ ⇒ win-rate↑, CPM flat. Creative↑ ⇒ both improve.');
   refreshVals();
   updateStats();

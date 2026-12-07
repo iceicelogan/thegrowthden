@@ -10,7 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-TR4S2MZM');</script>
 <!-- End Google Tag Manager -->
-<title>Level Dial Explainer — ask anything, slide to change the depth</title>
+<title>Level Dial Explainer: ask anything, slide to change the depth</title>
 <link rel="canonical" href="https://thegrowthden.com/lab/explain/" />
 <meta property="og:url" content="https://thegrowthden.com/lab/explain/" />
 <meta property="og:title" content="Level Dial Explainer" />
@@ -24,38 +24,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="Ask any question and drag a dial between Child, Beginner, Intermediate and Advanced explanations. A free build from The Growth Den.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../favicon-32x32.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/lab.css">
 <style>
 html{-webkit-text-size-adjust:100%}
 body{margin:0}
-.brand{display:inline-block;margin-bottom:18px}
-.brand img{height:34px;width:auto;display:block}
-/* Layout: one centered column on a cream ground. Ask bar, the level dial as the hero control, then one answer sheet.
-   Single deliberate look (Growth Den cream + purple ink), so no dark-theme blocks. */
+/* Layout: the shared blue Lab bar, then one centered column on the cream ground. Ask bar, the level dial as the
+   hero control, then one answer sheet. Blue and yellow carry the accents; purple is the ink. */
 :root{
-  --ground:#fcf3d6; --sheet:#fffbf1; --ink:#341f44; --muted:#6e5c79; --line:#eadfc2;
-  --accent:#fe7c2b; --gold:#ffc545; --focus:#256493; --danger:#c42c08;
-  --display:"Poppins",ui-sans-serif,system-ui,sans-serif; --body:"Poppins",ui-sans-serif,system-ui,sans-serif;
-  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ground:#fff9e6; --sheet:#ffffff; --ink:#341f44; --muted:#6b5f78; --line:rgba(52,31,68,.16);
+  --accent:#256493; --gold:#ffc545; --focus:#256493; --danger:#c42c08;
+  --display:"Poppins","Poppins Fallback",ui-sans-serif,system-ui,sans-serif; --body:"Poppins","Poppins Fallback",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Poppins","Poppins Fallback",ui-sans-serif,system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{background:var(--ground);color:var(--ink);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 56px}
-.wrap{max-width:760px;margin:0 auto;display:grid;gap:28px}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,40px);line-height:1.15;margin:6px 0 8px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--accent)}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.6}
+.wrap{max-width:792px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:28px;
+  padding:36px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;display:inline-block;padding:0 .12em;margin:0 -.04em;transform:rotate(-1.5deg);border-radius:.1em .22em .12em .2em;background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 72%/100% 62%}
 .lede{margin:0;color:var(--muted);max-width:60ch}
 form{display:flex;gap:10px;flex-wrap:wrap}
-#q{flex:1 1 280px;min-width:0;font:inherit;font-weight:400;font-size:17px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px}
+#q{flex:1 1 280px;min-width:0;font:inherit;font-weight:400;font-size:17px;color:var(--ink);background:var(--sheet);border:1.5px solid rgba(52,31,68,.3);border-radius:999px;padding:14px 20px}
 #q::placeholder{color:var(--muted)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2.5px solid var(--focus);outline-offset:2px}
-.primary{font-weight:600;background:var(--ink);color:var(--ground);border:0;border-radius:12px;padding:14px 22px}
-.primary:hover{background:#4a2d60}
+.primary{font-weight:600;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:14px 26px}
+.primary:hover{background:#ffd160}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font-size:13px;font-weight:400;color:var(--ink);background:rgba(52,31,68,.04);border:1px solid rgba(52,31,68,.28);border-radius:999px;padding:6px 12px}
 .chip:hover{border-color:var(--accent);background:var(--sheet)}
@@ -72,7 +68,7 @@ button{font:inherit;cursor:pointer}
 .stop.waiting::before{background:var(--ground);border:2px dashed var(--muted);box-shadow:none;animation:pulse 1.4s ease-in-out infinite}
 .stop input{position:absolute;opacity:0;inset:0;margin:0;cursor:inherit}
 .stop .nm{font-weight:500;font-size:15px}
-.stop .hn{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.04em}
+.stop .hn{font-family:var(--mono);font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:.08em}
 .stop:has(input:checked) .nm{color:var(--accent);font-weight:600}
 .stop:has(input:focus-visible){outline:2.5px solid var(--focus);outline-offset:4px;border-radius:8px}
 .knob{position:absolute;top:10px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--accent);
@@ -85,14 +81,13 @@ button{font:inherit;cursor:pointer}
 .sheet-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .qtitle{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.3;margin:0;text-wrap:balance;min-width:0}
 .head-r{display:flex;gap:8px;align-items:center}
-.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
 .stopbtn{font-size:12px;background:none;border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--ink)}
 .answer{white-space:pre-line;font-weight:400;font-size:17px;line-height:1.7;max-width:66ch;transition:opacity .16s ease;min-width:0}
 .answer.fading{opacity:.15}
 .caret{display:inline-block;width:8px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--accent);border-radius:1px;animation:pulse 1s steps(2) infinite}
 .waitbox{display:grid;gap:6px;padding:8px 0}
 .waitbox strong{font-weight:500}
-footer{font-size:13px;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion: reduce){.knob,.fill,.answer{transition:none}.stop.waiting::before,.caret{animation:none}}
 @media (max-width:480px){.stop .nm{font-size:13px}.stop .hn{font-size:10px}.sheet{padding:22px 16px}}
 </style>
@@ -103,13 +98,16 @@ footer{font-size:13px;color:var(--muted);text-align:center}
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager -->
 
+<header class="labbar">
+  <a class="labbar__logo" href="/" aria-label="The Growth Den home"><img src="/uploads/Growth_Den__Logo_Horizontal_White.png" alt="The Growth Den" width="562" height="150"></a>
+  <a class="labbar__back" href="/labs/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg><span><i>Back to the </i>Lab</span></a>
+</header>
 <div class="wrap">
-  <header>
-    <a class="brand" href="/" aria-label="The Growth Den home"><img src="../../uploads/Growth_Den__Logo_Horizontal_Primary.svg" alt="The Growth Den"></a>
-    <div class="eyebrow">A free build from The Growth Den</div>
+  <div class="intro">
+    <div class="eyebrow">From the Growth Den Lab</div>
     <h1>Ask anything. <em>Slide</em> to change the depth.</h1>
     <p class="lede">Every answer is written four ways, from a seven-year-old to an expert. Drag the dial and the same answer rewrites itself.</p>
-  </header>
+  </div>
 
   <section>
     <form id="ask" autocomplete="off">
@@ -127,8 +125,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <article class="sheet" id="sheet" aria-live="polite"></article>
 
-  <footer>Built by Logan Ice at The Growth Den. Answers are written live by Claude and can be wrong, so check anything important.</footer>
 </div>
+<footer class="labfoot" role="contentinfo">
+  <p>Answers are written live by Claude and can be wrong, so check anything important.</p>
+  <p>Built by Logan Ice at The Growth Den.</p>
+  <nav class="labfoot__nav" aria-label="More"><a href="/labs/">More from the Lab</a><a href="/notes-from-the-den/">Notes from the Den</a><a href="/">Work with Logan</a></nav>
+</footer>
 
 <script>
 const LEVELS = [
@@ -313,7 +315,7 @@ function prompt(q, L){
     `Explain this for ${L.brief}`,
     `Question or topic: """${q}"""`,
     "Be accurate. A simpler explanation may leave things out, but it must never say anything false. Never talk down to the reader.",
-    "Plain text only: no markdown, no bullet points, no headings, no title. Separate paragraphs with a blank line.",
+    "Plain text only: no markdown, no bullet points, no headings, no title. Separate paragraphs with a blank line. Never use em dashes.",
     "Reply with only the explanation itself, with no preamble."
   ].join("\n");
 }
