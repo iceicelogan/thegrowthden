@@ -254,6 +254,7 @@ SKIN = """
   header img { margin-left:-.3rem; }
   @media (max-width:700px) { header img { height:2rem; } }
   header nav a.nav-cta, .site-menu a.nav-cta { background:var(--gold); color:var(--purple); }
+  header nav a.nav-cta { padding:7px 18px; }
   header nav a:not(.nav-cta):hover { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:3px; text-underline-offset:5px; }
   header a:focus-visible, .hamburger:focus-visible { outline:2px solid #fff; outline-offset:3px; border-radius:6px; }
   .tag { color:var(--blue); }

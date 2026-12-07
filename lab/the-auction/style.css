@@ -261,7 +261,7 @@ body.mode-cmo .kid { opacity: 0; pointer-events: none; user-select: none; }
   .body p { font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
   .formula { font-size: 12px; padding: 10px 12px; margin-bottom: 10px; }
   /* phones: the animation keeps its room and the words scroll inside their own box when they don't fit */
-  .step-grid { display: flex; flex-direction: column; }
+  .step-grid { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; }
   .copy { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 14px;
     -webkit-mask-image: linear-gradient(#000 calc(100% - 16px), transparent); mask-image: linear-gradient(#000 calc(100% - 16px), transparent); }
   .sandbox .copy { overflow: visible; -webkit-mask-image: none; mask-image: none; }
