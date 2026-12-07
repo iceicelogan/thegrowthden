@@ -374,23 +374,19 @@ html.lock{overflow:hidden}
 .msg{border:1.5px solid var(--rule);border-radius:1rem;padding:1rem 1.15rem;display:grid;gap:.7rem;background:#fff}
 .msg--lead{border-color:var(--blue);box-shadow:0 10px 24px rgba(37,100,147,.14)}
 .msg .h{color:var(--blue);margin:0}
-.msg textarea,.msg input{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5;color:var(--purple);background:var(--paper);border:1.5px solid var(--rule);border-radius:.7rem;padding:.6rem .8rem}
+.msg textarea{width:100%;font:inherit;font-weight:400;font-size:1rem;line-height:1.5;color:var(--purple);background:var(--paper);border:1.5px solid var(--rule);border-radius:.7rem;padding:.6rem .8rem}
 .msg textarea{display:block;resize:vertical;min-height:5.5rem;field-sizing:content}
-.msg textarea:focus,.msg input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
-.msg__fields{display:grid;gap:.6rem}
+.msg textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
 .msg__row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
-.msg__done{font-weight:400;line-height:1.5}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fine{font-size:.86rem;color:var(--soft)}
 .fine a{color:var(--blue)}
-.fine--err{color:#b3261e;font-weight:500}
-.fine--err a{color:inherit}
-@media (min-width:34rem){.msg__fields{grid-template-columns:1fr 1fr}}
-.pill{border:0;cursor:pointer;border-radius:999px;padding:.5rem 1rem;background:var(--gold);color:var(--purple);font-weight:600;font-size:.88rem}
-.pill[disabled]{opacity:.6;cursor:default}
+.pill{display:inline-block;border:0;cursor:pointer;border-radius:999px;padding:.6rem 1.15rem;background:var(--gold);color:var(--purple);font-weight:600;font-size:.92rem;text-decoration:none}
+.pill:hover{background:#ffd160}
+.pill--line:hover{background:#eef5fa}
 .pill--line{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
 .linkish{border:0;background:none;padding:0;cursor:pointer;width:fit-content;font-weight:500;font-size:.98rem;color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.linkish--small{font-size:.88rem}
 .linkish--soft{font-weight:400;font-size:.9rem;color:var(--soft);text-decoration-thickness:1px}
 
 .talk{display:grid;gap:1.5rem}
@@ -465,7 +461,6 @@ html.lock{overflow:hidden}
 <script>
 (function () {
   var CAL = 'https://calendar.app.google/dy8683mNDXyWAkPo9', EMAIL = 'logan@thegrowthden.com';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;   /* same relay the contact window on the other pages uses */
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var $ = function (id) { return document.getElementById(id); };
   var adv = $('adv'), stage = $('stage'), startBtn = $('start');
@@ -513,15 +508,13 @@ html.lock{overflow:hidden}
       ? '<a class="bb bb--gold" href="' + CAL + '" target="_blank" rel="noopener"><span><small>It opens in a new tab</small>Schedule time with me</span>' + ARROW + '</a>'
       : '<a class="linkish" href="' + CAL + '" target="_blank" rel="noopener">Or schedule time with me</a>';
     var head = first ? 'Or send me your answers' : lead === 'send' ? 'Your answers, ready to send' : 'Drop me a line';
-    var form = '<form class="msg' + (first ? '' : ' msg--lead') + '" id="send" novalidate><p class="h">' + head + '</p>' +
+    /* No relay: the button is a plain mailto link, so the message leaves from the visitor's own email app.
+       The outside form service this used to post to went down and took every message with it. */
+    var form = '<div class="msg' + (first ? '' : ' msg--lead') + '" id="send"><p class="h">' + head + '</p>' +
       '<label class="sr" for="m-text">Your message to Logan</label><textarea id="m-text" name="message" rows="4">' + esc(msg) + '</textarea>' +
-      '<div class="msg__fields"><input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required />' +
-      '<input name="email" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required /></div>' +
-      '<div class="hp" aria-hidden="true"><label>Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>' +
-      '<p class="fine fine--err" role="alert" hidden></p>' +
-      '<div class="msg__row"><button class="pill' + (first ? ' pill--line' : '') + '" type="submit">Send my answers</button>' +
-      '<span class="fine">or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a></span></div>' +
-      '<p class="fine">I read every message myself, and I reply the same day.</p></form>';
+      '<div class="msg__row"><a class="pill' + (first ? ' pill--line' : '') + '" id="m-go" href="' + esc(mailto(msg)) + '">Send my answers</a>' +
+      '<button class="linkish linkish--small" type="button" id="m-copy">Copy them instead</button></div>' +
+      '<p class="fine" id="m-note" role="status">This opens your email app with your answers already written to me. Send it from there, and I\'ll reply the same day.</p></div>';
     return '<div class="end">' + (first ? sched + form : form + sched) +
       '<p class="fine">Engagements start at $7,500 a month.</p>' +
       '<button class="linkish linkish--soft" type="button" data-restart>Try different answers</button></div>';
@@ -607,32 +600,33 @@ html.lock{overflow:hidden}
   });
 
   /* "Send my answers" posts to the same relay as the contact window on the other pages */
-  stage.addEventListener('submit', function (e) {
-    var form = e.target; if (form.id !== 'send') return;
-    e.preventDefault();
-    var el = form.elements, err = form.querySelector('.fine--err'), btn = form.querySelector('[type="submit"]');
-    var name = el['name'].value.trim(), email = el['email'].value.trim(), text = el['message'].value.trim();
-    function done() { form.innerHTML = '<p class="h">Sent</p><p class="msg__done">Got it, thank you. I\'ll reply today from ' + EMAIL + '.</p>'; bottom(); }
-    err.hidden = true;
-    if (!name || !text || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      err.textContent = 'I need your name and a real email so I can write back.'; err.hidden = false;
-      (name ? el['email'] : el['name']).focus(); return;
-    }
-    if (el['_honey'].value) { done(); return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
-    fetch(ENDPOINT, {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ name: name, email: email, message: text, _subject: 'Growth Den site: message from ' + name, _template: 'table', _captcha: 'false', page: location.href })
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (!res.ok || String(res.j.success) === 'false') throw new Error('send failed');
-        track('contact_form_submit'); done();
-      })
-      .catch(function () {
-        var mailto = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Growth Den site: message from ' + name) + '&body=' + encodeURIComponent(text + '\n\n' + name + '\n' + email);
-        err.innerHTML = 'That didn\'t go through. <a href="' + mailto + '">Email me directly</a> instead.'; err.hidden = false;
-        btn.disabled = false; btn.textContent = 'Send my answers';
+  function mailto(text) {
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('My answers from your site') + '&body=' + encodeURIComponent(String(text).replace(/\r?\n/g, '\r\n'));
+  }
+  function copyText(text, ta) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (ok, no) { try { ta.focus(); ta.select(); document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } });
+  }
+  stage.addEventListener('input', function (e) {
+    if (e.target.id === 'm-text') $('m-go').setAttribute('href', mailto(e.target.value));
+  });
+  stage.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('#m-go, #m-copy') : null; if (!t) return;
+    var ta = $('m-text'), note = $('m-note');
+    if (t.id === 'm-go') {
+      t.setAttribute('href', mailto(ta.value));   /* the link itself does the work; nothing to wait on */
+      track('contact_form_submit');
+      note.innerHTML = 'Your email app should have opened with your answers in it. If nothing happened, copy them and send them to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
+    } else {
+      copyText(ta.value, ta).then(function () {
+        track('contact_copy_click');
+        note.innerHTML = 'Copied. Paste it into an email to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>, and I\'ll reply the same day.';
+      }, function () {
+        ta.focus(); ta.select();
+        note.innerHTML = 'I couldn\'t copy that for you, so it\'s selected above. Copy it and send it to <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.';
       });
+    }
+    bottom();
   });
 
   document.addEventListener('click', function (e) {
