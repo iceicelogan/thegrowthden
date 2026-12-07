@@ -352,7 +352,7 @@ body {
 
 /* ---------- mobile ---------- */
 @media (max-width: 760px) {
-  .brand-name { font-size: 23px; }
+  .brand-name { font-size: 17px; }
   .top-actions { flex: 0 0 auto; }
 }
 
