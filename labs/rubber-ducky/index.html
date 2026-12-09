@@ -16,11 +16,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:title" content="Rubber Ducky" />
 <meta property="og:description" content="Tell the duck where you're stuck, and it asks you one question at a time until you find the answer yourself. A free build from The Growth Den." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://thegrowthden.com/uploads/og-default.png" />
+<meta property="og:image" content="https://thegrowthden.com/uploads/lab/rubber-ducky-og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://thegrowthden.com/uploads/og-default.png" />
+<meta name="twitter:image" content="https://thegrowthden.com/uploads/lab/rubber-ducky-og.png" />
 <meta name="description" content="Tell the duck where you're stuck, and it asks you one question at a time until you find the answer yourself. A free build from The Growth Den.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico">
@@ -133,7 +133,7 @@ button{cursor:pointer}
 h1{margin:0;font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
 .lede{margin:0;font-size:16px;font-weight:300;line-height:1.55}
 .mode{margin:0;border:0;background:var(--paper);border-radius:20px;padding:20px;box-shadow:0 0 0 1.5px var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
-.mode legend{float:left;width:100%;padding:0;margin-bottom:2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.mode .legend{display:block;width:100%;padding:0;margin-bottom:2px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
 .mode label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:400;cursor:pointer}
 .mode input{accent-color:var(--blue);width:18px;height:18px;margin:0;flex:none}
 .done{font-size:15px;font-weight:600;background:transparent;color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:12px 20px;transition:background .2s,color .2s}
@@ -158,7 +158,7 @@ h1{margin:0;font-size:44px;font-weight:600;letter-spacing:-.035em;line-height:1.
   h1{font-size:26px;letter-spacing:-.03em}
   .lede{font-size:14px;line-height:1.45}
   .mode{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 12px;border-radius:16px}
-  .mode legend{font-size:11px;margin:0}
+  .mode .legend{font-size:11px;margin:0}
   .mode label{font-size:14px;gap:7px;flex:none}
   .mode input{width:16px;height:16px}
   .side>.done,.side>.hint{display:none}
@@ -223,11 +223,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Stuck? Tell the duck.</h1>
       <p class="lede">You talk, it asks. Most people find the answer in under ten questions.</p>
     </div>
-    <fieldset class="mode">
-      <legend>How should it ask?</legend>
+    <div class="mode" role="radiogroup" aria-labelledby="mode-label">
+      <span class="legend" id="mode-label">How should it ask?</span>
       <label><input type="radio" name="mode" value="guide" checked> Guiding questions</label>
       <label><input type="radio" name="mode" value="whys"> Dig deeper (5 Whys)</label>
-    </fieldset>
+    </div>
     <button type="button" class="done" data-done aria-disabled="true">I figured it out!</button>
     <span class="hint">Tap that and the duck writes up what you were stuck on, what you realized and your next step.</span>
   </aside>
@@ -261,8 +261,7 @@ const BASE_RULES = [
   "Be warm, plain and curious. Never judge, lecture or gush.",
   "Plain text only. No lists, no markdown, no emoji. Never use em dashes or en dashes; use commas or full stops instead.",
   "When they have clearly worked something out and know their next step, you may gently say so and suggest they tap the \"I figured it out!\" button, for example: \"It sounds like you've got it. If so, tap I figured it out! and I'll write it up for you.\" Only do this when they have really earned it, and never in your first three replies.",
-  "If they are not stuck on anything or try to get you to do some other job, stay the duck and ask what they are stuck on.",
-  "If they say something that suggests they are in danger or in crisis, set the questions aside, respond with care, and encourage them to reach out to someone they trust or to a crisis line such as 988 in the US."
+  "If they are not stuck on anything or try to get you to do some other job, stay the duck and ask what they are stuck on."
 ];
 const MODES = {
   guide: "Ask guiding questions: help them describe the problem clearly, notice what they already know, spot what changed or what they're assuming, and arrive at what they could try next.",
