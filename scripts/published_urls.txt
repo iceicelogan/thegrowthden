@@ -37,3 +37,4 @@ lab
 notes-from-the-den
 notes/the-growth-of-the-growth-den
 
+notes/the-marketing-monster-manual
