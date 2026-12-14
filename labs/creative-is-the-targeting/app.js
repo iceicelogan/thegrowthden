@@ -13,7 +13,7 @@ const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
 const rand = Math.random;
 const dual = (kid, cmo) => '<span class="kid">' + kid + '</span><span class="cmo">' + cmo + '</span>';
 
-/* ---------------- mode toggle (shared with /lab/the-auction/) ---------------- */
+/* ---------------- mode toggle (shared with /labs/the-auction/) ---------------- */
 const PREF_KEY = 'gd-auction-mode';
 function setMode(mode) {
   document.body.classList.toggle('mode-kid', mode === 'kid');
