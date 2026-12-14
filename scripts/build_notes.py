@@ -484,26 +484,29 @@ def build_index(notes):
 
 # ---------- the pages the homepage links to: /notes-from-the-den/ and /labs/ ----------
 # Same look as the homepage: slim blue bar, cream page, yellow marker on one word.
-# Add a Lab build here and run this script; lab/<slug>/ pages themselves are hand-built.
+# Add a Lab build here and run this script; labs/<slug>/ pages themselves are hand-built.
 # Each entry: name, link, kind, one line, picture. The picture is a real screenshot of the
 # build, 960x600, saved in /uploads/lab/. A link that starts with https:// opens off the site.
 LABS = [
-    ("The Machine", "/lab/the-machine/", "Advertising",
+    ("Rubber Ducky", "/labs/rubber-ducky/", "Thinking",
+     "Tell the duck where you're stuck, and it asks you one question at a time until you find the answer yourself.",
+     "/uploads/lab/rubber-ducky.webp"),
+    ("The Machine", "/labs/the-machine/", "Advertising",
      "Paste your site, and the machine tells you what Meta sees and what to run instead.",
      "/uploads/lab/the-machine.webp"),
-    ("The Auction, In Human Terms", "/lab/the-auction/", "Advertising",
+    ("The Auction, In Human Terms", "/labs/the-auction/", "Advertising",
      "How Meta decides who sees your ad, explained with physics and plain words.",
      "/uploads/lab/the-auction.webp"),
-    ("Creative Is the Targeting", "/lab/creative-is-the-targeting/", "Advertising",
+    ("Creative Is the Targeting", "/labs/creative-is-the-targeting/", "Advertising",
      "Two thousand dots show why the ad itself finds the people.",
      "/uploads/lab/creative-is-the-targeting.webp"),
     ("MER Target Calculator", "/mer-target/#calc-mer", "Advertising",
      "Put in your contribution margin and get the break-even MER to hold your ads to.",
      "/uploads/lab/mer-target.webp"),
-    ("Level Dial Explainer", "/lab/explain/", "Learning",
+    ("Level Dial Explainer", "/labs/explain/", "Learning",
      "Ask anything, then slide the dial from Child to Advanced.",
      "/uploads/lab/explain.webp"),
-    ("Lemonade Economy", "/lab/lemonade-economy/", "Learning",
+    ("Lemonade Economy", "/labs/lemonade-economy/", "Learning",
      "Run a lemonade stand for one summer and secretly learn real economics.",
      "/uploads/lab/lemonade-economy.webp"),
     ("Co-ffee", "https://co-ffee.xyz/", "St. Louis",

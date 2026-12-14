@@ -60,6 +60,12 @@ REDIRECTS = {
     "ai-ad-angles": "/notes/angle-storm-pack/",
     "lab": "/labs/",
     "collage": "/labs/",
+    # Every Lab build lives at /labs/<slug>/; the old /lab/<slug>/ addresses forward there.
+    "lab/the-machine": "/labs/the-machine/",
+    "lab/the-auction": "/labs/the-auction/",
+    "lab/creative-is-the-targeting": "/labs/creative-is-the-targeting/",
+    "lab/explain": "/labs/explain/",
+    "lab/lemonade-economy": "/labs/lemonade-economy/",
 }
 
 # Service pages (the five service areas). Built from answers/_src/<slug>.md with kind: service
